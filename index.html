@@ -178,21 +178,26 @@
     }
 
     .color-card-img-wrap {
-      aspect-ratio: 4 / 3;
-      background: #f3f6f4;
+      aspect-ratio: 1 / 1;
+      background: #f4f7f5;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
     }
 
     .color-card-img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      object-fit: contain;
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
     .color-product-card:hover .color-card-img-wrap img {
-      transform: scale(1.06);
+      transform: scale(1.03);
     }
 
     .color-card-body {
@@ -262,8 +267,9 @@
 
     .picker-preview-bar img {
       width: 60px;
-      height: 48px;
-      object-fit: cover;
+      height: 54px;
+      object-fit: contain;
+      background: #f4f7f5;
       border-radius: 6px;
       border: 1px solid var(--brand-border);
       flex-shrink: 0;
@@ -540,28 +546,25 @@
     }
 
     .hero-media-wrap {
-      aspect-ratio: 16 / 10;
-      background: #eef4f0;
+      background: #f4f7f5;
       position: relative;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .hero-media-wrap img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      animation: heroPhotoFloat 6s ease-in-out infinite alternate;
-      will-change: transform;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .hero-media-card:hover .hero-media-wrap img {
-      transform: scale(1.03);
-    }
-
-    @keyframes heroPhotoFloat {
-      0% { transform: scale(1) translateY(0); }
-      100% { transform: scale(1.028) translateY(-3px); }
+      transform: scale(1.015);
     }
 
     .hero-media-caption {
@@ -749,18 +752,24 @@
 
     .gallery-viewport {
       position: relative;
-      aspect-ratio: 4 / 3;
-      background: #f3f6f4;
+      min-height: 240px;
+      max-height: 580px;
+      background: #f4f7f5;
       overflow: hidden;
       cursor: zoom-in;
       touch-action: pan-y;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .gallery-viewport img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      height: auto;
+      max-height: 580px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
 
@@ -769,12 +778,12 @@
     }
 
     @keyframes galleryPhotoReveal {
-      from { opacity: 0.45; transform: scale(1.05); }
+      from { opacity: 0.45; transform: scale(1.02); }
       to { opacity: 1; transform: scale(1); }
     }
 
     .gallery-viewport:hover img {
-      transform: scale(1.03);
+      transform: scale(1.015);
     }
 
     .gallery-nav-btn {
@@ -838,7 +847,9 @@
     .gallery-thumb img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #f4f7f5;
+      display: block;
     }
 
     /* Raw / Close-Up Product Detail Showcase */
@@ -903,20 +914,25 @@
 
     .raw-detail-img-wrap {
       position: relative;
-      aspect-ratio: 4 / 3;
-      background: #eef4f0;
+      aspect-ratio: 1 / 1;
+      background: #f4f7f5;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
     }
 
     .raw-detail-img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: transform 0.35s ease;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.3s ease;
     }
 
     .raw-detail-card:hover .raw-detail-img-wrap img {
-      transform: scale(1.05);
+      transform: scale(1.02);
     }
 
     .raw-detail-zoom-tag {
@@ -1154,22 +1170,27 @@
 
     .review-photo-wrap {
       position: relative;
-      aspect-ratio: 16 / 10;
-      background: #eef4f0;
+      aspect-ratio: 4 / 3;
+      background: #f4f7f5;
       overflow: hidden;
       cursor: zoom-in;
       border-bottom: 1px solid var(--brand-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
     }
 
     .review-photo-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      object-fit: contain;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .review-photo-wrap:hover img {
-      transform: scale(1.05);
+      transform: scale(1.02);
     }
 
     .review-photo-tag {
@@ -2063,7 +2084,11 @@
     }
 
     .lightbox-img-wrap img {
-      max-height: 68vh;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 75vh;
+      object-fit: contain;
       margin: 0 auto;
       transition: transform 0.2s ease;
     }
@@ -2468,6 +2493,13 @@
       .gallery-thumbs {
         padding: 10px;
         gap: 8px;
+      }
+      .hero-media-wrap img {
+        max-height: 460px;
+      }
+      .gallery-viewport,
+      .gallery-viewport img {
+        max-height: 460px;
       }
       .gallery-thumb {
         width: 62px;
@@ -4292,6 +4324,16 @@
         if (existingFallback) existingFallback.remove();
         heroImg.src = primaryImgUrl;
         heroImg.alt = `${bizName} — ${p.name || ''}`;
+        heroImg.style.cursor = 'zoom-in';
+        heroImg.onclick = () => {
+          if ($('lightbox-img') && $('lightbox-modal')) {
+            $('lightbox-img').src = heroImg.currentSrc || heroImg.src;
+            if ($('lightbox-caption')) $('lightbox-caption').textContent = (p.images && p.images[0] && p.images[0].caption) || p.name || bizName;
+            state.lightboxZoomed = false;
+            $('lightbox-img').style.transform = 'scale(1)';
+            $('lightbox-modal').classList.add('open');
+          }
+        };
         heroImg.onerror = () => {
           if (!heroImg.dataset.fallbackTried) {
             heroImg.dataset.fallbackTried = '1';
@@ -4368,7 +4410,7 @@
         const cImg = normalizeImageUrl(c.imageUrl) || getColorImage(c.name);
         return `
           <button type="button" class="swatch-item" data-dcolor="${escapeHtml(c.name)}" style="cursor:pointer;" title="${escapeHtml(c.name)}">
-            <img src="${escapeHtml(cImg)}" alt="${escapeHtml(c.name)}" style="width:28px;height:28px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
+            <img src="${escapeHtml(cImg)}" alt="${escapeHtml(c.name)}" style="width:28px;height:28px;object-fit:contain;background:#f4f7f5;border-radius:6px;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
             <span class="color-dot" style="background:${escapeHtml(c.hex || '#333')}"></span>
             <span style="font-weight:600;">${escapeHtml(c.name)}</span>
           </button>
@@ -4904,7 +4946,7 @@
         const cThumb = normalizeImageUrl(c.imageUrl) || getColorImage(c.name);
         return `
           <button type="button" class="choice-btn ${state.pickerColor === c.name ? 'active' : ''}" data-color="${escapeHtml(c.name)}" style="padding:6px 12px 6px 6px;">
-            <img src="${escapeHtml(cThumb)}" alt="${escapeHtml(c.name)}" style="width:32px;height:32px;object-fit:cover;border-radius:6px;border:1px solid rgba(0,0,0,0.12);background:#fff;flex-shrink:0;" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
+            <img src="${escapeHtml(cThumb)}" alt="${escapeHtml(c.name)}" style="width:32px;height:32px;object-fit:contain;background:#f4f7f5;border-radius:6px;border:1px solid rgba(0,0,0,0.12);background:#fff;flex-shrink:0;" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
             <span class="color-dot" style="background:${escapeHtml(c.hex)}"></span>
             <span>${escapeHtml(c.name)}</span>
           </button>
@@ -4942,7 +4984,7 @@
           return `
             <div class="variant-row">
               <div class="variant-row-info">
-                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.color)}" style="width:34px;height:34px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
+                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.color)}" style="width:34px;height:34px;object-fit:contain;background:#f4f7f5;border-radius:6px;border:1px solid var(--brand-border);background:#fff;" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
                 <span class="color-dot" style="background:${escapeHtml(hex)}"></span>
                 <span>${escapeHtml(item.color)} – ${escapeHtml(item.size)} – <strong class="tabular-nums">${item.quantity} ${escapeHtml(ui.checkoutPieceUnit)}</strong></span>
               </div>
@@ -6401,7 +6443,7 @@
             <div class="form-group" style="padding:12px;border:1px solid var(--brand-border);border-radius:10px;background:var(--bg-soft);margin-bottom:0;">
               <label class="form-label">প্রোডাক্টের মূল ছবি / হিরো ব্যানার ইমেজ URL (Main Hero Banner Image URL)</label>
               <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-                <img id="ap-hero-img-preview" src="${escapeHtml(normalizeImageUrl(p.images && p.images[0] && p.images[0].url) || 'src/assets/images/hero_trouser_collection_1797437021172.jpg')}" style="width:78px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--brand-border);background:#fff;" referrerpolicy="no-referrer" />
+                <img id="ap-hero-img-preview" src="${escapeHtml(normalizeImageUrl(p.images && p.images[0] && p.images[0].url) || 'src/assets/images/hero_trouser_collection_1797437021172.jpg')}" style="width:78px;height:60px;object-fit:contain;background:#f4f7f5;border-radius:8px;border:1px solid var(--brand-border);background:#fff;" referrerpolicy="no-referrer" />
                 <input type="text" id="ap-hero-img-url" class="form-control" style="flex:1;min-width:220px;" value="${escapeHtml((p.images && p.images[0] && p.images[0].url) || '')}" placeholder="সরাসরি ইমেজ লিংক পেস্ট করুন (যেমন: https://i.imgur.com/...)" />
               </div>
             </div>
@@ -6576,7 +6618,7 @@
             <div style="padding:12px;border:1px dashed var(--brand-green);border-radius:10px;background:var(--bg-soft);margin-bottom:16px;">
               <div style="font-weight:700;font-size:0.9rem;color:var(--brand-green);margin-bottom:10px;">+ নতুন কালার ভ্যারিয়েশন ও প্রোডাক্টের ছবির লিংক যোগ করুন</div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;">
-                <img id="ap-new-col-preview" src="src/assets/images/trouser_olive_green_1797437023722.jpg" style="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
+                <img id="ap-new-col-preview" src="src/assets/images/trouser_olive_green_1797437023722.jpg" style="width:56px;height:56px;object-fit:contain;background:#f4f7f5;border-radius:8px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
                 <div style="min-width:150px;">
                   <label class="form-label">কালারের নাম</label>
                   <input type="text" id="ap-new-col-name" class="form-control" placeholder="যেমন: Bottle Green" />
@@ -6614,7 +6656,7 @@
             <p style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:10px;">এখানে কাপড়ের টেক্সচার, YKK জিপার, বাটন, পকেট ও সেলাইয়ের রিয়েল (Raw) ছবি সরাসরি ফোন/কম্পিউটার থেকে আপলোড করুন অথবা ছবির URL দিন। গ্রাহকরা ওয়েবসাইটে এসব ছবি কাছ থেকে জুম করে দেখতে পারবে।</p>
             <div id="ap-raw-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;"></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:12px;border:1px dashed var(--brand-green);border-radius:10px;background:var(--bg-soft);">
-              <img id="ap-raw-new-preview" src="src/assets/images/trouser_fabric_detail_1797437024402.jpg" style="width:58px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
+              <img id="ap-raw-new-preview" src="src/assets/images/trouser_fabric_detail_1797437024402.jpg" style="width:58px;height:48px;object-fit:contain;background:#f4f7f5;border-radius:6px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
               <div style="flex:1;min-width:200px;">
                 <label class="form-label">Raw ছবির URL দিন (ঐচ্ছিক)</label>
                 <input type="text" id="ap-raw-new-url" class="form-control" placeholder="https://i.imgur.com/... অথবা Google Drive লিংক" />
@@ -6636,7 +6678,7 @@
             <p style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:10px;">সরাসরি যেকোনো ছবির লিংক (Imgur, ImgBB, Google Drive শেয়ার লিংক অথবা নিজস্ব হোস্টিং URL) পেস্ট করলেই অটো-প্রিভিউ দেখাবে। চাইলে প্রথম ছবিটি "Hero #1" বাটনে ক্লিক করে মেইন ব্যানার বানাতে পারেন।</p>
             <div id="ap-gallery-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;"></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:12px;border:1px dashed var(--brand-green);border-radius:10px;background:var(--bg-soft);">
-              <img id="ap-new-img-preview" src="src/assets/images/hero_trouser_collection_1797437021172.jpg" style="width:58px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
+              <img id="ap-new-img-preview" src="src/assets/images/hero_trouser_collection_1797437021172.jpg" style="width:58px;height:48px;object-fit:contain;background:#f4f7f5;border-radius:6px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
               <div style="flex:1;min-width:220px;">
                 <label class="form-label">নতুন ছবির Image URL দিন</label>
                 <input type="text" id="ap-new-img-url" class="form-control" placeholder="https://i.imgur.com/... অথবা Google Drive লিংক" />
@@ -6682,7 +6724,7 @@
                 <textarea id="ap-new-rev-text" class="form-control" style="min-height:70px;" placeholder="ক্রেতার অভিজ্ঞতা লিখুন..."></textarea>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;">
-                <img id="ap-new-rev-preview" src="src/assets/images/trouser_navy_blue_1797437022097.jpg" style="width:58px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
+                <img id="ap-new-rev-preview" src="src/assets/images/trouser_navy_blue_1797437022097.jpg" style="width:58px;height:48px;object-fit:contain;background:#f4f7f5;border-radius:6px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
                 <div style="flex:1;min-width:220px;">
                   <label class="form-label">ক্রেতার ছবির লিংক (Image URL — ঐচ্ছিক)</label>
                   <input type="text" id="ap-new-rev-photo" class="form-control" placeholder="https://i.imgur.com/... অথবা Google Drive লিংক" />
@@ -6720,7 +6762,7 @@
         const defCol = state.product.defaultColor || (cols[0]?.name || '');
         box.innerHTML = cols.map((c, idx) => `
           <div style="display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--brand-border);border-radius:10px;background:var(--bg-soft);flex-wrap:wrap;">
-            <img class="ap-col-thumb" data-idx="${idx}" src="${escapeHtml(normalizeImageUrl(c.imageUrl) || getColorImage(c.name))}" style="width:74px;height:74px;object-fit:cover;border-radius:8px;border:1px solid var(--brand-border);background:#fff;flex-shrink:0;" referrerpolicy="no-referrer" />
+            <img class="ap-col-thumb" data-idx="${idx}" src="${escapeHtml(normalizeImageUrl(c.imageUrl) || getColorImage(c.name))}" style="width:74px;height:74px;object-fit:contain;background:#f4f7f5;border-radius:8px;border:1px solid var(--brand-border);background:#fff;flex-shrink:0;" referrerpolicy="no-referrer" />
             <div style="flex:1;min-width:240px;display:flex;flex-direction:column;gap:8px;">
               <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
                 <select class="form-control ap-col-preset" data-idx="${idx}" style="width:155px;min-height:38px;padding:4px 8px;">
@@ -6871,7 +6913,7 @@
 
         rawListEl.innerHTML = rawItems.map(({ im, idx }) => `
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;border:1px solid var(--brand-border);border-radius:8px;background:var(--bg-soft);">
-            <img class="ap-raw-thumb" data-idx="${idx}" src="${escapeHtml(normalizeImageUrl(im.url))}" style="width:68px;height:52px;object-fit:cover;border-radius:6px;background:#fff;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" />
+            <img class="ap-raw-thumb" data-idx="${idx}" src="${escapeHtml(normalizeImageUrl(im.url))}" style="width:68px;height:52px;object-fit:contain;background:#f4f7f5;border-radius:6px;background:#fff;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" />
             <input type="text" class="form-control ap-raw-url" data-idx="${idx}" value="${escapeHtml(im.url.startsWith('data:') ? '' : im.url)}" placeholder="${im.url.startsWith('data:') ? 'ফোন থেকে আপলোড করা কমপ্রেসড ছবি' : 'Image URL'}" ${im.url.startsWith('data:') ? 'readonly' : ''} style="flex:2;min-width:170px;min-height:38px;" />
             <input type="text" class="form-control ap-raw-cap" data-idx="${idx}" value="${escapeHtml(im.caption || '')}" placeholder="বিবরণ (যেমন: YKK জিপার ও সেলাই)" style="flex:2;min-width:170px;min-height:38px;" />
             <button type="button" class="btn-sm danger ap-raw-del" data-idx="${idx}">Delete</button>
@@ -6915,7 +6957,7 @@
         const imgs = state.product.images || [];
         listEl.innerHTML = imgs.map((im, idx) => `
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;border:1px solid var(--brand-border);border-radius:8px;">
-            <img class="ap-img-thumb" data-idx="${idx}" src="${escapeHtml(normalizeImageUrl(im.url))}" style="width:64px;height:48px;object-fit:cover;border-radius:6px;background:#fff;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" />
+            <img class="ap-img-thumb" data-idx="${idx}" src="${escapeHtml(normalizeImageUrl(im.url))}" style="width:64px;height:48px;object-fit:contain;background:#f4f7f5;border-radius:6px;background:#fff;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" />
             <input type="text" class="form-control ap-img-url" data-idx="${idx}" value="${escapeHtml(im.url.startsWith('data:') ? '' : im.url)}" placeholder="${im.url.startsWith('data:') ? 'ফোন থেকে আপলোড করা ছবি' : 'Image URL'}" ${im.url.startsWith('data:') ? 'readonly' : ''} style="flex:2;min-width:180px;min-height:38px;" />
             <input type="text" class="form-control ap-img-col" data-idx="${idx}" value="${escapeHtml(im.color || 'All')}" style="width:110px;min-height:38px;" />
             <input type="text" class="form-control ap-img-cap" data-idx="${idx}" value="${escapeHtml(im.caption || '')}" style="flex:1;min-width:140px;min-height:38px;" />
@@ -7160,7 +7202,7 @@
         revBox.innerHTML = revs.map((r, idx) => `
           <div style="padding:12px;border:1px solid var(--brand-border);border-radius:10px;background:var(--bg-soft);display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <img class="ap-rev-thumb" data-idx="${idx}" src="${escapeHtml(normalizeImageUrl(r.photoUrl) || 'src/assets/images/hero_trouser_collection_1797437021172.jpg')}" style="width:62px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;${r.photoUrl ? '' : 'opacity:0.45;'}" referrerpolicy="no-referrer" />
+              <img class="ap-rev-thumb" data-idx="${idx}" src="${escapeHtml(normalizeImageUrl(r.photoUrl) || 'src/assets/images/hero_trouser_collection_1797437021172.jpg')}" style="width:62px;height:46px;object-fit:contain;background:#f4f7f5;border-radius:6px;border:1px solid var(--brand-border);background:#fff;${r.photoUrl ? '' : 'opacity:0.45;'}" referrerpolicy="no-referrer" />
               <input type="text" class="form-control ap-rev-name" data-idx="${idx}" value="${escapeHtml(r.customerName || '')}" placeholder="ক্রেতার নাম" style="width:150px;min-height:38px;" />
               <input type="text" class="form-control ap-rev-loc" data-idx="${idx}" value="${escapeHtml(r.location || '')}" placeholder="জেলা / এলাকা" style="width:140px;min-height:38px;" />
               <select class="form-control ap-rev-rating" data-idx="${idx}" style="width:110px;min-height:38px;padding:4px 8px;">
