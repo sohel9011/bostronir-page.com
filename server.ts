@@ -6,7 +6,7 @@ import type { Request, Response } from 'express';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
-const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes RAM cache (handles massive ad spikes with ~1 read / 5 min)
+const CACHE_TTL_MS = 8 * 1000; // 8s RAM cache: absorbs huge ad spikes (~1 read / 8s per instance) while propagating Admin edits in seconds
 
 interface FirebaseClientConfig {
   projectId: string;
@@ -19,6 +19,7 @@ interface StorefrontCache {
   settings: Record<string, unknown> | null;
   faqs: Array<Record<string, unknown>> | null;
   cachedAt: number;
+  version: number;
 }
 
 let fbConfig: FirebaseClientConfig | null = null;
@@ -66,11 +67,11 @@ function decodeFirestoreDoc(docJson: { name?: string; fields?: Record<string, Re
 
 let ramCache: StorefrontCache | null = null;
 let inflightRefresh: Promise<StorefrontCache> | null = null;
-let lastInvalidateMs = 0;
 
 async function fetchStorefrontFromFirestore(): Promise<StorefrontCache> {
+  const now = Date.now();
   if (!fbConfig?.projectId || !fbConfig?.firestoreDatabaseId || !fbConfig?.apiKey) {
-    return { product: null, settings: null, faqs: null, cachedAt: Date.now() };
+    return { product: null, settings: null, faqs: null, cachedAt: now, version: now };
   }
 
   const base = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(fbConfig.projectId)}/databases/${encodeURIComponent(fbConfig.firestoreDatabaseId)}/documents`;
@@ -79,19 +80,27 @@ async function fetchStorefrontFromFirestore(): Promise<StorefrontCache> {
   const [prodRes, setRes, faqRes] = await Promise.allSettled([
     fetch(`${base}/products/main?${keyParam}`),
     fetch(`${base}/settings/site?${keyParam}`),
-    fetch(`${base}/faqs?pageSize=30&${keyParam}`)
+    fetch(`${base}/faqs?pageSize=50&${keyParam}`)
   ]);
 
   let product: Record<string, unknown> | null = ramCache?.product ?? null;
-  if (prodRes.status === 'fulfilled' && prodRes.value.ok) {
-    const json = (await prodRes.value.json()) as { fields?: Record<string, Record<string, unknown>> };
-    if (json.fields) product = decodeFirestoreDoc(json);
+  if (prodRes.status === 'fulfilled') {
+    if (prodRes.value.ok) {
+      const json = (await prodRes.value.json()) as { fields?: Record<string, Record<string, unknown>> };
+      product = json.fields ? decodeFirestoreDoc(json) : null;
+    } else if (prodRes.value.status === 404) {
+      product = null;
+    }
   }
 
   let settings: Record<string, unknown> | null = ramCache?.settings ?? null;
-  if (setRes.status === 'fulfilled' && setRes.value.ok) {
-    const json = (await setRes.value.json()) as { fields?: Record<string, Record<string, unknown>> };
-    if (json.fields) settings = decodeFirestoreDoc(json);
+  if (setRes.status === 'fulfilled') {
+    if (setRes.value.ok) {
+      const json = (await setRes.value.json()) as { fields?: Record<string, Record<string, unknown>> };
+      settings = json.fields ? decodeFirestoreDoc(json) : null;
+    } else if (setRes.value.status === 404) {
+      settings = null;
+    }
   }
 
   let faqs: Array<Record<string, unknown>> | null = ramCache?.faqs ?? null;
@@ -99,21 +108,22 @@ async function fetchStorefrontFromFirestore(): Promise<StorefrontCache> {
     const json = (await faqRes.value.json()) as {
       documents?: Array<{ name?: string; fields?: Record<string, Record<string, unknown>> }>;
     };
-    if (Array.isArray(json.documents) && json.documents.length > 0) {
-      faqs = json.documents
-        .map((d): Record<string, unknown> => {
-          const id = (d.name || '').split('/').pop() || '';
-          return { id, ...decodeFirestoreDoc(d) };
-        })
-        .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
-    }
+    faqs = Array.isArray(json.documents)
+      ? json.documents
+          .map((d): Record<string, unknown> => {
+            const id = (d.name || '').split('/').pop() || '';
+            return { id, ...decodeFirestoreDoc(d) };
+          })
+          .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99))
+      : [];
   }
 
   const nextCache: StorefrontCache = {
     product,
     settings,
     faqs,
-    cachedAt: Date.now()
+    cachedAt: now,
+    version: now
   };
   ramCache = nextCache;
   return nextCache;
@@ -123,6 +133,16 @@ async function getCachedStorefront(force = false): Promise<StorefrontCache> {
   const now = Date.now();
   if (!force && ramCache && now - ramCache.cachedAt < CACHE_TTL_MS) {
     return ramCache;
+  }
+  if (force) {
+    // Wait for any stale inflight refresh, then force a brand-new fetch from Firestore
+    if (inflightRefresh) {
+      try { await inflightRefresh; } catch (_) {}
+    }
+    inflightRefresh = fetchStorefrontFromFirestore().finally(() => {
+      inflightRefresh = null;
+    });
+    return inflightRefresh;
   }
   if (inflightRefresh) {
     return inflightRefresh;
@@ -172,30 +192,28 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  // High-scale public catalog endpoint: serves from RAM cache with CDN edge headers
+  // High-scale public catalog endpoint: served from 8s server RAM cache with zero stale CDN/browser caching
   app.get('/api/storefront', async (_req: Request, res: Response) => {
     try {
       const data = await getCachedStorefront(false);
-      res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=300, stale-while-revalidate=600');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+      res.setHeader('Pragma', 'no-cache');
       res.json(data);
     } catch {
       res.status(503).json({ error: 'Storefront cache unavailable' });
     }
   });
 
-  // Admin-triggered instant cache refresh after saving Product/Settings/FAQs
+  // Admin-triggered instant cache refresh after saving/deleting Product/Settings/FAQs
   app.post('/api/storefront/invalidate', async (req: Request, res: Response) => {
-    const now = Date.now();
-    if (now - lastInvalidateMs < 2000) {
-      return res.json({ ok: true, throttled: true, cachedAt: ramCache?.cachedAt || now });
-    }
     const isAuthorized = await verifyFirebaseBearerToken(req.headers.authorization);
     if (!isAuthorized) {
       return res.status(403).json({ error: 'Unauthorized' });
     }
-    lastInvalidateMs = now;
+    ramCache = null;
     const refreshed = await getCachedStorefront(true);
-    return res.json({ ok: true, cachedAt: refreshed.cachedAt });
+    res.setHeader('Cache-Control', 'no-store');
+    return res.json({ ok: true, cachedAt: refreshed.cachedAt, version: refreshed.version });
   });
 
   if (process.env.NODE_ENV !== 'production') {
@@ -218,14 +236,14 @@ async function startServer() {
       express.static(distDir, {
         maxAge: '1d',
         setHeaders: (res, filePath) => {
-          if (filePath.endsWith('index.html')) {
-            res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+          if (filePath.endsWith('index.html') || filePath.endsWith('firebase-applet-config.json')) {
+            res.setHeader('Cache-Control', 'no-cache, max-age=0, must-revalidate');
           }
         }
       })
     );
     app.get('*', (_req: Request, res: Response) => {
-      res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+      res.setHeader('Cache-Control', 'no-cache, max-age=0, must-revalidate');
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }

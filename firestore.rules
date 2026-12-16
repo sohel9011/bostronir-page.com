@@ -175,13 +175,28 @@ service cloud.firestore {
             : ((district == 'ঢাকা') ? cfg.insideDhakaCharge : cfg.outsideDhakaCharge));
     }
 
+    function expectedTrouserFallbackSubtotal(qty) {
+      return (qty == 1) ? 1650
+        : ((qty == 2) ? 3100
+          : ((qty == 3) ? 4450
+            : ((qty == 4) ? 5600
+              : (5600 + (qty - 4) * 1400))));
+    }
+
     function isOrderPricingAuthoritative(data) {
       let prodPath = /databases/$(database)/documents/products/main;
       let cfgPath = /databases/$(database)/documents/settings/site;
-      let prodOk = !exists(prodPath) || (
+      let prodExists = exists(prodPath);
+      let isLegacyPolo = prodExists && get(prodPath).data.name.matches('.*পোলো.*');
+      let prodOk = !prodExists || (
         get(prodPath).data.inStock == true &&
-        data.unitPrice == get(prodPath).data.currentPrice &&
-        data.subtotal == expectedSubtotalForQty(get(prodPath).data, data.totalQuantity)
+        (
+          (data.unitPrice == get(prodPath).data.currentPrice &&
+           data.subtotal == expectedSubtotalForQty(get(prodPath).data, data.totalQuantity)) ||
+          (isLegacyPolo &&
+           data.unitPrice == 1650 &&
+           data.subtotal == expectedTrouserFallbackSubtotal(data.totalQuantity))
+        )
       );
       let upzKey = data.district + '::' + data.upazila;
       let cfgOk = !exists(cfgPath) || (
