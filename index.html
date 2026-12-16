@@ -841,6 +841,105 @@
       object-fit: cover;
     }
 
+    /* Raw / Close-Up Product Detail Showcase */
+    .raw-detail-wrap {
+      margin-top: 32px;
+      padding: 22px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--brand-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .raw-detail-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .raw-detail-title {
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .raw-detail-sub {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .raw-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .raw-detail-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .raw-detail-card {
+      background: #ffffff;
+      border: 1.5px solid var(--brand-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .raw-detail-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-green);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .raw-detail-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #eef4f0;
+      overflow: hidden;
+    }
+
+    .raw-detail-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .raw-detail-card:hover .raw-detail-img-wrap img {
+      transform: scale(1.05);
+    }
+
+    .raw-detail-zoom-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 36, 25, 0.78);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .raw-detail-caption {
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.4;
+    }
+
     /* Section 5: Product Description */
     .desc-grid {
       display: grid;
@@ -2657,6 +2756,15 @@
           </div>
           <div id="gallery-thumbs" class="gallery-thumbs"></div>
         </div>
+        <div id="raw-detail-wrap" class="raw-detail-wrap" style="display:none;">
+          <div class="raw-detail-head">
+            <div>
+              <h3 id="raw-detail-title" class="raw-detail-title">ট্রাউজারের খুঁটিনাটি ও রিয়েল (Raw) ছবি</h3>
+              <p id="raw-detail-sub" class="raw-detail-sub">কাপড়ের টেক্সচার, YKK জিপার, বাটন, পকেট ও সেলাইয়ের নিখুঁত মান কাছ থেকে জুম করে দেখুন</p>
+            </div>
+          </div>
+          <div id="raw-detail-grid" class="raw-detail-grid"></div>
+        </div>
       </div>
     </section>
 
@@ -3518,7 +3626,11 @@
           descInStock: 'ইন স্টক',
           descOutOfStock: 'স্টক শেষ',
           galleryAllBtn: 'সব ছবি',
+          galleryDetailBtn: 'খুঁটিনাটি (Raw)',
           galleryZoomHint: 'জুম করতে ক্লিক করুন',
+          rawPhotosTitle: 'ট্রাউজারের খুঁটিনাটি ও রিয়েল (Raw) ছবি',
+          rawPhotosSub: 'কাপড়ের টেক্সচার, YKK জিপার, বাটন, পকেট ও সেলাইয়ের নিখুঁত মান কাছ থেকে জুম করে দেখুন',
+          rawZoomHint: 'জুম করে দেখুন',
           videoEmptyTitle: 'প্রোমোশনাল ভিডিও শীঘ্রই যুক্ত করা হবে',
           videoEmptySub: 'অ্যাডমিন প্যানেল থেকে যেকোনো YouTube বা Shorts লিংক যুক্ত করুন।',
           reviewsVerifiedSuffix: 'টি ভেরিফাইড ক্রেতা রিভিউ',
@@ -3595,7 +3707,7 @@
         { url: 'src/assets/images/trouser_jet_black_1797437022439.jpg', color: 'Black', caption: 'Black — জেট ব্ল্যাক মিনিমাল চিনো ফিট' },
         { url: 'src/assets/images/trouser_olive_green_1797437023722.jpg', color: 'Olive', caption: 'Olive — আভিজাত্যপূর্ণ অলিভ গ্রিন টুইল' },
         { url: 'src/assets/images/trouser_charcoal_gray_1797437023600.jpg', color: 'Charcoal Gray', caption: 'Charcoal Gray — প্রিমিয়াম চারকোল গ্রে ফিনিশ' },
-        { url: 'src/assets/images/trouser_fabric_detail_1797437024402.jpg', color: 'All', caption: '৩০০ জিএসএম স্ট্রেচ টুইল উইভ, অরিজিনাল YKK জিপার ও টেইলার্ড ওয়েস্টব্যান্ড' }
+        { url: 'src/assets/images/trouser_fabric_detail_1797437024402.jpg', color: 'Detail', caption: '৩০০ জিএসএম স্ট্রেচ টুইল উইভ, অরিজিনাল YKK জিপার ও টেইলার্ড ওয়েস্টব্যান্ড' }
       ],
       colors: [
         { name: 'Navy Blue', hex: '#1B2D4F', imageUrl: 'src/assets/images/trouser_navy_blue_1797437022097.jpg', inStock: true },
@@ -3813,6 +3925,68 @@
         return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
       }
       return url;
+    }
+
+    function compressImageFileToDataUrl(file, maxDim = 900, quality = 0.74) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read failed'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Image decode failed'));
+          img.onload = () => {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, w);
+            canvas.height = Math.max(1, h);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            let dataUrl = canvas.toDataURL('image/jpeg', quality);
+            if (dataUrl.length > 110000) {
+              const scale = 0.75;
+              canvas.width = Math.max(1, Math.round(w * scale));
+              canvas.height = Math.max(1, Math.round(h * scale));
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+            }
+            resolve(dataUrl);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadOrCompressAdminPhoto(file, folder = 'products') {
+      if (!file) throw new Error('No file selected');
+      if (!storage) {
+        try { await ensureFullFirebaseSdk(); } catch (_) {}
+      }
+      if (storage && storageRef && uploadBytes && getDownloadURL) {
+        try {
+          const sRef = storageRef(storage, `${folder}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`);
+          await uploadBytes(sRef, file);
+          return await getDownloadURL(sRef);
+        } catch (storageErr) {
+          console.warn('Storage unavailable, using compressed direct photo fallback:', storageErr?.code || storageErr);
+        }
+      }
+      const compressed = await compressImageFileToDataUrl(file);
+      const projectedSize = JSON.stringify(state.product || {}).length + compressed.length;
+      if (projectedSize > 780000) {
+        throw new Error('মোট ছবির সাইজ ডাটাবেজের সীমা ছাড়িয়ে যাচ্ছে। কিছু পুরনো আপলোড করা ছবি মুছুন অথবা ছবির URL লিংক ব্যবহার করুন।');
+      }
+      return compressed;
     }
 
     function getStorefrontFingerprint(prod, settings, faqs) {
@@ -4162,6 +4336,8 @@
       if ($('gallery-title')) $('gallery-title').textContent = sc.galleryTitle || '';
       if ($('gallery-sub')) $('gallery-sub').textContent = sc.gallerySub || '';
       if ($('gallery-zoom-hint')) $('gallery-zoom-hint').textContent = ui.galleryZoomHint;
+      if ($('raw-detail-title')) $('raw-detail-title').textContent = ui.rawPhotosTitle;
+      if ($('raw-detail-sub')) $('raw-detail-sub').textContent = ui.rawPhotosSub;
 
       // Section 5: Product Description
       $('desc-product-name').textContent = p.name;
@@ -4306,9 +4482,19 @@
       wrap.innerHTML = `<iframe src="${escapeHtml(parsed.embedUrl)}" title="প্রোডাক্ট রিভিউ ভিডিও" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     }
 
+    function isRawDetailImage(im) {
+      if (!im || !im.url) return false;
+      if (im.color === 'Detail' || im.isRaw === true) return true;
+      return /detail|raw|জিপার|সেলাই|ফ্যাব্রিক|খুটিনাটি|খুঁটিনাটি/i.test(`${im.color || ''} ${im.caption || ''} ${im.url || ''}`);
+    }
+
     function getFilteredGalleryImages() {
       const imgs = state.product.images || [];
       if (state.galleryFilter === 'All') return imgs;
+      if (state.galleryFilter === 'Detail') {
+        const rawList = imgs.filter(isRawDetailImage);
+        return rawList.length ? rawList : imgs;
+      }
       const colObj = (state.product.colors || []).find((c) => c.name === state.galleryFilter);
       const colPrimaryUrl = colObj && colObj.imageUrl ? normalizeImageUrl(colObj.imageUrl) : '';
       const matched = imgs.filter((im) => im.color === state.galleryFilter || im.color === 'All');
@@ -4337,6 +4523,7 @@
     function renderGallery() {
       const colors = state.product.colors || [];
       const ui = getUiCopy();
+      const rawDetailImages = (state.product.images || []).filter(isRawDetailImage);
 
       // 4-Color Product Showcase Cards
       const showcaseEl = $('color-showcase-grid');
@@ -4384,6 +4571,7 @@
       const filterBar = $('gallery-filter-bar');
       filterBar.innerHTML = [
         `<button type="button" class="gallery-filter-btn ${state.galleryFilter === 'All' ? 'active' : ''}" data-gcolor="All">${escapeHtml(ui.galleryAllBtn)}</button>`,
+        ...(rawDetailImages.length ? [`<button type="button" class="gallery-filter-btn ${state.galleryFilter === 'Detail' ? 'active' : ''}" data-gcolor="Detail">${escapeHtml(ui.galleryDetailBtn || 'খুঁটিনাটি (Raw)')}</button>`] : []),
         ...colors.map((c) => `
           <button type="button" class="gallery-filter-btn ${state.galleryFilter === c.name ? 'active' : ''}" data-gcolor="${escapeHtml(c.name)}">
             <span class="color-dot" style="background:${escapeHtml(c.hex)}"></span>
@@ -4436,6 +4624,45 @@
           renderGallery();
         };
       });
+
+      // Raw / Close-up Detail Photos Grid
+      const rawWrap = $('raw-detail-wrap');
+      const rawGrid = $('raw-detail-grid');
+      if (rawWrap && rawGrid) {
+        if (!rawDetailImages.length) {
+          rawWrap.style.display = 'none';
+          rawGrid.innerHTML = '';
+        } else {
+          rawWrap.style.display = 'block';
+          rawGrid.innerHTML = rawDetailImages.map((im, idx) => {
+            const rUrl = normalizeImageUrl(im.url) || 'src/assets/images/trouser_fabric_detail_1797437024402.jpg';
+            return `
+              <article class="raw-detail-card" data-raw-idx="${idx}" title="বড় করে জুম দেখতে ক্লিক করুন">
+                <div class="raw-detail-img-wrap">
+                  <img src="${escapeHtml(rUrl)}" alt="${escapeHtml(im.caption || state.product.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/trouser_fabric_detail_1797437024402.jpg';}" />
+                  <span class="raw-detail-zoom-tag">${escapeHtml(ui.rawZoomHint || 'জুম করে দেখুন')}</span>
+                </div>
+                <div class="raw-detail-caption">${escapeHtml(im.caption || 'ট্রাউজারের খুঁটিনাটি ছবি')}</div>
+              </article>
+            `;
+          }).join('');
+
+          rawGrid.querySelectorAll('.raw-detail-card').forEach((card) => {
+            card.onclick = () => {
+              const item = rawDetailImages[Number(card.dataset.rawIdx)];
+              const rUrl = normalizeImageUrl(item?.url) || 'src/assets/images/trouser_fabric_detail_1797437024402.jpg';
+              if ($('lightbox-img') && $('lightbox-modal')) {
+                $('lightbox-img').src = rUrl;
+                if ($('lightbox-caption')) $('lightbox-caption').textContent = item?.caption || state.product.name;
+                state.lightboxZoomed = false;
+                $('lightbox-img').style.transform = 'scale(1)';
+                $('lightbox-modal').classList.add('open');
+              }
+            };
+          });
+        }
+      }
+
       if (typeof observeScrollReveals === 'function') observeScrollReveals();
     }
 
@@ -6241,7 +6468,11 @@
                 <div class="form-group"><label class="form-label">Description In-Stock Tag</label><input type="text" id="ap-ui-descInStock" class="form-control" value="${escapeHtml(ui.descInStock)}" /></div>
                 <div class="form-group"><label class="form-label">Description Out-of-Stock Tag</label><input type="text" id="ap-ui-descOutOfStock" class="form-control" value="${escapeHtml(ui.descOutOfStock)}" /></div>
                 <div class="form-group"><label class="form-label">Gallery All Filter Button</label><input type="text" id="ap-ui-galleryAllBtn" class="form-control" value="${escapeHtml(ui.galleryAllBtn)}" /></div>
+                <div class="form-group"><label class="form-label">Raw Photos Filter Button</label><input type="text" id="ap-ui-galleryDetailBtn" class="form-control" value="${escapeHtml(ui.galleryDetailBtn)}" /></div>
                 <div class="form-group"><label class="form-label">Gallery Zoom Hint</label><input type="text" id="ap-ui-galleryZoomHint" class="form-control" value="${escapeHtml(ui.galleryZoomHint)}" /></div>
+                <div class="form-group"><label class="form-label">Raw Photos Section Title</label><input type="text" id="ap-ui-rawPhotosTitle" class="form-control" value="${escapeHtml(ui.rawPhotosTitle)}" /></div>
+                <div class="form-group"><label class="form-label">Raw Photos Section Subtitle</label><input type="text" id="ap-ui-rawPhotosSub" class="form-control" value="${escapeHtml(ui.rawPhotosSub)}" /></div>
+                <div class="form-group"><label class="form-label">Raw Photo Zoom Hint</label><input type="text" id="ap-ui-rawZoomHint" class="form-control" value="${escapeHtml(ui.rawZoomHint)}" /></div>
                 <div class="form-group"><label class="form-label">Empty Video Title</label><input type="text" id="ap-ui-videoEmptyTitle" class="form-control" value="${escapeHtml(ui.videoEmptyTitle)}" /></div>
                 <div class="form-group"><label class="form-label">Empty Video Subtitle</label><input type="text" id="ap-ui-videoEmptySub" class="form-control" value="${escapeHtml(ui.videoEmptySub)}" /></div>
                 <div class="form-group"><label class="form-label">Reviews Count Suffix</label><input type="text" id="ap-ui-reviewsVerifiedSuffix" class="form-control" value="${escapeHtml(ui.reviewsVerifiedSuffix)}" /></div>
@@ -6379,7 +6610,29 @@
           </div>
 
           <div class="admin-card">
-            <h3>প্রোডাক্ট গ্যালারি ইমেজ (সরাসরি ইমেজ URL পেস্ট করে যোগ বা পরিবর্তন করুন)</h3>
+            <h3>ট্রাউজারের খুঁটিনাটি / রিয়েল (Raw) ফটো ম্যানেজার</h3>
+            <p style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:10px;">এখানে কাপড়ের টেক্সচার, YKK জিপার, বাটন, পকেট ও সেলাইয়ের রিয়েল (Raw) ছবি সরাসরি ফোন/কম্পিউটার থেকে আপলোড করুন অথবা ছবির URL দিন। গ্রাহকরা ওয়েবসাইটে এসব ছবি কাছ থেকে জুম করে দেখতে পারবে।</p>
+            <div id="ap-raw-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:12px;border:1px dashed var(--brand-green);border-radius:10px;background:var(--bg-soft);">
+              <img id="ap-raw-new-preview" src="src/assets/images/trouser_fabric_detail_1797437024402.jpg" style="width:58px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
+              <div style="flex:1;min-width:200px;">
+                <label class="form-label">Raw ছবির URL দিন (ঐচ্ছিক)</label>
+                <input type="text" id="ap-raw-new-url" class="form-control" placeholder="https://i.imgur.com/... অথবা Google Drive লিংক" />
+              </div>
+              <div style="flex:1;min-width:180px;">
+                <label class="form-label">ছবির বিবরণ (Caption)</label>
+                <input type="text" id="ap-raw-new-cap" class="form-control" placeholder="যেমন: অরিজিনাল YKK জিপার ও সেলাই" />
+              </div>
+              <button type="button" id="ap-raw-add-btn" class="btn-sm primary" style="min-height:48px;">+ Raw URL যোগ করুন</button>
+              <label class="btn-sm orange" style="min-height:48px;cursor:pointer;">
+                + ফোন থেকে Raw ফটো দিন
+                <input type="file" id="ap-raw-upload" accept="image/*" multiple style="display:none;" />
+              </label>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3>প্রোডাক্ট গ্যালারি ইমেজ (সরাসরি ইমেজ URL পেস্ট করে বা আপলোড করে যোগ করুন)</h3>
             <p style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:10px;">সরাসরি যেকোনো ছবির লিংক (Imgur, ImgBB, Google Drive শেয়ার লিংক অথবা নিজস্ব হোস্টিং URL) পেস্ট করলেই অটো-প্রিভিউ দেখাবে। চাইলে প্রথম ছবিটি "Hero #1" বাটনে ক্লিক করে মেইন ব্যানার বানাতে পারেন।</p>
             <div id="ap-gallery-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;"></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:12px;border:1px dashed var(--brand-green);border-radius:10px;background:var(--bg-soft);">
@@ -6399,7 +6652,7 @@
               <button type="button" id="ap-add-img-btn" class="btn-sm primary" style="min-height:48px;">+ Add Image URL</button>
               <label class="btn-sm orange" style="min-height:48px;cursor:pointer;">
                 Upload File
-                <input type="file" id="ap-upload-img-file" accept="image/*" style="display:none;" />
+                <input type="file" id="ap-upload-img-file" accept="image/*" multiple style="display:none;" />
               </label>
             </div>
           </div>
@@ -6540,18 +6793,14 @@
             const idx = Number(fileInp.dataset.idx);
             const file = e.target.files?.[0];
             if (!file) return;
-            if (!storage) await ensureFullFirebaseSdk();
-            if (!storage) return showToast('Storage সংযোগ পাওয়া যায়নি। সরাসরি ছবির URL পেস্ট করুন।', true);
             try {
-              showToast('কালারের ছবি আপলোড হচ্ছে...');
-              const sRef = storageRef(storage, `products/colors/${Date.now()}_${file.name}`);
-              await uploadBytes(sRef, file);
-              const url = await getDownloadURL(sRef);
+              showToast('কালারের ছবি প্রস্তুত হচ্ছে...');
+              const url = await uploadOrCompressAdminPhoto(file, 'products/colors');
               state.product.colors[idx].imageUrl = url;
               renderColorAdminRows();
-              showToast('কালারের ছবি আপলোড সম্পন্ন! লাইভ করতে নিচে Save বাটনে ক্লিক করুন।');
-            } catch {
-              showToast('Storage আপলোড হয়নি। সরাসরি ছবির Image URL পেস্ট করুন।', true);
+              showToast('কালারের ছবি যুক্ত হয়েছে! লাইভ করতে নিচে Save বাটনে ক্লিক করুন।');
+            } catch (err) {
+              showToast(err?.message || 'ছবি যুক্ত করা যায়নি।', true);
             }
           };
         });
@@ -6607,13 +6856,67 @@
         showToast(`"${cName}" কালার ও ছবি যোগ করা হয়েছে! লাইভ করতে নিচে Save করুন।`);
       };
 
+      const renderRawAdminRows = () => {
+        const rawListEl = $('ap-raw-list');
+        if (!rawListEl) return;
+        const allImgs = Array.isArray(state.product.images) ? state.product.images : [];
+        const rawItems = allImgs
+          .map((im, idx) => ({ im, idx }))
+          .filter(({ im }) => isRawDetailImage(im));
+
+        if (!rawItems.length) {
+          rawListEl.innerHTML = '<div style="padding:12px;border:1px dashed var(--brand-border);border-radius:8px;color:var(--ink-muted);font-size:0.86rem;">এখনো কোনো Raw ফটো যুক্ত করা হয়নি। নিচে থেকে সরাসরি ফোন থেকে ছবি আপলোড করুন বা URL দিন।</div>';
+          return;
+        }
+
+        rawListEl.innerHTML = rawItems.map(({ im, idx }) => `
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;border:1px solid var(--brand-border);border-radius:8px;background:var(--bg-soft);">
+            <img class="ap-raw-thumb" data-idx="${idx}" src="${escapeHtml(normalizeImageUrl(im.url))}" style="width:68px;height:52px;object-fit:cover;border-radius:6px;background:#fff;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" />
+            <input type="text" class="form-control ap-raw-url" data-idx="${idx}" value="${escapeHtml(im.url.startsWith('data:') ? '' : im.url)}" placeholder="${im.url.startsWith('data:') ? 'ফোন থেকে আপলোড করা কমপ্রেসড ছবি' : 'Image URL'}" ${im.url.startsWith('data:') ? 'readonly' : ''} style="flex:2;min-width:170px;min-height:38px;" />
+            <input type="text" class="form-control ap-raw-cap" data-idx="${idx}" value="${escapeHtml(im.caption || '')}" placeholder="বিবরণ (যেমন: YKK জিপার ও সেলাই)" style="flex:2;min-width:170px;min-height:38px;" />
+            <button type="button" class="btn-sm danger ap-raw-del" data-idx="${idx}">Delete</button>
+          </div>
+        `).join('');
+
+        rawListEl.querySelectorAll('.ap-raw-url').forEach((inp) => {
+          if (inp.readOnly) return;
+          inp.oninput = () => {
+            const idx = Number(inp.dataset.idx);
+            const clean = normalizeImageUrl(inp.value);
+            state.product.images[idx].url = clean;
+            const thumb = rawListEl.querySelector(`.ap-raw-thumb[data-idx="${idx}"]`);
+            if (thumb && clean) thumb.src = clean;
+          };
+          inp.onchange = () => {
+            const idx = Number(inp.dataset.idx);
+            const clean = normalizeImageUrl(inp.value);
+            inp.value = clean;
+            state.product.images[idx].url = clean;
+            renderGalleryAdminRows();
+          };
+        });
+        rawListEl.querySelectorAll('.ap-raw-cap').forEach((inp) => {
+          inp.onchange = () => {
+            state.product.images[Number(inp.dataset.idx)].caption = inp.value.trim();
+            renderGalleryAdminRows();
+          };
+        });
+        rawListEl.querySelectorAll('.ap-raw-del').forEach((btn) => {
+          btn.onclick = () => {
+            state.product.images.splice(Number(btn.dataset.idx), 1);
+            renderRawAdminRows();
+            renderGalleryAdminRows();
+          };
+        });
+      };
+
       const renderGalleryAdminRows = () => {
         const listEl = $('ap-gallery-list');
         const imgs = state.product.images || [];
         listEl.innerHTML = imgs.map((im, idx) => `
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;border:1px solid var(--brand-border);border-radius:8px;">
             <img class="ap-img-thumb" data-idx="${idx}" src="${escapeHtml(normalizeImageUrl(im.url))}" style="width:64px;height:48px;object-fit:cover;border-radius:6px;background:#fff;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" />
-            <input type="text" class="form-control ap-img-url" data-idx="${idx}" value="${escapeHtml(im.url)}" placeholder="Image URL" style="flex:2;min-width:180px;min-height:38px;" />
+            <input type="text" class="form-control ap-img-url" data-idx="${idx}" value="${escapeHtml(im.url.startsWith('data:') ? '' : im.url)}" placeholder="${im.url.startsWith('data:') ? 'ফোন থেকে আপলোড করা ছবি' : 'Image URL'}" ${im.url.startsWith('data:') ? 'readonly' : ''} style="flex:2;min-width:180px;min-height:38px;" />
             <input type="text" class="form-control ap-img-col" data-idx="${idx}" value="${escapeHtml(im.color || 'All')}" style="width:110px;min-height:38px;" />
             <input type="text" class="form-control ap-img-cap" data-idx="${idx}" value="${escapeHtml(im.caption || '')}" style="flex:1;min-width:140px;min-height:38px;" />
             <div style="display:flex;gap:4px;">
@@ -6626,6 +6929,7 @@
         `).join('');
 
         listEl.querySelectorAll('.ap-img-url').forEach((inp) => {
+          if (inp.readOnly) return;
           inp.oninput = () => {
             const idx = Number(inp.dataset.idx);
             const clean = normalizeImageUrl(inp.value);
@@ -6646,10 +6950,21 @@
               $('ap-hero-img-url').value = clean;
               if ($('ap-hero-img-preview') && clean) $('ap-hero-img-preview').src = clean;
             }
+            renderRawAdminRows();
           };
         });
-        listEl.querySelectorAll('.ap-img-col').forEach((inp) => { inp.onchange = () => { state.product.images[Number(inp.dataset.idx)].color = inp.value.trim(); }; });
-        listEl.querySelectorAll('.ap-img-cap').forEach((inp) => { inp.onchange = () => { state.product.images[Number(inp.dataset.idx)].caption = inp.value.trim(); }; });
+        listEl.querySelectorAll('.ap-img-col').forEach((inp) => {
+          inp.onchange = () => {
+            state.product.images[Number(inp.dataset.idx)].color = inp.value.trim();
+            renderRawAdminRows();
+          };
+        });
+        listEl.querySelectorAll('.ap-img-cap').forEach((inp) => {
+          inp.onchange = () => {
+            state.product.images[Number(inp.dataset.idx)].caption = inp.value.trim();
+            renderRawAdminRows();
+          };
+        });
         listEl.querySelectorAll('.ap-img-hero').forEach((btn) => {
           btn.onclick = () => {
             const i = Number(btn.dataset.idx);
@@ -6659,6 +6974,7 @@
               if ($('ap-hero-img-url')) $('ap-hero-img-url').value = picked.url;
               if ($('ap-hero-img-preview')) $('ap-hero-img-preview').src = picked.url;
               renderGalleryAdminRows();
+              renderRawAdminRows();
             }
           };
         });
@@ -6672,6 +6988,7 @@
                 if ($('ap-hero-img-preview')) $('ap-hero-img-preview').src = state.product.images[0].url;
               }
               renderGalleryAdminRows();
+              renderRawAdminRows();
             }
           };
         });
@@ -6685,6 +7002,7 @@
                 if ($('ap-hero-img-preview')) $('ap-hero-img-preview').src = state.product.images[0].url;
               }
               renderGalleryAdminRows();
+              renderRawAdminRows();
             }
           };
         });
@@ -6696,11 +7014,82 @@
               if ($('ap-hero-img-preview')) $('ap-hero-img-preview').src = state.product.images[0].url;
             }
             renderGalleryAdminRows();
+            renderRawAdminRows();
           };
         });
       };
 
+      renderRawAdminRows();
       renderGalleryAdminRows();
+
+      const rawNewInp = $('ap-raw-new-url');
+      const rawNewPrev = $('ap-raw-new-preview');
+      if (rawNewInp && rawNewPrev) {
+        rawNewInp.oninput = () => {
+          const clean = normalizeImageUrl(rawNewInp.value);
+          if (clean) {
+            rawNewPrev.src = clean;
+            rawNewPrev.style.display = 'block';
+          } else {
+            rawNewPrev.style.display = 'none';
+          }
+        };
+      }
+
+      if ($('ap-raw-add-btn')) {
+        $('ap-raw-add-btn').onclick = () => {
+          const url = normalizeImageUrl($('ap-raw-new-url')?.value);
+          if (!url) return showToast('প্রথমে একটি সঠিক Image URL পেস্ট করুন।', true);
+          if (!Array.isArray(state.product.images)) state.product.images = [];
+          if (state.product.images.length >= 20) return showToast('সর্বোচ্চ ২০টি ছবি যোগ করা যাবে। পুরনো ছবি মুছুন।', true);
+          state.product.images.push({
+            url,
+            color: 'Detail',
+            caption: $('ap-raw-new-cap')?.value.trim() || 'ট্রাউজারের খুঁটিনাটি ছবি'
+          });
+          if ($('ap-raw-new-url')) $('ap-raw-new-url').value = '';
+          if ($('ap-raw-new-cap')) $('ap-raw-new-cap').value = '';
+          if (rawNewPrev) rawNewPrev.style.display = 'none';
+          renderRawAdminRows();
+          renderGalleryAdminRows();
+          showToast('Raw ফটো যুক্ত হয়েছে! লাইভ করতে নিচে Save বাটনে ক্লিক করুন।');
+        };
+      }
+
+      if ($('ap-raw-upload')) {
+        $('ap-raw-upload').onchange = async (e) => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          if (!Array.isArray(state.product.images)) state.product.images = [];
+          const baseCap = $('ap-raw-new-cap')?.value.trim();
+          let added = 0;
+          try {
+            showToast('Raw ফটো প্রস্তুত হচ্ছে...');
+            for (const file of files) {
+              if (state.product.images.length >= 20) {
+                showToast('সর্বোচ্চ ২০টি ছবি যোগ করা যাবে।', true);
+                break;
+              }
+              const url = await uploadOrCompressAdminPhoto(file, 'products/raw');
+              state.product.images.push({
+                url,
+                color: 'Detail',
+                caption: baseCap || 'ট্রাউজারের খুঁটিনাটি ও রিয়েল ছবি'
+              });
+              added += 1;
+            }
+            if ($('ap-raw-new-cap')) $('ap-raw-new-cap').value = '';
+            e.target.value = '';
+            if (added > 0) {
+              renderRawAdminRows();
+              renderGalleryAdminRows();
+              showToast(`${added}টি Raw ফটো যুক্ত হয়েছে! লাইভ করতে নিচে Save বাটনে ক্লিক করুন।`);
+            }
+          } catch (err) {
+            showToast(err?.message || 'Raw ফটো যুক্ত করা যায়নি।', true);
+          }
+        };
+      }
 
       const newImgInput = $('ap-new-img-url');
       const newImgPreview = $('ap-new-img-preview');
@@ -6720,6 +7109,7 @@
         const url = normalizeImageUrl($('ap-new-img-url').value);
         if (!url) return showToast('প্রথমে একটি সঠিক Image URL পেস্ট করুন।', true);
         if (!Array.isArray(state.product.images)) state.product.images = [];
+        if (state.product.images.length >= 20) return showToast('সর্বোচ্চ ২০টি ছবি যোগ করা যাবে।', true);
         state.product.images.push({
           url,
           color: $('ap-new-img-color').value.trim() || 'All',
@@ -6727,25 +7117,39 @@
         });
         $('ap-new-img-url').value = '';
         if (newImgPreview) newImgPreview.style.display = 'none';
+        renderRawAdminRows();
         renderGalleryAdminRows();
         showToast('ছবিটি গ্যালারিতে যুক্ত হয়েছে! লাইভ করতে নিচে Save বাটনে ক্লিক করুন।');
       };
 
       $('ap-upload-img-file').onchange = async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        if (!storage) await ensureFullFirebaseSdk();
-        if (!storage) return showToast('Storage সংযোগ পাওয়া যায়নি। সরাসরি Image URL ব্যবহার করুন।', true);
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        if (!Array.isArray(state.product.images)) state.product.images = [];
+        let added = 0;
         try {
-          showToast('Uploading image...');
-          const sRef = storageRef(storage, `products/${Date.now()}_${file.name}`);
-          await uploadBytes(sRef, file);
-          const url = await getDownloadURL(sRef);
-          state.product.images.push({ url, color: 'All', caption: file.name });
-          renderGalleryAdminRows();
-          showToast('Image uploaded! Click Save All Product Changes to publish.');
+          showToast('ছবি প্রস্তুত হচ্ছে...');
+          for (const file of files) {
+            if (state.product.images.length >= 20) {
+              showToast('সর্বোচ্চ ২০টি ছবি যোগ করা যাবে।', true);
+              break;
+            }
+            const url = await uploadOrCompressAdminPhoto(file, 'products');
+            state.product.images.push({
+              url,
+              color: $('ap-new-img-color')?.value.trim() || 'All',
+              caption: $('ap-new-img-cap')?.value.trim() || file.name
+            });
+            added += 1;
+          }
+          e.target.value = '';
+          if (added > 0) {
+            renderRawAdminRows();
+            renderGalleryAdminRows();
+            showToast(`${added}টি ছবি গ্যালারিতে যুক্ত হয়েছে! লাইভ করতে নিচে Save করুন।`);
+          }
         } catch (err) {
-          showToast('Storage upload failed (check Firebase Storage rules/enablement). You can paste image URLs directly.', true);
+          showToast(err?.message || 'ছবি যুক্ত করা যায়নি।', true);
         }
       };
 
@@ -6812,18 +7216,14 @@
             const idx = Number(fileInp.dataset.idx);
             const file = e.target.files?.[0];
             if (!file) return;
-            if (!storage) await ensureFullFirebaseSdk();
-            if (!storage) return showToast('Storage সংযোগ পাওয়া যায়নি। সরাসরি ছবির URL পেস্ট করুন।', true);
             try {
-              showToast('রিভিউয়ের ছবি আপলোড হচ্ছে...');
-              const sRef = storageRef(storage, `products/reviews/${Date.now()}_${file.name}`);
-              await uploadBytes(sRef, file);
-              const url = await getDownloadURL(sRef);
+              showToast('রিভিউয়ের ছবি প্রস্তুত হচ্ছে...');
+              const url = await uploadOrCompressAdminPhoto(file, 'products/reviews');
               state.product.reviews[idx].photoUrl = url;
               renderReviewsAdminRows();
-              showToast('রিভিউয়ের ছবি আপলোড হয়েছে! লাইভ করতে নিচে Save করুন।');
-            } catch {
-              showToast('Storage আপলোড হয়নি। সরাসরি Image URL পেস্ট করুন।', true);
+              showToast('রিভিউয়ের ছবি যুক্ত হয়েছে! লাইভ করতে নিচে Save করুন।');
+            } catch (err) {
+              showToast(err?.message || 'রিভিউয়ের ছবি যুক্ত করা যায়নি।', true);
             }
           };
         });
@@ -6950,18 +7350,34 @@
               caption: $('ap-new-img-cap')?.value.trim() || ''
             });
             if ($('ap-new-img-url')) $('ap-new-img-url').value = '';
+            if ($('ap-new-img-preview')) $('ap-new-img-preview').style.display = 'none';
           }
 
-          // Sync main hero banner image URL into images[0]
+          // Sync pending new raw detail photo URL if typed before Save
+          const pendingRawUrl = normalizeImageUrl($('ap-raw-new-url')?.value);
+          if (pendingRawUrl) {
+            if (!state.product.images) state.product.images = [];
+            state.product.images.push({
+              url: pendingRawUrl,
+              color: 'Detail',
+              caption: $('ap-raw-new-cap')?.value.trim() || 'ট্রাউজারের খুঁটিনাটি ডিটেইল'
+            });
+            if ($('ap-raw-new-url')) $('ap-raw-new-url').value = '';
+            if ($('ap-raw-new-cap')) $('ap-raw-new-cap').value = '';
+            if ($('ap-raw-new-preview')) $('ap-raw-new-preview').style.display = 'none';
+          }
+
+          // Sync main hero banner image URL into images[0] (max 20 images per Firestore rules)
           const heroImgUrl = normalizeImageUrl($('ap-hero-img-url')?.value);
-          const imagesList = Array.isArray(state.product.images) ? [...state.product.images] : [];
+          const rawImagesArr = Array.isArray(state.product.images) ? state.product.images.filter((im) => im && im.url) : [];
           if (heroImgUrl) {
-            if (imagesList.length > 0) {
-              imagesList[0] = { ...imagesList[0], url: heroImgUrl };
+            if (rawImagesArr.length > 0) {
+              rawImagesArr[0] = { ...rawImagesArr[0], url: heroImgUrl };
             } else {
-              imagesList.unshift({ url: heroImgUrl, color: 'All', caption: $('ap-name').value.trim() });
+              rawImagesArr.unshift({ url: heroImgUrl, color: 'All', caption: $('ap-name').value.trim() });
             }
           }
+          const imagesList = rawImagesArr.slice(0, 20);
 
           // Sync pending new review if typed before Save
           const pendingRevName = $('ap-new-rev-name')?.value.trim();
@@ -7045,6 +7461,7 @@
           renderBundleCards();
           renderOrderBuilder();
           renderColorAdminRows();
+          renderRawAdminRows();
           renderGalleryAdminRows();
           renderReviewsAdminRows();
           await invalidateServerCache();
