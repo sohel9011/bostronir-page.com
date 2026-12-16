@@ -1856,22 +1856,21 @@
       gap: 8px 16px;
     }
 
-    .footer-admin-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #b8dec8;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background 0.16s ease, color 0.16s ease;
+    #admin-login-modal #btn-admin-google,
+    #admin-login-modal #btn-admin-signup,
+    #admin-login-modal #btn-admin-reset-pw {
+      white-space: normal;
+      height: auto;
+      line-height: 1.35;
+      text-align: center;
+      padding: 10px 14px;
     }
 
-    .footer-admin-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
+    #admin-email-input[readonly] {
+      background: #f4f7f5;
+      color: var(--ink-primary);
+      font-weight: 600;
+      cursor: default;
     }
 
     /* Lightweight GPU Scroll Reveal Animations */
@@ -2934,7 +2933,6 @@
       </div>
       <div class="footer-bottom">
         <span id="footer-copyright">© ২০২৬ বস্ত্রনীড়. সর্বস্বত্ব সংরক্ষিত।</span>
-        <button type="button" id="footer-admin-btn" class="footer-admin-btn">অ্যাডমিন লগইন</button>
       </div>
     </div>
   </footer>
@@ -2984,7 +2982,7 @@
     </div>
   </div>
 
-  <!-- Hidden Admin Login Modal (Triggered by 5 logo clicks, Ctrl+Shift+A, or ?admin=1) -->
+  <!-- Hidden Admin Login Modal (Triggered by 5 logo clicks, long-press, Ctrl+Shift+A, #admin, or ?admin=1) -->
   <div id="admin-login-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Admin Authentication">
     <div class="modal-panel" style="max-width:450px;">
       <div class="modal-header">
@@ -2992,7 +2990,7 @@
         <button type="button" id="admin-login-close" class="modal-close" aria-label="Close">&times;</button>
       </div>
       <div style="margin-bottom:14px;">
-        <button type="button" id="btn-admin-google" class="btn-sm primary" style="width:100%;justify-content:center;min-height:44px;font-size:0.96rem;">
+        <button type="button" id="btn-admin-google" class="btn-sm primary" style="width:100%;justify-content:center;min-height:46px;font-size:0.95rem;">
           Google দিয়ে সরাসরি লগইন করুন (Sign in with Google)
         </button>
         <div id="admin-newtab-wrap" style="display:none;margin-top:8px;padding:10px;background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;font-size:0.84rem;color:#78350f;">
@@ -3007,8 +3005,9 @@
       </div>
       <form id="admin-login-form">
         <div class="form-group">
-          <label class="form-label" for="admin-email-input">অ্যাডমিন ইমেইল (Admin Email)</label>
-          <input type="email" id="admin-email-input" class="form-control" placeholder="sohel901190@gmail.com" autocomplete="email" required />
+          <label class="form-label" for="admin-email-input">অনুমোদিত অ্যাডমিন ইমেইল (Admin Email)</label>
+          <input type="email" id="admin-email-input" class="form-control" value="sohel901190@gmail.com" autocomplete="email" readonly required />
+          <div style="margin-top:4px;font-size:0.78rem;color:var(--ink-muted);">নিরাপত্তার জন্য শুধুমাত্র sohel901190@gmail.com দিয়ে লগইন অনুমোদিত।</div>
         </div>
         <div class="form-group">
           <label class="form-label" for="admin-pass-input">পাসওয়ার্ড (Password — কমপক্ষে ৬ অক্ষর)</label>
@@ -3016,7 +3015,7 @@
         </div>
         <div id="admin-login-error" class="field-error" style="margin-bottom:12px;line-height:1.5;"></div>
         <div id="admin-verify-wrap" style="display:none;margin-bottom:12px;padding:10px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;font-size:0.86rem;">
-          <span>আপনার ইমেইল এখনো ভেরিফাই করা হয়নি। ইনবক্স/স্প্যাম ফোল্ডারে যাওয়া লিংকে ক্লিক করে ভেরিফাই করুন।</span>
+          <span>আপনার ইমেইল এখনো ভেরিফাই করা হয়নি। ইনবক্স/স্প্যাম ফোল্ডারে যাওয়া লিংকে ক্লিক করে ভেরিফাই করুন, অথবা উপরে Google দিয়ে সরাসরি লগইন করুন।</span>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
             <button type="button" id="btn-send-verify-email" class="btn-sm orange">ভেরিফিকেশন ইমেইল পাঠান</button>
             <button type="button" id="btn-recheck-verify" class="btn-sm primary">ভেরিফাই করেছি — প্রবেশ করুন</button>
@@ -3224,6 +3223,17 @@
       WRITE: 'write'
     };
 
+    const ALLOWED_ADMIN_EMAIL = 'sohel901190@gmail.com';
+    const FALLBACK_FB_CONFIG = {
+      projectId: 'turing-reducer-k5v9p',
+      appId: '1:692434569438:web:3af59068906d99aec01a4f',
+      apiKey: 'AIzaSyDP2f62qisSy19OwzqKVsdDsDnhFcqvnSY',
+      authDomain: 'turing-reducer-k5v9p.firebaseapp.com',
+      firestoreDatabaseId: 'ai-studio-5f58b62a-71c2-44a0-9c1c-c9136652d399',
+      storageBucket: 'turing-reducer-k5v9p.firebasestorage.app',
+      messagingSenderId: '692434569438'
+    };
+
     let fbConfigCache = null;
     let firebaseApp = null;
     let auth = null;
@@ -3233,17 +3243,35 @@
     let firestoreSdkPromise = null;
     let fullFirebaseSdkPromise = null;
     let googleProvider = null;
+    let lastFirebaseInitError = '';
 
     let redirectResultHandled = false;
 
     const STORE_CACHE_KEY = 'bostronir_storefront_v2';
     let lastStorefrontFingerprint = '';
 
+    async function loadFirebaseModule(localImporter, cdnUrl) {
+      try {
+        return await localImporter();
+      } catch (localErr) {
+        console.warn('Local Firebase module fallback to CDN:', cdnUrl, localErr);
+        return await import(/* @vite-ignore */ cdnUrl);
+      }
+    }
+
     async function getClientFbConfig() {
       if (fbConfigCache) return fbConfigCache;
-      const res = await fetch('./firebase-applet-config.json', { cache: 'no-store' });
-      if (!res.ok) throw new Error('Failed to load firebase-applet-config.json');
-      fbConfigCache = await res.json();
+      try {
+        const res = await fetch('./firebase-applet-config.json', { cache: 'no-store' });
+        if (res.ok) {
+          const parsed = await res.json();
+          if (parsed?.apiKey && parsed?.projectId) {
+            fbConfigCache = parsed;
+            return fbConfigCache;
+          }
+        }
+      } catch (_) {}
+      fbConfigCache = FALLBACK_FB_CONFIG;
       return fbConfigCache;
     }
 
@@ -3275,8 +3303,8 @@
         try {
           const [cfg, appMod, fsMod] = await Promise.all([
             getClientFbConfig(),
-            import('firebase/app'),
-            import('firebase/firestore')
+            loadFirebaseModule(() => import('firebase/app'), 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js'),
+            loadFirebaseModule(() => import('firebase/firestore'), 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js')
           ]);
           initializeApp = appMod.initializeApp;
           getFirestore = fsMod.getFirestore;
@@ -3300,6 +3328,7 @@
           return true;
         } catch (err) {
           console.error('Firestore lazy init failed:', err);
+          lastFirebaseInitError = err?.message || String(err);
           firestoreSdkPromise = null;
           return false;
         }
@@ -3308,16 +3337,20 @@
     }
 
     async function ensureFullFirebaseSdk() {
-      if (auth && db) return true;
+      if (auth) {
+        if (!db) ensureFirestoreSdk().catch(() => false);
+        return true;
+      }
       if (fullFirebaseSdkPromise) return fullFirebaseSdkPromise;
       fullFirebaseSdkPromise = (async () => {
         try {
-          const fsOk = await ensureFirestoreSdk();
-          if (!fsOk) return false;
-          const [cfg, authMod] = await Promise.all([
+          lastFirebaseInitError = '';
+          const [cfg, appMod, authMod] = await Promise.all([
             getClientFbConfig(),
-            import('firebase/auth')
+            loadFirebaseModule(() => import('firebase/app'), 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js'),
+            loadFirebaseModule(() => import('firebase/auth'), 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js')
           ]);
+          initializeApp = appMod.initializeApp;
           getAuth = authMod.getAuth;
           onAuthStateChanged = authMod.onAuthStateChanged;
           signInWithEmailAndPassword = authMod.signInWithEmailAndPassword;
@@ -3337,7 +3370,10 @@
           if (!auth) {
             auth = getAuth(firebaseApp);
             googleProvider = new GoogleAuthProvider();
-            googleProvider.setCustomParameters({ prompt: 'select_account' });
+            googleProvider.setCustomParameters({
+              prompt: 'select_account',
+              login_hint: ALLOWED_ADMIN_EMAIL
+            });
             onAuthStateChanged(auth, async (user) => {
               state.currentUser = user;
               state.isAdmin = user ? await verifyIsAdminUser(user) : false;
@@ -3353,9 +3389,17 @@
             });
           }
 
+          // Initialize Firestore independently so Firestore failures never block Admin Auth
+          ensureFirestoreSdk().then((fsOk) => {
+            if (fsOk) testConnection().catch(() => {});
+          }).catch(() => {});
+
           // Load Storage non-blockingly so Storage issues never block Admin Login
           if (!storage) {
-            import('firebase/storage').then((stMod) => {
+            loadFirebaseModule(
+              () => import('firebase/storage'),
+              'https://www.gstatic.com/firebasejs/11.6.0/firebase-storage.js'
+            ).then((stMod) => {
               getStorage = stMod.getStorage;
               storageRef = stMod.ref;
               uploadBytes = stMod.uploadBytes;
@@ -3376,7 +3420,8 @@
                   $('admin-login-modal')?.classList.remove('open');
                   openAdminDashboard();
                 } else {
-                  $('admin-login-error').textContent = `দুঃখিত, ${res.user.email} অ্যাডমিন হিসেবে অনুমোদিত নয়।`;
+                  $('admin-login-error').textContent = `অ্যাক্সেস অনুমোদিত নয় (${res.user.email})। শুধুমাত্র ${ALLOWED_ADMIN_EMAIL} দিয়ে লগইন করুন।`;
+                  await signOut(auth).catch(() => {});
                   $('admin-login-modal')?.classList.add('open');
                 }
               }
@@ -3390,10 +3435,10 @@
             }
           }
 
-          testConnection().catch(() => {});
-          return true;
+          return Boolean(auth);
         } catch (err) {
           console.error('Full Firebase lazy init failed:', err);
+          lastFirebaseInitError = err?.message || String(err);
           fullFirebaseSdkPromise = null;
           return false;
         }
@@ -5233,14 +5278,6 @@
     let logoClickTimer = null;
 
     function setupSecretAdminTriggers() {
-      const footerAdminBtn = $('footer-admin-btn');
-      if (footerAdminBtn) {
-        footerAdminBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          openAdminEntry();
-        });
-      }
-
       const bindLongPress = (el) => {
         if (!el) return;
         let pressTimer = null;
@@ -5288,7 +5325,7 @@
       const code = err?.code || '';
       const msg = err?.message || '';
       if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-        return 'ইমেইল বা পাসওয়ার্ড ভুল, অথবা এই ইমেইলে এখনো পাসওয়ার্ড তৈরি করা হয়নি। প্রথমবার হলে নিচে "প্রথমবার? পাসওয়ার্ড সেট করুন" বাটনে ক্লিক করুন অথবা উপরে Google দিয়ে লগইন করুন।';
+        return 'ইমেইল বা পাসওয়ার্ড ভুল, অথবা এই ইমেইলে এখনো পাসওয়ার্ড তৈরি করা হয়নি। প্রথমবার হলে নিচে "প্রথমবার? পাসওয়ার্ড সেট করুন" বাটনে ক্লিক করুন অথবা উপরে Google দিয়ে সরাসরি লগইন করুন।';
       }
       if (code === 'auth/email-already-in-use') {
         return 'এই ইমেইলে আগেই অ্যাকাউন্ট তৈরি আছে। উপরে "ইমেইল দিয়ে লগইন করুন" অথবা "পাসওয়ার্ড রিসেট" ব্যবহার করুন।';
@@ -5317,21 +5354,10 @@
       return msg || 'লগইন ব্যর্থ হয়েছে। আবার চেষ্টা করুন।';
     }
 
-    const BOOTSTRAP_ADMIN_EMAILS = ['sohel901190@gmail.com', 'dilmohammad9011@gmail.com'];
-
     async function verifyIsAdminUser(user) {
-      if (!user || !db) return false;
+      if (!user) return false;
       const email = String(user.email || '').trim().toLowerCase();
-      // Primary bootstrapped admin check (requires verified email)
-      if (BOOTSTRAP_ADMIN_EMAILS.includes(email) && user.emailVerified) {
-        return true;
-      }
-      try {
-        const adminSnap = await getDoc(doc(db, 'admins', user.uid));
-        return adminSnap.exists();
-      } catch (_) {
-        return false;
-      }
+      return email === ALLOWED_ADMIN_EMAIL && Boolean(user.emailVerified);
     }
 
     function isInAppWebView() {
@@ -5345,6 +5371,7 @@
 
     async function openAdminEntry() {
       const loginModal = $('admin-login-modal');
+      if ($('admin-email-input')) $('admin-email-input').value = ALLOWED_ADMIN_EMAIL;
       if (loginModal && !state.isAdmin) {
         $('admin-verify-wrap').style.display = 'none';
         if ($('admin-newtab-wrap')) {
@@ -5365,14 +5392,21 @@
       const ok = await ensureFullFirebaseSdk();
       if ($('toast-container')) $('toast-container').innerHTML = '';
       if (ok && auth?.currentUser && !state.isAdmin) {
-        state.currentUser = auth.currentUser;
-        state.isAdmin = await verifyIsAdminUser(auth.currentUser);
+        const currentEmail = String(auth.currentUser.email || '').trim().toLowerCase();
+        if (currentEmail && currentEmail !== ALLOWED_ADMIN_EMAIL) {
+          await signOut(auth).catch(() => {});
+          state.currentUser = null;
+          state.isAdmin = false;
+        } else {
+          state.currentUser = auth.currentUser;
+          state.isAdmin = await verifyIsAdminUser(auth.currentUser);
+        }
       }
       if (ok && state.currentUser && state.isAdmin) {
         loginModal?.classList.remove('open');
         openAdminDashboard();
       } else if (!ok) {
-        $('admin-login-error').textContent = 'Firebase Auth সার্ভিস লোড হতে সমস্যা হয়েছে। পেজ রিলোড করে আবার চেষ্টা করুন।';
+        $('admin-login-error').textContent = `Firebase Auth সার্ভিস লোড হতে সমস্যা হয়েছে${lastFirebaseInitError ? ` (${lastFirebaseInitError})` : ''}। পেজ রিলোড করে আবার চেষ্টা করুন।`;
         loginModal?.classList.add('open');
       }
     }
@@ -5383,13 +5417,18 @@
       errEl.textContent = '';
       $('admin-verify-wrap').style.display = 'none';
 
-      const sdkOk = await ensureFullFirebaseSdk();
-      if (!sdkOk || !auth) {
-        errEl.textContent = 'Auth সংযোগ প্রস্তুত করা যায়নি। পেজ রিলোড করে চেষ্টা করুন।';
+      const email = ($('admin-email-input').value || ALLOWED_ADMIN_EMAIL).trim().toLowerCase();
+      if (email !== ALLOWED_ADMIN_EMAIL) {
+        errEl.textContent = `দুঃখিত, শুধুমাত্র ${ALLOWED_ADMIN_EMAIL} দিয়ে লগইন করা যাবে।`;
         return;
       }
 
-      const email = $('admin-email-input').value.trim();
+      const sdkOk = await ensureFullFirebaseSdk();
+      if (!sdkOk || !auth) {
+        errEl.textContent = `Auth সংযোগ প্রস্তুত করা যায়নি${lastFirebaseInitError ? ` (${lastFirebaseInitError})` : ''}। পেজ রিলোড করে চেষ্টা করুন।`;
+        return;
+      }
+
       const pass = $('admin-pass-input').value;
       const btn = $('btn-admin-signin');
       const prevText = btn.textContent;
@@ -5397,16 +5436,17 @@
       btn.textContent = 'লগইন হচ্ছে...';
 
       try {
-        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        const cred = await signInWithEmailAndPassword(auth, ALLOWED_ADMIN_EMAIL, pass);
+        const signedEmail = String(cred.user?.email || '').trim().toLowerCase();
+        if (signedEmail !== ALLOWED_ADMIN_EMAIL) {
+          errEl.textContent = `দুঃখিত, শুধুমাত্র ${ALLOWED_ADMIN_EMAIL} দিয়ে লগইন করা যাবে।`;
+          await signOut(auth).catch(() => {});
+          return;
+        }
         const ok = await verifyIsAdminUser(cred.user);
         if (!ok) {
-          if (!cred.user.emailVerified) {
-            $('admin-verify-wrap').style.display = 'block';
-            errEl.textContent = 'লগইন হয়েছে, কিন্তু আপনার ইমেইল এখনো ভেরিফাই করা হয়নি।';
-          } else {
-            errEl.textContent = `দুঃখিত, ${cred.user.email} অ্যাডমিন হিসেবে অনুমোদিত নয়।`;
-            await signOut(auth);
-          }
+          $('admin-verify-wrap').style.display = 'block';
+          errEl.textContent = 'লগইন হয়েছে, কিন্তু আপনার ইমেইল এখনো ভেরিফাই করা হয়নি। উপরে "Google দিয়ে সরাসরি লগইন করুন" বাটনে ক্লিক করলে সাথে সাথে প্রবেশ করতে পারবেন।';
           return;
         }
         state.currentUser = cred.user;
@@ -5426,25 +5466,30 @@
       errEl.textContent = '';
       $('admin-verify-wrap').style.display = 'none';
 
-      const sdkOk = await ensureFullFirebaseSdk();
-      if (!sdkOk || !auth) {
-        errEl.textContent = 'Auth সংযোগ প্রস্তুত করা যায়নি।';
+      const email = ($('admin-email-input').value || ALLOWED_ADMIN_EMAIL).trim().toLowerCase();
+      if (email !== ALLOWED_ADMIN_EMAIL) {
+        errEl.textContent = `দুঃখিত, শুধুমাত্র ${ALLOWED_ADMIN_EMAIL} অনুমোদিত।`;
         return;
       }
 
-      const email = $('admin-email-input').value.trim();
+      const sdkOk = await ensureFullFirebaseSdk();
+      if (!sdkOk || !auth) {
+        errEl.textContent = `Auth সংযোগ প্রস্তুত করা যায়নি${lastFirebaseInitError ? ` (${lastFirebaseInitError})` : ''}।`;
+        return;
+      }
+
       const pass = $('admin-pass-input').value;
-      if (!email || pass.length < 6) {
-        errEl.textContent = 'প্রথমে উপরে আপনার অনুমোদিত অ্যাডমিন ইমেইল এবং কমপক্ষে ৬ অক্ষরের একটি নতুন পাসওয়ার্ড লিখুন।';
+      if (pass.length < 6) {
+        errEl.textContent = 'প্রথমে কমপক্ষে ৬ অক্ষরের একটি নতুন পাসওয়ার্ড লিখুন।';
         return;
       }
 
       try {
-        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        const cred = await createUserWithEmailAndPassword(auth, ALLOWED_ADMIN_EMAIL, pass);
         await sendEmailVerification(cred.user);
         $('admin-verify-wrap').style.display = 'block';
         showToast('অ্যাকাউন্ট তৈরি হয়েছে! আপনার ইমেইলে ভেরিফিকেশন লিংক পাঠানো হয়েছে।');
-        errEl.textContent = 'আপনার ইমেইলের ইনবক্স/স্প্যাম চেক করে ভেরিফিকেশন লিংকে ক্লিক করুন, তারপর নিচের "ভেরিফাই করেছি — প্রবেশ করুন" বাটনে ক্লিক করুন।';
+        errEl.textContent = 'আপনার ইমেইলের ইনবক্স/স্প্যাম চেক করে ভেরিফিকেশন লিংকে ক্লিক করুন, তারপর "ভেরিফাই করেছি — প্রবেশ করুন" বাটনে ক্লিক করুন (অথবা সরাসরি Google দিয়ে লগইন করুন)।';
       } catch (err) {
         errEl.textContent = formatAuthErrorBn(err);
       }
@@ -5468,21 +5513,25 @@
       }
 
       try {
-        // Note: openAdminEntry pre-warms Firebase SDK so auth is normally already loaded
-        // on click (preserving the mobile browser user-gesture window for popups).
         if (!auth || !googleProvider) {
           const sdkOk = await ensureFullFirebaseSdk();
           if (!sdkOk || !auth) {
-            errEl.textContent = 'Auth সংযোগ প্রস্তুত করা যায়নি। পেজ রিলোড করে চেষ্টা করুন।';
+            errEl.textContent = `Auth সংযোগ প্রস্তুত করা যায়নি${lastFirebaseInitError ? ` (${lastFirebaseInitError})` : ''}। পেজ রিলোড করে চেষ্টা করুন।`;
             return;
           }
         }
 
         const cred = await signInWithPopup(auth, googleProvider);
+        const signedEmail = String(cred.user?.email || '').trim().toLowerCase();
+        if (signedEmail !== ALLOWED_ADMIN_EMAIL) {
+          errEl.textContent = `অ্যাক্সেস অনুমোদিত নয় (${cred.user.email})। শুধুমাত্র ${ALLOWED_ADMIN_EMAIL} দিয়ে লগইন করুন।`;
+          await signOut(auth).catch(() => {});
+          return;
+        }
         const ok = await verifyIsAdminUser(cred.user);
         if (!ok) {
-          errEl.textContent = `Access denied for ${cred.user.email}. শুধুমাত্র অনুমোদিত অ্যাডমিন প্রবেশ করতে পারবেন।`;
-          await signOut(auth);
+          errEl.textContent = `দুঃখিত, ${ALLOWED_ADMIN_EMAIL} ভেরিফাইড হিসেবে পাওয়া যায়নি।`;
+          await signOut(auth).catch(() => {});
           return;
         }
         state.currentUser = cred.user;
@@ -5527,6 +5576,7 @@
       if (!state.isAdmin || isOpeningAdminDash) return;
       isOpeningAdminDash = true;
       try {
+        if (!db) await ensureFirestoreSdk();
         $('admin-user-email').textContent = state.currentUser?.email || '';
         const dash = $('admin-dashboard');
         dash.classList.add('open');
@@ -5552,10 +5602,6 @@
         if (prefSnap.exists()) {
           state.adminPrefs = { ...state.adminPrefs, ...prefSnap.data() };
         }
-      } catch (_) {}
-      try {
-        const adminsSnap = await getDocs(query(collection(db, 'admins'), limit(50)));
-        state.adminUsersList = adminsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
       } catch (_) {}
     }
 
@@ -7265,44 +7311,25 @@
           </div>
         </div>
 
-        <div class="admin-grid-2">
-          <div class="admin-card">
-            <h3>Order Notification &amp; Operational Preferences</h3>
-            <form id="admin-prefs-form">
-              <div class="form-group">
-                <label class="form-label">
-                  <input type="checkbox" id="pref-sound" ${state.adminPrefs.soundAlertOnNewOrder ? 'checked' : ''} />
-                  Enable Sound Alert on Dashboard Refresh
-                </label>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Daily Target Orders</label>
-                <input type="number" id="pref-target" class="form-control tabular-nums" value="${Number(state.adminPrefs.dailyTargetOrders || 50)}" />
-              </div>
-              <div class="form-group">
-                <label class="form-label">Internal Admin Notes</label>
-                <textarea id="pref-notes" class="form-control">${escapeHtml(state.adminPrefs.adminNotes || '')}</textarea>
-              </div>
-              <button type="submit" class="btn-sm primary">Save Preferences</button>
-            </form>
-          </div>
-
-          <div class="admin-card">
-            <h3>Authorized Admin Users (/admins)</h3>
-            <div style="margin-bottom:12px;">
-              ${state.adminUsersList.map((a) => `
-                <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--brand-border);border-radius:6px;margin-bottom:6px;font-size:0.86rem;">
-                  <div><strong>${escapeHtml(a.email)}</strong><br/><code style="font-size:0.78rem;">${escapeHtml(a.uid)}</code></div>
-                  ${a.uid !== state.currentUser?.uid ? `<button type="button" class="btn-sm danger rm-admin-btn" data-uid="${escapeHtml(a.uid)}">Remove</button>` : '<span>You</span>'}
-                </div>
-              `).join('') || '<div style="font-size:0.86rem;color:var(--ink-muted);">No extra admins added yet.</div>'}
+        <div class="admin-card">
+          <h3>Order Notification &amp; Operational Preferences</h3>
+          <form id="admin-prefs-form">
+            <div class="form-group">
+              <label class="form-label">
+                <input type="checkbox" id="pref-sound" ${state.adminPrefs.soundAlertOnNewOrder ? 'checked' : ''} />
+                Enable Sound Alert on Dashboard Refresh
+              </label>
             </div>
-            <form id="add-admin-form" style="display:grid;gap:8px;">
-              <input type="text" id="new-admin-uid" class="form-control" placeholder="Firebase User UID" required />
-              <input type="email" id="new-admin-email" class="form-control" placeholder="Admin Email" required />
-              <button type="submit" class="btn-sm primary">Add Authorized Admin</button>
-            </form>
-          </div>
+            <div class="form-group">
+              <label class="form-label">Daily Target Orders</label>
+              <input type="number" id="pref-target" class="form-control tabular-nums" value="${Number(state.adminPrefs.dailyTargetOrders || 50)}" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Internal Admin Notes</label>
+              <textarea id="pref-notes" class="form-control">${escapeHtml(state.adminPrefs.adminNotes || '')}</textarea>
+            </div>
+            <button type="submit" class="btn-sm primary">Save Preferences</button>
+          </form>
         </div>
       `;
 
@@ -7338,41 +7365,6 @@
           showToast('Failed to save preferences.', true);
         }
       };
-
-      $('add-admin-form').onsubmit = async (e) => {
-        e.preventDefault();
-        const uid = $('new-admin-uid').value.trim();
-        const email = $('new-admin-email').value.trim();
-        try {
-          await setDoc(doc(db, 'admins', uid), {
-            uid,
-            email,
-            role: 'admin',
-            addedAt: serverTimestamp()
-          });
-          showToast('Authorized admin added.');
-          await loadAdminInitialData();
-          renderAdminSettingsTab(root);
-        } catch (err) {
-          showToast('Failed to add admin.', true);
-        }
-      };
-
-      root.querySelectorAll('.rm-admin-btn').forEach((btn) => {
-        btn.onclick = async () => {
-          const uid = btn.dataset.uid;
-          const ok = await showConfirmModal('Remove Admin', `Revoke admin access for UID ${uid}?`);
-          if (!ok) return;
-          try {
-            await deleteDoc(doc(db, 'admins', uid));
-            state.adminUsersList = state.adminUsersList.filter((x) => x.uid !== uid);
-            renderAdminSettingsTab(root);
-            showToast('Admin removed.');
-          } catch (err) {
-            showToast('Failed to remove admin.', true);
-          }
-        };
-      });
     }
 
     // =========================================================================
@@ -7515,11 +7507,16 @@
       $('btn-admin-google').onclick = handleAdminGoogleLogin;
       if ($('btn-admin-signup')) $('btn-admin-signup').onclick = handleAdminEmailSignup;
       $('btn-admin-reset-pw').onclick = async () => {
-        await ensureFullFirebaseSdk();
-        const email = $('admin-email-input').value.trim();
-        if (!email) return ($('admin-login-error').textContent = 'প্রথমে উপরে আপনার অ্যাডমিন ইমেইল লিখুন।');
+        const email = ($('admin-email-input').value || ALLOWED_ADMIN_EMAIL).trim().toLowerCase();
+        if (email !== ALLOWED_ADMIN_EMAIL) {
+          return ($('admin-login-error').textContent = `দুঃখিত, শুধুমাত্র ${ALLOWED_ADMIN_EMAIL} অনুমোদিত।`);
+        }
+        const sdkOk = await ensureFullFirebaseSdk();
+        if (!sdkOk || !auth) {
+          return ($('admin-login-error').textContent = `Auth সংযোগ প্রস্তুত করা যায়নি${lastFirebaseInitError ? ` (${lastFirebaseInitError})` : ''}।`);
+        }
         try {
-          await sendPasswordResetEmail(auth, email);
+          await sendPasswordResetEmail(auth, ALLOWED_ADMIN_EMAIL);
           showToast('পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে!');
         } catch (err) {
           $('admin-login-error').textContent = formatAuthErrorBn(err);

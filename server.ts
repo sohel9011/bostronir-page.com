@@ -170,15 +170,8 @@ async function verifyFirebaseBearerToken(authHeader: string | undefined): Promis
     if (!resp.ok) return false;
     const data = (await resp.json()) as { users?: Array<{ localId?: string; email?: string; emailVerified?: boolean }> };
     const user = data.users?.[0];
-    if (!user?.localId) return false;
-    const adminEmails = new Set(['sohel901190@gmail.com', 'dilmohammad9011@gmail.com']);
-    if (user.email && adminEmails.has(user.email.toLowerCase()) && user.emailVerified) return true;
-
-    const adminUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(fbConfig.projectId)}/databases/${encodeURIComponent(fbConfig.firestoreDatabaseId)}/documents/admins/${encodeURIComponent(user.localId)}?key=${encodeURIComponent(fbConfig.apiKey)}`;
-    const adminResp = await fetch(adminUrl, {
-      headers: { Authorization: `Bearer ${idToken}` }
-    });
-    return adminResp.ok;
+    if (!user?.localId || !user.email) return false;
+    return user.email.toLowerCase() === 'sohel901190@gmail.com' && Boolean(user.emailVerified);
   } catch {
     return false;
   }
