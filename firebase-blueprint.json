@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Single featured product configuration, pricing, variants, gallery, benefits, and hero marketing copy.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "badgeText": { "type": "string", "maxLength": 60 },
+        "heroHeadline": { "type": "string", "maxLength": 250 },
+        "heroSubheadline": { "type": "string", "maxLength": 500 },
+        "offerBannerText": { "type": "string", "maxLength": 250 },
+        "offerExpiryISO": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "fabricInfo": { "type": "string", "maxLength": 1000 },
+        "whyChooseTitle": { "type": "string", "maxLength": 200 },
+        "sectionCopy": { "type": "object" },
+        "features": { "type": "array" },
+        "benefits": { "type": "array" },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "images": { "type": "array" },
+        "reviews": { "type": "array" },
+        "colors": { "type": "array" },
+        "defaultColor": { "type": "string", "maxLength": 60 },
+        "sizes": { "type": "array" },
+        "originalPrice": { "type": "number" },
+        "currentPrice": { "type": "number" },
+        "inStock": { "type": "boolean" },
+        "bundles": { "type": "array" },
+        "bundlePrices": { "type": "object" },
+        "maxBundleQty": { "type": "integer" },
+        "maxBundlePrice": { "type": "number" },
+        "extraPiecePrice": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "originalPrice",
+        "currentPrice",
+        "inStock",
+        "bundlePrices",
+        "maxBundleQty",
+        "maxBundlePrice",
+        "extraPiecePrice",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public storefront contact info, legal pages, Meta Pixel ID, and Bangladesh delivery rate configuration.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "logoUrl": { "type": "string", "maxLength": 400 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "contactPhone": { "type": "string", "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "facebookPageUrl": { "type": "string", "maxLength": 300 },
+        "privacyPolicy": { "type": "string", "maxLength": 5000 },
+        "termsConditions": { "type": "string", "maxLength": 5000 },
+        "copyrightText": { "type": "string", "maxLength": 200 },
+        "insideDhakaCharge": { "type": "number" },
+        "outsideDhakaCharge": { "type": "number" },
+        "districtRates": { "type": "object" },
+        "upazilaRates": { "type": "object" },
+        "disabledDistricts": { "type": "array" },
+        "disabledUpazilas": { "type": "array" },
+        "metaPixelId": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "businessName",
+        "insideDhakaCharge",
+        "outsideDhakaCharge",
+        "districtRates",
+        "upazilaRates",
+        "disabledDistricts",
+        "disabledUpazilas",
+        "updatedAt"
+      ]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked question entry shown in the landing page accordion.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "answer": { "type": "string", "minLength": 3, "maxLength": 2000 },
+        "order": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "answer", "order", "active", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer Cash-on-Delivery order with multi-variant items, Bangladesh location, and server-verified totals.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 5, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mobile": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^01[3-9][0-9]{8}$" },
+        "district": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "upazila": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "productName": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "items": { "type": "array" },
+        "selectedColors": { "type": "array" },
+        "selectedSizes": { "type": "array" },
+        "totalQuantity": { "type": "integer" },
+        "bundleApplied": { "type": "string", "maxLength": 120 },
+        "unitPrice": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "processing", "delivered", "cancelled"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderCode",
+        "customerName",
+        "mobile",
+        "district",
+        "upazila",
+        "address",
+        "notes",
+        "productName",
+        "items",
+        "selectedColors",
+        "selectedSizes",
+        "totalQuantity",
+        "bundleApplied",
+        "unitPrice",
+        "subtotal",
+        "deliveryCharge",
+        "grandTotal",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator registry document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 5, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "addedAt"]
+    },
+    "AdminPreferences": {
+      "title": "AdminPreferences",
+      "description": "Private administrative notification and store operational preferences.",
+      "type": "object",
+      "properties": {
+        "soundAlertOnNewOrder": { "type": "boolean" },
+        "dailyTargetOrders": { "type": "integer" },
+        "adminNotes": { "type": "string", "maxLength": 2000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["soundAlertOnNewOrder", "dailyTargetOrders", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public single-product catalog document (products/main)."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public storefront branding, Pixel ID, and Bangladesh delivery rates (settings/site)."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Public FAQ accordion items managed by admin."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII; public create with server-verified pricing, admin-only read/update/delete."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin UIDs; admin-only read/write."
+    },
+    "/admin_settings/{prefId}": {
+      "schema": { "$ref": "#/entities/AdminPreferences" },
+      "description": "Private admin operational preferences; admin-only read/write."
+    }
+  }
+}

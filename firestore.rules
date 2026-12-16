@@ -1,0 +1,315 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email == 'sohel901190@gmail.com' && request.auth.token.email_verified == true)
+      );
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp;
+    }
+
+    // --- Validation Blueprints ---
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'name', 'originalPrice', 'currentPrice', 'inStock',
+          'bundlePrices', 'maxBundleQty', 'maxBundlePrice', 'extraPiecePrice', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'subtitle', 'badgeText', 'heroHeadline', 'heroSubheadline',
+          'offerBannerText', 'offerExpiryISO', 'description', 'fabricInfo',
+          'whyChooseTitle', 'sectionCopy', 'features', 'benefits', 'youtubeUrl', 'images', 'reviews',
+          'colors', 'defaultColor', 'sizes', 'originalPrice', 'currentPrice', 'inStock',
+          'bundles', 'bundlePrices', 'maxBundleQty', 'maxBundlePrice',
+          'extraPiecePrice', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 200
+        && (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 300))
+        && (!('badgeText' in data) || (data.badgeText is string && data.badgeText.size() <= 60))
+        && (!('heroHeadline' in data) || (data.heroHeadline is string && data.heroHeadline.size() <= 250))
+        && (!('heroSubheadline' in data) || (data.heroSubheadline is string && data.heroSubheadline.size() <= 500))
+        && (!('offerBannerText' in data) || (data.offerBannerText is string && data.offerBannerText.size() <= 250))
+        && (!('offerExpiryISO' in data) || (data.offerExpiryISO is string && data.offerExpiryISO.size() <= 40))
+        && (!('description' in data) || (data.description is string && data.description.size() <= 5000))
+        && (!('fabricInfo' in data) || (data.fabricInfo is string && data.fabricInfo.size() <= 1000))
+        && (!('whyChooseTitle' in data) || (data.whyChooseTitle is string && data.whyChooseTitle.size() <= 200))
+        && (!('sectionCopy' in data) || (data.sectionCopy is map && data.sectionCopy.size() <= 50))
+        && (!('youtubeUrl' in data) || (data.youtubeUrl is string && data.youtubeUrl.size() <= 300))
+        && (!('defaultColor' in data) || (data.defaultColor is string && data.defaultColor.size() <= 60))
+        && (!('features' in data) || (data.features is list && data.features.size() <= 25 && (data.features.size() == 0 || data.features[0] is string)))
+        && (!('benefits' in data) || (data.benefits is list && data.benefits.size() <= 15 && (data.benefits.size() == 0 || data.benefits[0] is map)))
+        && (!('images' in data) || (data.images is list && data.images.size() <= 20 && (data.images.size() == 0 || data.images[0] is map)))
+        && (!('reviews' in data) || (data.reviews is list && data.reviews.size() <= 20 && (data.reviews.size() == 0 || data.reviews[0] is map)))
+        && (!('colors' in data) || (data.colors is list && data.colors.size() <= 20 && (data.colors.size() == 0 || data.colors[0] is map)))
+        && (!('sizes' in data) || (data.sizes is list && data.sizes.size() <= 15 && (data.sizes.size() == 0 || data.sizes[0] is string)))
+        && (!('bundles' in data) || (data.bundles is list && data.bundles.size() <= 12 && (data.bundles.size() == 0 || data.bundles[0] is map)))
+        && data.originalPrice is number && data.originalPrice >= 0 && data.originalPrice <= 1000000
+        && data.currentPrice is number && data.currentPrice > 0 && data.currentPrice <= 1000000
+        && data.inStock is bool
+        && data.bundlePrices is map
+        && data.maxBundleQty is int && data.maxBundleQty >= 1 && data.maxBundleQty <= 50
+        && data.maxBundlePrice is number && data.maxBundlePrice >= 0 && data.maxBundlePrice <= 1000000
+        && data.extraPiecePrice is number && data.extraPiecePrice >= 0 && data.extraPiecePrice <= 1000000
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'businessName', 'insideDhakaCharge', 'outsideDhakaCharge',
+          'districtRates', 'upazilaRates', 'disabledDistricts', 'disabledUpazilas', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'businessName', 'logoUrl', 'tagline', 'contactPhone', 'whatsappNumber', 'facebookPageUrl',
+          'privacyPolicy', 'termsConditions', 'copyrightText',
+          'insideDhakaCharge', 'outsideDhakaCharge', 'districtRates', 'upazilaRates',
+          'disabledDistricts', 'disabledUpazilas', 'metaPixelId', 'updatedAt'
+        ])
+        && data.businessName is string && data.businessName.size() >= 2 && data.businessName.size() <= 120
+        && (!('logoUrl' in data) || (data.logoUrl is string && data.logoUrl.size() <= 400))
+        && (!('tagline' in data) || (data.tagline is string && data.tagline.size() <= 200))
+        && (!('contactPhone' in data) || (data.contactPhone is string && data.contactPhone.size() <= 30))
+        && (!('whatsappNumber' in data) || (data.whatsappNumber is string && data.whatsappNumber.size() <= 30))
+        && (!('facebookPageUrl' in data) || (data.facebookPageUrl is string && data.facebookPageUrl.size() <= 300))
+        && (!('privacyPolicy' in data) || (data.privacyPolicy is string && data.privacyPolicy.size() <= 5000))
+        && (!('termsConditions' in data) || (data.termsConditions is string && data.termsConditions.size() <= 5000))
+        && (!('copyrightText' in data) || (data.copyrightText is string && data.copyrightText.size() <= 200))
+        && (!('metaPixelId' in data) || (data.metaPixelId is string && data.metaPixelId.size() <= 64))
+        && data.insideDhakaCharge is number && data.insideDhakaCharge >= 0 && data.insideDhakaCharge <= 10000
+        && data.outsideDhakaCharge is number && data.outsideDhakaCharge >= 0 && data.outsideDhakaCharge <= 10000
+        && data.districtRates is map
+        && data.upazilaRates is map
+        && data.disabledDistricts is list && data.disabledDistricts.size() <= 64 && (data.disabledDistricts.size() == 0 || data.disabledDistricts[0] is string)
+        && data.disabledUpazilas is list && data.disabledUpazilas.size() <= 300 && (data.disabledUpazilas.size() == 0 || data.disabledUpazilas[0] is string)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidFaq(data) {
+      return data.keys().hasAll(['question', 'answer', 'order', 'active', 'updatedAt'])
+        && data.keys().hasOnly(['question', 'answer', 'order', 'active', 'updatedAt'])
+        && data.question is string && data.question.size() >= 3 && data.question.size() <= 300
+        && data.answer is string && data.answer.size() >= 3 && data.answer.size() <= 2000
+        && data.order is int && data.order >= 0 && data.order <= 1000
+        && data.active is bool
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderCode', 'customerName', 'mobile', 'district', 'upazila', 'address', 'notes',
+          'productName', 'items', 'selectedColors', 'selectedSizes', 'totalQuantity',
+          'bundleApplied', 'unitPrice', 'subtotal', 'deliveryCharge', 'grandTotal',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderCode', 'customerName', 'mobile', 'district', 'upazila', 'address', 'notes',
+          'productName', 'items', 'selectedColors', 'selectedSizes', 'totalQuantity',
+          'bundleApplied', 'unitPrice', 'subtotal', 'deliveryCharge', 'grandTotal',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.orderCode is string && data.orderCode.size() >= 5 && data.orderCode.size() <= 40 && data.orderCode.matches('^[A-Z0-9\\-]+$')
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120
+        && data.mobile is string && data.mobile.matches('^01[3-9][0-9]{8}$')
+        && data.district is string && data.district.size() >= 2 && data.district.size() <= 80
+        && data.upazila is string && data.upazila.size() >= 2 && data.upazila.size() <= 80
+        && data.address is string && data.address.size() >= 5 && data.address.size() <= 400
+        && data.notes is string && data.notes.size() <= 400
+        && data.productName is string && data.productName.size() >= 2 && data.productName.size() <= 200
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 30
+        && data.items[0] is map
+        && data.items[0].keys().hasAll(['color', 'size', 'quantity'])
+        && data.items[0].color is string && data.items[0].size is string
+        && data.items[0].quantity is int && data.items[0].quantity >= 1 && data.items[0].quantity <= 100
+        && data.selectedColors is list && data.selectedColors.size() >= 1 && data.selectedColors.size() <= 20 && data.selectedColors[0] is string
+        && data.selectedSizes is list && data.selectedSizes.size() >= 1 && data.selectedSizes.size() <= 20 && data.selectedSizes[0] is string
+        && data.totalQuantity is int && data.totalQuantity >= 1 && data.totalQuantity <= 100
+        && data.bundleApplied is string && data.bundleApplied.size() <= 120
+        && data.unitPrice is number && data.unitPrice > 0 && data.unitPrice <= 1000000
+        && data.subtotal is number && data.subtotal > 0 && data.subtotal <= 10000000
+        && data.deliveryCharge is number && data.deliveryCharge >= 0 && data.deliveryCharge <= 10000
+        && data.grandTotal is number && data.grandTotal == data.subtotal + data.deliveryCharge
+        && data.status in ['pending', 'confirmed', 'processing', 'delivered', 'cancelled']
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function expectedSubtotalForQty(prod, qty) {
+      let qtyKey = string(qty);
+      return (qtyKey in prod.bundlePrices)
+        ? prod.bundlePrices[qtyKey]
+        : ((qty > prod.maxBundleQty)
+            ? (prod.maxBundlePrice + (qty - prod.maxBundleQty) * prod.extraPiecePrice)
+            : (qty * prod.currentPrice));
+    }
+
+    function expectedDeliveryForArea(cfg, district, upazila) {
+      let upzKey = district + '::' + upazila;
+      return (upzKey in cfg.upazilaRates)
+        ? cfg.upazilaRates[upzKey]
+        : ((district in cfg.districtRates)
+            ? cfg.districtRates[district]
+            : ((district == 'ঢাকা') ? cfg.insideDhakaCharge : cfg.outsideDhakaCharge));
+    }
+
+    function isOrderPricingAuthoritative(data) {
+      let prodPath = /databases/$(database)/documents/products/main;
+      let cfgPath = /databases/$(database)/documents/settings/site;
+      let prodOk = !exists(prodPath) || (
+        get(prodPath).data.inStock == true &&
+        data.unitPrice == get(prodPath).data.currentPrice &&
+        data.subtotal == expectedSubtotalForQty(get(prodPath).data, data.totalQuantity)
+      );
+      let upzKey = data.district + '::' + data.upazila;
+      let cfgOk = !exists(cfgPath) || (
+        !(data.district in get(cfgPath).data.disabledDistricts) &&
+        !(upzKey in get(cfgPath).data.disabledUpazilas) &&
+        data.deliveryCharge == expectedDeliveryForArea(get(cfgPath).data, data.district, data.upazila)
+      );
+      return prodOk && cfgOk;
+    }
+
+    function isValidAdminUser(data, adminId) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'addedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'role', 'addedAt'])
+        && data.uid == adminId
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.role in ['super_admin', 'admin']
+        && isValidTimestamp(data.addedAt);
+    }
+
+    function isValidAdminPrefs(data) {
+      return data.keys().hasAll(['soundAlertOnNewOrder', 'dailyTargetOrders', 'updatedAt'])
+        && data.keys().hasOnly(['soundAlertOnNewOrder', 'dailyTargetOrders', 'adminNotes', 'updatedAt'])
+        && data.soundAlertOnNewOrder is bool
+        && data.dailyTargetOrders is int && data.dailyTargetOrders >= 0 && data.dailyTargetOrders <= 100000
+        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 2000))
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    // --- Collection Rules ---
+
+    // Connection check document (no PII)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Public single product catalog
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    // Public storefront settings (delivery rates, contact, pixel ID)
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(settingId)
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(settingId)
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(settingId);
+    }
+
+    // Public FAQs
+    match /faqs/{faqId} {
+      allow get: if isValidId(faqId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(faqId)
+        && isValidFaq(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(faqId)
+        && isValidFaq(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(faqId);
+    }
+
+    // Customer Orders (PII isolated: Admin-only read/update/delete; public create with server-verified totals)
+    match /orders/{orderId} {
+      allow get: if isAdmin() && isValidId(orderId);
+      allow list: if isAdmin();
+      allow create: if isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isOrderPricingAuthoritative(incoming());
+      allow update: if isAdmin()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().orderCode == existing().orderCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    // Authorized Admin Registry
+    match /admins/{adminId} {
+      allow get: if isAdmin() && isValidId(adminId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(adminId)
+        && isValidAdminUser(incoming(), adminId)
+        && incoming().addedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(adminId)
+        && isValidAdminUser(incoming(), adminId)
+        && incoming().addedAt == existing().addedAt;
+      allow delete: if isAdmin() && isValidId(adminId) && adminId != request.auth.uid;
+    }
+
+    // Private Admin Operational Preferences
+    match /admin_settings/{prefId} {
+      allow get: if isAdmin() && isValidId(prefId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(prefId)
+        && isValidAdminPrefs(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(prefId)
+        && isValidAdminPrefs(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(prefId);
+    }
+  }
+}
