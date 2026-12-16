@@ -196,25 +196,57 @@
     }
 
     .color-card-body {
-      padding: 12px 14px;
+      padding: 10px 12px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      flex: 1;
     }
 
     .color-card-title {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .color-card-meta {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .color-card-action {
-      font-size: 0.84rem;
+      margin-top: auto;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--brand-green);
+      background: var(--bg-soft);
+      border: 1px solid var(--brand-border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .color-product-card.active .color-card-action {
+      background: var(--brand-green);
+      color: #ffffff;
+      border-color: var(--brand-green);
     }
 
     .picker-preview-bar {
@@ -639,16 +671,23 @@
       border: 0;
     }
 
+    .video-frame-wrap.is-empty {
+      aspect-ratio: auto;
+      min-height: 170px;
+      background: linear-gradient(135deg, #0f2f1f 0%, #15432c 100%);
+    }
+
     .video-empty {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      min-height: 170px;
       height: 100%;
       color: #d1e7dc;
-      padding: 24px;
+      padding: 24px 16px;
       text-align: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     /* Section 4: Product Gallery */
@@ -1810,6 +1849,29 @@
       text-align: center;
       font-size: 0.88rem;
       color: #9ec4b0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 16px;
+    }
+
+    .footer-admin-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #b8dec8;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .footer-admin-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
     }
 
     /* Lightweight GPU Scroll Reveal Animations */
@@ -2155,125 +2217,225 @@
     /* Mobile-First Responsive Polish */
     @media (max-width: 639px) {
       .container {
-        padding: 0 14px;
+        padding: 0 12px;
       }
       .header-inner {
         height: 56px;
-        gap: 10px;
-      }
-      .brand-wordmark {
-        font-size: 1.1rem;
         gap: 8px;
       }
+      .brand-wordmark {
+        font-size: 1.08rem;
+        gap: 7px;
+      }
       .brand-logo-img {
-        height: 32px;
-        max-width: 110px;
+        height: 30px;
+        max-width: 100px;
       }
       .header-cta {
-        padding: 8px 14px;
-        font-size: 0.86rem;
+        padding: 8px 13px;
+        font-size: 0.84rem;
         min-height: 38px;
       }
       .hero-section {
-        padding: 18px 0 36px;
+        padding: 16px 0 32px;
       }
       .hero-grid {
-        gap: 18px;
+        gap: 16px;
       }
       .hero-media-caption {
         padding: 10px 12px;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         flex-wrap: wrap;
         gap: 6px;
       }
       .mega-offer-ribbon {
-        font-size: 0.82rem;
-        padding: 5px 12px;
+        font-size: 0.8rem;
+        padding: 5px 11px;
         margin-bottom: 10px;
       }
       .hero-headline {
-        font-size: 1.52rem;
-        line-height: 1.24;
-        margin-bottom: 10px;
+        font-size: 1.46rem;
+        line-height: 1.26;
+        margin-bottom: 8px;
       }
       .hero-subheadline {
-        font-size: 0.95rem;
+        font-size: 0.93rem;
+        line-height: 1.55;
         margin-bottom: 14px;
       }
       .hero-offer-box {
-        padding: 14px;
-        margin-bottom: 16px;
+        padding: 13px;
+        margin-bottom: 14px;
       }
       .hero-price-current {
-        font-size: 1.65rem;
+        font-size: 1.6rem;
       }
       .hero-price-original {
-        font-size: 1rem;
+        font-size: 0.96rem;
       }
       .hero-countdown {
-        font-size: 0.85rem;
+        font-size: 0.83rem;
         gap: 6px;
       }
       .countdown-blocks {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 6px;
+        gap: 5px;
         width: 100%;
       }
       .cd-box {
         text-align: center;
-        padding: 5px 4px;
-        font-size: 0.78rem;
+        padding: 5px 3px;
+        font-size: 0.74rem;
       }
       .btn-orange-lg {
-        font-size: 1.04rem;
-        padding: 14px 20px;
-        min-height: 50px;
+        font-size: 1rem;
+        padding: 13px 18px;
+        min-height: 48px;
       }
       .hero-trust-line {
-        font-size: 0.84rem;
+        font-size: 0.82rem;
         gap: 6px;
+        line-height: 1.45;
       }
       .section-block {
-        padding: 38px 0;
+        padding: 32px 0;
       }
       .section-heading {
-        margin-bottom: 24px;
+        margin-bottom: 20px;
+      }
+      .section-title {
+        font-size: 1.38rem;
+        line-height: 1.28;
+      }
+      .section-sub {
+        font-size: 0.91rem;
+      }
+      .benefit-card {
+        padding: 15px 14px;
+        gap: 11px;
+      }
+      .benefit-card h3 {
+        font-size: 1rem;
+      }
+      .benefit-card p {
+        font-size: 0.88rem;
+      }
+      .video-shell {
+        padding: 8px;
+        border-radius: var(--radius-md);
       }
       .color-cards-grid {
-        gap: 10px;
+        gap: 9px;
+        margin-bottom: 20px;
       }
       .color-card-body {
-        padding: 10px;
+        padding: 8px 9px 10px;
+        gap: 5px;
       }
       .color-card-title {
-        font-size: 0.9rem;
+        font-size: 0.86rem;
+        gap: 5px;
+      }
+      .color-card-meta {
+        font-size: 0.78rem;
+        gap: 4px;
+      }
+      .color-card-action {
+        font-size: 0.74rem;
+        padding: 5px 6px;
+      }
+      .gallery-filter-bar {
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .gallery-filter-btn {
+        padding: 6px 11px;
+        font-size: 0.82rem;
+        min-height: 36px;
+        gap: 6px;
       }
       .gallery-nav-btn {
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
+      }
+      .gallery-nav-btn.prev { left: 8px; }
+      .gallery-nav-btn.next { right: 8px; }
+      .gallery-zoom-hint {
+        font-size: 0.72rem;
+        padding: 4px 8px;
+        bottom: 8px;
+        right: 8px;
+      }
+      .gallery-thumbs {
+        padding: 10px;
+        gap: 8px;
+      }
+      .gallery-thumb {
+        width: 62px;
+        height: 50px;
       }
       .desc-card {
-        padding: 18px 16px;
+        padding: 16px 14px;
+      }
+      .desc-title {
+        font-size: 1.25rem;
       }
       .reviews-summary-card {
-        padding: 16px;
+        padding: 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .reviews-avg-num {
+        font-size: 1.9rem;
+      }
+      .reviews-filter-bar {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .reviews-filter-btn {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+        text-align: center;
+      }
+      .bundle-card {
+        padding: 18px 14px;
+      }
+      .bundle-price {
+        font-size: 1.75rem;
+      }
+      .faq-trigger {
+        padding: 14px;
+        font-size: 0.96rem;
+        min-height: 50px;
+      }
+      .faq-panel {
+        padding: 10px 14px 14px;
+        font-size: 0.9rem;
       }
       .order-section {
-        padding: 40px 0 56px;
+        padding: 36px 0 48px;
       }
       .checkout-card {
-        padding: 16px;
+        padding: 15px 13px;
       }
       .checkout-step-title {
         flex-wrap: wrap;
-        font-size: 1.08rem;
+        font-size: 1.04rem;
       }
       .variant-builder-box {
-        padding: 12px;
+        padding: 11px;
       }
       .picker-preview-bar {
         flex-wrap: wrap;
+      }
+      .choice-btn {
+        padding: 7px 11px;
+        font-size: 0.85rem;
+        min-height: 38px;
       }
       .picker-qty-add {
         flex-direction: column;
@@ -2285,6 +2447,7 @@
       .btn-add-variant {
         width: 100%;
         min-width: 0;
+        font-size: 0.94rem;
       }
       .variant-row {
         padding: 10px;
@@ -2295,18 +2458,32 @@
       }
       .summary-table th,
       .summary-table td {
-        padding: 8px;
-        font-size: 0.84rem;
+        padding: 8px 6px;
+        font-size: 0.82rem;
+      }
+      .total-line {
+        font-size: 0.9rem;
+      }
+      .total-line.grand {
+        font-size: 1.12rem;
       }
       .form-control {
         font-size: 16px;
       }
+      .info-tooltip-bubble {
+        left: auto;
+        right: -12px;
+        transform: none;
+        width: min(260px, 82vw);
+      }
       .modal-backdrop {
         padding: 10px;
+        align-items: flex-end;
       }
       .modal-panel {
-        padding: 16px;
+        padding: 16px 14px;
         max-height: 92vh;
+        border-radius: var(--radius-md);
       }
       .toast-container {
         left: 12px;
@@ -2315,19 +2492,51 @@
         max-width: none;
       }
       .admin-topbar {
-        padding: 10px 14px;
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .admin-topbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .admin-topbar-actions .btn-sm {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.78rem;
+        padding: 7px 8px;
       }
       .admin-nav-tabs {
-        padding: 8px 12px;
+        padding: 8px 10px;
+        gap: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .admin-tab-btn {
+        padding: 7px 12px;
+        font-size: 0.82rem;
       }
       .admin-body {
-        padding: 12px;
+        padding: 10px;
       }
       .admin-card {
-        padding: 14px;
+        padding: 13px 11px;
+      }
+      .admin-card input.form-control,
+      .admin-card select.form-control,
+      .admin-card textarea.form-control {
+        max-width: 100%;
+        min-width: 0 !important;
       }
       .kpi-grid {
-        gap: 10px;
+        gap: 8px;
+      }
+      .kpi-card {
+        padding: 12px;
+      }
+      .kpi-value {
+        font-size: 1.35rem;
       }
     }
   </style>
@@ -2445,7 +2654,7 @@
             <button type="button" id="gallery-next" class="gallery-nav-btn next" aria-label="পরের ছবি">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
             </button>
-            <span class="gallery-zoom-hint">জুম করতে ক্লিক করুন</span>
+            <span id="gallery-zoom-hint" class="gallery-zoom-hint">জুম করতে ক্লিক করুন</span>
           </div>
           <div id="gallery-thumbs" class="gallery-thumbs"></div>
         </div>
@@ -2554,25 +2763,25 @@
           <!-- Left Column: Product & Multi-Variant Selection + Summary -->
           <div class="checkout-card">
             <div class="checkout-step-title">
-              <span>১. কালার, সাইজ ও প্যাকেজ নির্বাচন করুন</span>
+              <span id="checkout-step1-title">১. কালার, সাইজ ও প্যাকেজ নির্বাচন করুন</span>
               <span id="total-qty-pill" class="tabular-nums" style="font-size:0.95rem;">মোট: ১ পিস</span>
             </div>
 
-            <label class="picker-label">বান্ডেল প্যাকেজ বাছাই করুন (স্বয়ংক্রিয় ছাড়):</label>
+            <label id="checkout-bundle-label" class="picker-label">বান্ডেল প্যাকেজ বাছাই করুন (স্বয়ংক্রিয় ছাড়):</label>
             <div id="order-bundle-strip" class="order-bundle-strip"></div>
 
             <div class="variant-builder-box">
               <div style="margin-bottom:10px;">
-                <span class="picker-label">কালার নির্বাচন করুন:</span>
+                <span id="checkout-color-label" class="picker-label">কালার নির্বাচন করুন:</span>
                 <div id="picker-color-preview" class="picker-preview-bar"></div>
                 <div id="picker-colors" class="picker-options"></div>
               </div>
               <div style="margin-bottom:14px;">
-                <span class="picker-label">সাইজ নির্বাচন করুন:</span>
+                <span id="checkout-size-label" class="picker-label">সাইজ নির্বাচন করুন:</span>
                 <div id="picker-sizes" class="picker-options"></div>
               </div>
               <div>
-                <span class="picker-label">পরিমাণ ও কার্টে যোগ করুন:</span>
+                <span id="checkout-qty-label" class="picker-label">পরিমাণ ও কার্টে যোগ করুন:</span>
                 <div class="picker-qty-add">
                   <div class="qty-stepper">
                     <button type="button" id="picker-qty-minus" aria-label="পরিমাণ কমান">-</button>
@@ -2586,20 +2795,20 @@
 
             <div id="bundle-guidance-msg" style="display:none;margin-bottom:14px;padding:10px 12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;font-size:0.88rem;color:#9a3412;font-weight:600;"></div>
 
-            <span class="picker-label">নির্বাচিত ভ্যারিয়েন্ট তালিকা:</span>
+            <span id="checkout-selected-label" class="picker-label">নির্বাচিত ভ্যারিয়েন্ট তালিকা:</span>
             <div id="selected-variants-list" class="selected-variants-list"></div>
 
             <div class="checkout-step-title" style="margin-top:20px;">
-              <span>অর্ডার সামারি</span>
+              <span id="checkout-summary-title">অর্ডার সামারি</span>
             </div>
 
             <div class="summary-table-wrap">
               <table class="summary-table">
                 <thead>
                   <tr>
-                    <th>পণ্য ও ভ্যারিয়েন্ট</th>
-                    <th>পরিমাণ</th>
-                    <th style="text-align:right;">মূল্য</th>
+                    <th id="sum-th-variant">পণ্য ও ভ্যারিয়েন্ট</th>
+                    <th id="sum-th-qty">পরিমাণ</th>
+                    <th id="sum-th-price" style="text-align:right;">মূল্য</th>
                   </tr>
                 </thead>
                 <tbody id="order-summary-tbody"></tbody>
@@ -2608,19 +2817,19 @@
 
             <div class="summary-totals">
               <div class="total-line">
-                <span>প্রোডাক্ট সাবটোটাল (<span id="sum-qty-label" class="tabular-nums">১ পিস</span>)</span>
+                <span><span id="sum-subtotal-label">প্রোডাক্ট সাবটোটাল</span> (<span id="sum-qty-label" class="tabular-nums">১ পিস</span>)</span>
                 <strong id="sum-subtotal" class="tabular-nums">৳১,৬৫০</strong>
               </div>
               <div class="total-line" id="sum-savings-row" style="color:var(--cta-orange);font-weight:600;display:none;">
-                <span>বান্ডেল অফার সাশ্রয়</span>
+                <span id="sum-savings-label">বান্ডেল অফার সাশ্রয়</span>
                 <span id="sum-savings" class="tabular-nums">-৳০</span>
               </div>
               <div class="total-line">
-                <span>ডেলিভারি চার্জ (<span id="sum-area-label">এলাকা নির্বাচন করুন</span>)</span>
+                <span><span id="sum-delivery-label">ডেলিভারি চার্জ</span> (<span id="sum-area-label">এলাকা নির্বাচন করুন</span>)</span>
                 <strong id="sum-delivery" class="tabular-nums">৳৭০</strong>
               </div>
               <div class="total-line grand">
-                <span>সর্বমোট পরিশোধযোগ্য</span>
+                <span id="sum-grand-label">সর্বমোট পরিশোধযোগ্য</span>
                 <span id="sum-grand-total" class="tabular-nums">৳১,৭২০</span>
               </div>
             </div>
@@ -2629,25 +2838,25 @@
           <!-- Right Column: Section 15 Bangladesh Premium Checkout Form -->
           <div class="checkout-card">
             <div class="checkout-step-title">
-              <span>২. ডেলিভারির তথ্য দিন</span>
-              <span style="font-size:0.86rem;color:var(--ink-secondary);font-weight:600;">ক্যাশ অন ডেলিভারি</span>
+              <span id="checkout-step2-title">২. ডেলিভারির তথ্য দিন</span>
+              <span id="checkout-step2-badge" style="font-size:0.86rem;color:var(--ink-secondary);font-weight:600;">ক্যাশ অন ডেলিভারি</span>
             </div>
 
             <form id="checkout-form" novalidate>
               <div class="form-group">
-                <label class="form-label" for="cust-name">আপনার নাম লিখুন <span class="req">*</span></label>
+                <label class="form-label" for="cust-name"><span id="lbl-cust-name">আপনার নাম লিখুন</span> <span class="req">*</span></label>
                 <input type="text" id="cust-name" class="form-control" placeholder="যেমন: মো. তানভীর আহমেদ" autocomplete="name" maxlength="120" required />
                 <div class="field-error" id="err-cust-name"></div>
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="cust-mobile">আপনার মোবাইল নম্বর লিখুন <span class="req">*</span></label>
+                <label class="form-label" for="cust-mobile"><span id="lbl-cust-mobile">আপনার মোবাইল নম্বর লিখুন</span> <span class="req">*</span></label>
                 <input type="tel" id="cust-mobile" class="form-control tabular-nums" placeholder="01XXXXXXXXX (১১ ডিজিট)" autocomplete="tel" maxlength="14" required />
                 <div class="field-error" id="err-cust-mobile"></div>
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="cust-district">জেলা নির্বাচন করুন <span class="req">*</span></label>
+                <label class="form-label" for="cust-district"><span id="lbl-cust-district">জেলা নির্বাচন করুন</span> <span class="req">*</span></label>
                 <select id="cust-district" class="form-control" required>
                   <option value="">প্রথমে জেলা নির্বাচন করুন</option>
                 </select>
@@ -2655,7 +2864,7 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="cust-upazila">উপজেলা / থানা নির্বাচন করুন <span class="req">*</span></label>
+                <label class="form-label" for="cust-upazila"><span id="lbl-cust-upazila">উপজেলা / থানা নির্বাচন করুন</span> <span class="req">*</span></label>
                 <select id="cust-upazila" class="form-control" disabled required>
                   <option value="">উপজেলা / থানা নির্বাচন করুন</option>
                 </select>
@@ -2668,14 +2877,14 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="cust-address">বাসা / রোড / এলাকার ঠিকানা লিখুন <span class="req">*</span></label>
+                <label class="form-label" for="cust-address"><span id="lbl-cust-address">বাসা / রোড / এলাকার ঠিকানা লিখুন</span> <span class="req">*</span></label>
                 <textarea id="cust-address" class="form-control" placeholder="বাড়ি নং, রোড নং, গ্রাম/মহল্লা ও নিকটস্থ পরিচিত স্থান লিখুন" maxlength="400" required></textarea>
                 <div class="field-error" id="err-cust-address"></div>
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="cust-notes" style="display:flex;align-items:center;">
-                  <span>অতিরিক্ত নির্দেশনা / ডেলিভারি সময় (ঐচ্ছিক)</span>
+                  <span id="lbl-cust-notes">অতিরিক্ত নির্দেশনা / ডেলিভারি সময় (ঐচ্ছিক)</span>
                   <span class="info-tooltip-wrap">
                     <button type="button" class="info-tooltip-btn" aria-label="ডেলিভারি সময়ের নির্দেশনা" aria-describedby="cust-notes-tooltip">?</button>
                     <span id="cust-notes-tooltip" role="tooltip" class="info-tooltip-bubble">কখন ডেলিভারি নিতে সুবিধা হবে (সকাল, দুপুর, বিকাল ৪টার পর বা ছুটির দিন) কিংবা ফোন করার আগে বিশেষ কোনো অনুরোধ থাকলে এখানে লিখে দিন।</span>
@@ -2684,7 +2893,7 @@
                 <input type="text" id="cust-notes" class="form-control" placeholder="যেমন: বিকাল ৪টার পর বা অফিস সময়ের পরে ডেলিভারি দিলে ভালো হয়" aria-describedby="cust-notes-help" maxlength="400" />
                 <div id="cust-notes-help" class="field-helper">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0b5d3b" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-                  <span>সুবিধাজনক ডেলিভারি সময় (যেমন: সকাল ১০টা–১টা, বিকাল ৪টার পর বা ছুটির দিন) কিংবা ডেলিভারিম্যানের জন্য কোনো বিশেষ নির্দেশনা থাকলে লিখতে পারেন।</span>
+                  <span id="cust-notes-help-text">সুবিধাজনক ডেলিভারি সময় (যেমন: সকাল ১০টা–১টা, বিকাল ৪টার পর বা ছুটির দিন) কিংবা ডেলিভারিম্যানের জন্য কোনো বিশেষ নির্দেশনা থাকলে লিখতে পারেন।</span>
                 </div>
               </div>
 
@@ -2708,7 +2917,7 @@
           <p id="footer-tagline" style="font-size:0.94rem;color:#c2dfd0;max-width:40ch;">বস্ত্রনীড় — বাংলাদেশের নিজস্ব প্রিমিয়াম মেন্সওয়্যার ব্র্যান্ড। শতভাগ অরিজিনাল এক্সপোর্ট লাক্সারি স্ট্রেচ টুইল ট্রাউজার।</p>
         </div>
         <div>
-          <div class="footer-heading">যোগাযোগ ও সহায়তা</div>
+          <div id="footer-contact-heading" class="footer-heading">যোগাযোগ ও সহায়তা</div>
           <div class="footer-links">
             <a id="footer-phone-link" href="tel:01700000000">হটলাইন: 01700-000000</a>
             <a id="footer-wa-link" href="https://wa.me/8801700000000" target="_blank" rel="noopener noreferrer">হোয়াটসঅ্যাপ চ্যাট</a>
@@ -2716,14 +2925,17 @@
           </div>
         </div>
         <div>
-          <div class="footer-heading">নীতিমালা ও শর্তাবলী</div>
+          <div id="footer-policy-heading" class="footer-heading">নীতিমালা ও শর্তাবলী</div>
           <div class="footer-links">
             <button type="button" id="open-privacy-btn">প্রাইভেসি পলিসি (Privacy Policy)</button>
             <button type="button" id="open-terms-btn">শর্তাবলী (Terms &amp; Conditions)</button>
           </div>
         </div>
       </div>
-      <div id="footer-copyright" class="footer-bottom">© ২০২৬ বস্ত্রনীড়. সর্বস্বত্ব সংরক্ষিত।</div>
+      <div class="footer-bottom">
+        <span id="footer-copyright">© ২০২৬ বস্ত্রনীড়. সর্বস্বত্ব সংরক্ষিত।</span>
+        <button type="button" id="footer-admin-btn" class="footer-admin-btn">অ্যাডমিন লগইন</button>
+      </div>
     </div>
   </footer>
 
@@ -2849,10 +3061,10 @@
   <div id="admin-dashboard" class="admin-overlay" aria-hidden="true">
     <div class="admin-topbar">
       <div>
-        <strong style="font-size:1.1rem;">Store Admin Dashboard</strong>
-        <span id="admin-user-email" style="margin-left:12px;font-size:0.86rem;color:#b8dec8;"></span>
+        <strong style="font-size:1.05rem;">Store Admin Dashboard</strong>
+        <span id="admin-user-email" style="margin-left:10px;font-size:0.84rem;color:#b8dec8;word-break:break-all;"></span>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;">
+      <div class="admin-topbar-actions" style="display:flex;gap:8px;align-items:center;">
         <button type="button" id="btn-admin-init-db" class="btn-sm orange">Sync/Init Defaults to DB</button>
         <button type="button" id="btn-admin-back-site" class="btn-sm">View Storefront</button>
         <button type="button" id="btn-admin-signout" class="btn-sm danger">Sign Out</button>
@@ -3129,6 +3341,15 @@
             onAuthStateChanged(auth, async (user) => {
               state.currentUser = user;
               state.isAdmin = user ? await verifyIsAdminUser(user) : false;
+              const wantsAdmin = $('admin-login-modal')?.classList.contains('open')
+                || new URLSearchParams(window.location.search).get('admin') === '1'
+                || window.location.hash === '#admin'
+                || sessionStorage.getItem('bostronir_admin_redirect') === '1';
+              if (state.isAdmin && wantsAdmin && !$('admin-dashboard')?.classList.contains('open')) {
+                sessionStorage.removeItem('bostronir_admin_redirect');
+                $('admin-login-modal')?.classList.remove('open');
+                openAdminDashboard();
+              }
             });
           }
 
@@ -3151,9 +3372,21 @@
                 sessionStorage.removeItem('bostronir_admin_redirect');
                 state.currentUser = res.user;
                 state.isAdmin = await verifyIsAdminUser(res.user);
+                if (state.isAdmin) {
+                  $('admin-login-modal')?.classList.remove('open');
+                  openAdminDashboard();
+                } else {
+                  $('admin-login-error').textContent = `দুঃখিত, ${res.user.email} অ্যাডমিন হিসেবে অনুমোদিত নয়।`;
+                  $('admin-login-modal')?.classList.add('open');
+                }
               }
             } catch (rErr) {
+              sessionStorage.removeItem('bostronir_admin_redirect');
               console.warn('Redirect sign-in notice:', rErr?.code || rErr);
+              if (rErr?.code && $('admin-login-error')) {
+                $('admin-login-error').textContent = formatAuthErrorBn(rErr);
+                $('admin-login-modal')?.classList.add('open');
+              }
             }
           }
 
@@ -3231,7 +3464,68 @@
         orderTitle: 'নিচের ফর্মটি পূরণ করে অর্ডার কনফার্ম করুন',
         orderSub: 'একাধিক কালার ও কোমরের সাইজ একসাথে অর্ডার করুন। ডেলিভারির সময় ট্রাউজার দেখে মূল্য পরিশোধের সুবিধা।',
         orderConfirmBtnText: 'অর্ডার কনফার্ম করুন',
-        orderCodNote: 'ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন'
+        orderCodNote: 'ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন',
+        ui: {
+          colorCardCta: 'দেখুন ও সিলেক্ট করুন →',
+          colorCardOutOfStock: 'স্টক নেই',
+          inStockBadge: 'স্টকে আছে',
+          outOfStockBadge: 'স্টক শেষ',
+          descInStock: 'ইন স্টক',
+          descOutOfStock: 'স্টক শেষ',
+          galleryAllBtn: 'সব ছবি',
+          galleryZoomHint: 'জুম করতে ক্লিক করুন',
+          videoEmptyTitle: 'প্রোমোশনাল ভিডিও শীঘ্রই যুক্ত করা হবে',
+          videoEmptySub: 'অ্যাডমিন প্যানেল থেকে যেকোনো YouTube বা Shorts লিংক যুক্ত করুন।',
+          reviewsVerifiedSuffix: 'টি ভেরিফাইড ক্রেতা রিভিউ',
+          reviewsPhotoSuffix: 'টি ছবিসহ',
+          reviewsAllBtn: 'সব রিভিউ',
+          reviewsPhotoBtn: 'ছবিসহ রিভিউ',
+          reviewsVerifiedBadge: 'ভেরিফাইড ক্রেতা',
+          reviewsZoomTag: 'ছবি জুম করুন',
+          reviewsBoughtPrefix: 'কিনেছেন:',
+          bundleSelectBtn: 'এই প্যাকেজটি নিন',
+          checkoutStep1Title: '১. কালার, সাইজ ও প্যাকেজ নির্বাচন করুন',
+          checkoutTotalPrefix: 'মোট:',
+          checkoutPieceUnit: 'পিস',
+          checkoutBundleLabel: 'বান্ডেল প্যাকেজ বাছাই করুন (স্বয়ংক্রিয় ছাড়):',
+          checkoutColorLabel: 'কালার নির্বাচন করুন:',
+          checkoutSizeLabel: 'সাইজ নির্বাচন করুন:',
+          checkoutQtyLabel: 'পরিমাণ ও কার্টে যোগ করুন:',
+          checkoutAddVariantBtn: '+ এই কালার ও সাইজ যোগ করুন',
+          checkoutSelectedLabel: 'নির্বাচিত ভ্যারিয়েন্ট তালিকা:',
+          checkoutSummaryTitle: 'অর্ডার সামারি',
+          sumThVariant: 'পণ্য ও ভ্যারিয়েন্ট',
+          sumThQty: 'পরিমাণ',
+          sumThPrice: 'মূল্য',
+          sumSubtotalLabel: 'প্রোডাক্ট সাবটোটাল',
+          sumSavingsLabel: 'বান্ডেল অফার সাশ্রয়',
+          sumDeliveryLabel: 'ডেলিভারি চার্জ',
+          sumAreaDefault: 'ঢাকার ভেতর/বাইরে',
+          sumGrandLabel: 'সর্বমোট পরিশোধযোগ্য',
+          checkoutStep2Title: '২. ডেলিভারির তথ্য দিন',
+          checkoutStep2Badge: 'ক্যাশ অন ডেলিভারি',
+          lblCustName: 'আপনার নাম লিখুন',
+          phCustName: 'যেমন: মো. তানভীর আহমেদ',
+          lblCustMobile: 'আপনার মোবাইল নম্বর লিখুন',
+          phCustMobile: '01XXXXXXXXX (১১ ডিজিট)',
+          lblCustDistrict: 'জেলা নির্বাচন করুন',
+          phCustDistrict: 'প্রথমে জেলা নির্বাচন করুন',
+          lblCustUpazila: 'উপজেলা / থানা নির্বাচন করুন',
+          phCustUpazila: 'উপজেলা / থানা নির্বাচন করুন',
+          lblCustAddress: 'বাসা / রোড / এলাকার ঠিকানা লিখুন',
+          phCustAddress: 'বাড়ি নং, রোড নং, গ্রাম/মহল্লা ও নিকটস্থ পরিচিত স্থান লিখুন',
+          lblCustNotes: 'অতিরিক্ত নির্দেশনা / ডেলিভারি সময় (ঐচ্ছিক)',
+          phCustNotes: 'যেমন: বিকাল ৪টার পর বা অফিস সময়ের পরে ডেলিভারি দিলে ভালো হয়',
+          custNotesHelp: 'সুবিধাজনক ডেলিভারি সময় (যেমন: সকাল ১০টা–১টা, বিকাল ৪টার পর বা ছুটির দিন) কিংবা ডেলিভারিম্যানের জন্য কোনো বিশেষ নির্দেশনা থাকলে লিখতে পারেন।',
+          custNotesTooltip: 'কখন ডেলিভারি নিতে সুবিধা হবে (সকাল, দুপুর, বিকাল ৪টার পর বা ছুটির দিন) কিংবা ফোন করার আগে বিশেষ কোনো অনুরোধ থাকলে এখানে লিখে দিন।',
+          footerContactHeading: 'যোগাযোগ ও সহায়তা',
+          footerHotlinePrefix: 'হটলাইন:',
+          footerWaText: 'হোয়াটসঅ্যাপ চ্যাট',
+          footerFbText: 'ফেসবুক পেজ',
+          footerPolicyHeading: 'নীতিমালা ও শর্তাবলী',
+          footerPrivacyBtn: 'প্রাইভেসি পলিসি (Privacy Policy)',
+          footerTermsBtn: 'শর্তাবলী (Terms & Conditions)'
+        }
       },
       features: [
         '৩০০ জিএসএম প্রিমিয়াম ইতালিয়ান স্ট্রেচ টুইল (৯৮% কটন + ২% ইলাস্টেন)',
@@ -3249,7 +3543,7 @@
         { title: 'মিক্স অ্যান্ড ম্যাচ বান্ডেল সুবিধা', description: 'একই অর্ডারে নেভি ব্লু, ব্ল্যাক, অলিভ ও চারকোল গ্রেসহ যেকোনো কালার ও কোমরের সাইজ মিশিয়ে বান্ডেল ডিসকাউন্টে নিতে পারবেন।' },
         { title: 'সহজ ও দ্রুত সাইজ এক্সচেঞ্জ', description: 'কোমরের সাইজে কোনো সমস্যা হলে ডেলিভারির ৭ দিনের মধ্যে ঝামেলামুক্ত এক্সচেঞ্জ সুবিধা পাবেন।' }
       ],
-      youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+      youtubeUrl: '',
       images: [
         { url: 'src/assets/images/hero_trouser_collection_1797437021172.jpg', color: 'All', caption: 'বস্ত্রনীড় লাক্সারি স্ট্রেচ টুইল ট্রাউজার কালেকশন — ৪টি এক্সক্লুসিভ কালার' },
         { url: 'src/assets/images/trouser_navy_blue_1797437022097.jpg', color: 'Navy Blue', caption: 'Navy Blue — ক্লাসিক এক্সিকিউটিভ স্লিম-টেপার্ড লুক' },
@@ -3500,8 +3794,22 @@
       } catch (_) {}
     }
 
+    function getUiCopy() {
+      return {
+        ...DEFAULT_PRODUCT.sectionCopy.ui,
+        ...(state.product?.sectionCopy?.ui || {})
+      };
+    }
+
     async function invalidateServerCache() {
       saveStorefrontCacheLocal();
+      try {
+        if ('BroadcastChannel' in window) {
+          const ch = new BroadcastChannel('bostronir_storefront_sync');
+          ch.postMessage({ ts: Date.now() });
+          ch.close();
+        }
+      } catch (_) {}
       try {
         if (!auth?.currentUser) return;
         const token = await auth.currentUser.getIdToken();
@@ -3715,6 +4023,7 @@
       const p = state.product;
       const s = state.settings;
       const sc = { ...DEFAULT_PRODUCT.sectionCopy, ...(p.sectionCopy || {}) };
+      const ui = getUiCopy();
       const bizName = s.businessName || 'বস্ত্রনীড়';
       document.title = `${bizName} — ${p.name || 'অনলাইন স্টোর'}`;
       const logoImg = $('brand-logo-img');
@@ -3807,6 +4116,7 @@
       if ($('gallery-kicker')) $('gallery-kicker').textContent = sc.galleryKicker || '';
       if ($('gallery-title')) $('gallery-title').textContent = sc.galleryTitle || '';
       if ($('gallery-sub')) $('gallery-sub').textContent = sc.gallerySub || '';
+      if ($('gallery-zoom-hint')) $('gallery-zoom-hint').textContent = ui.galleryZoomHint;
 
       // Section 5: Product Description
       $('desc-product-name').textContent = p.name;
@@ -3823,7 +4133,7 @@
       if ($('desc-order-btn')) $('desc-order-btn').textContent = sc.descCtaText || 'এখনই অর্ডার করুন';
       $('desc-current-price').textContent = formatBDT(p.currentPrice);
       $('desc-original-price').textContent = formatBDT(p.originalPrice);
-      $('desc-stock-badge').textContent = p.inStock ? 'ইন স্টক' : 'স্টক শেষ';
+      $('desc-stock-badge').textContent = p.inStock ? ui.descInStock : ui.descOutOfStock;
       $('desc-stock-badge').style.color = p.inStock ? 'var(--brand-green)' : 'var(--danger)';
 
       $('desc-features-list').innerHTML = (p.features || []).map((f) => `
@@ -3836,7 +4146,7 @@
       $('desc-colors-list').innerHTML = (p.colors || []).map((c) => {
         const cImg = normalizeImageUrl(c.imageUrl) || getColorImage(c.name);
         return `
-          <button type="button" class="swatch-item" data-dcolor="${escapeHtml(c.name)}" style="cursor:pointer;" title="${escapeHtml(c.name)} কালারের ছবি দেখুন">
+          <button type="button" class="swatch-item" data-dcolor="${escapeHtml(c.name)}" style="cursor:pointer;" title="${escapeHtml(c.name)}">
             <img src="${escapeHtml(cImg)}" alt="${escapeHtml(c.name)}" style="width:28px;height:28px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
             <span class="color-dot" style="background:${escapeHtml(c.hex || '#333')}"></span>
             <span style="font-weight:600;">${escapeHtml(c.name)}</span>
@@ -3860,7 +4170,7 @@
         <span class="size-chip">${escapeHtml(sz)}</span>
       `).join('');
 
-      // Section 5.5, 6, 7, 8 Headings
+      // Section 5.5, 6, 7, 8 Headings & Checkout Labels
       if ($('reviews-kicker')) $('reviews-kicker').textContent = sc.reviewsKicker || 'ক্রেতাদের প্রকৃত অভিজ্ঞতা ও রিভিউ';
       if ($('reviews-title')) $('reviews-title').textContent = sc.reviewsTitle || 'সন্তুষ্ট ক্রেতাদের রিভিউ ও ছবি';
       if ($('reviews-sub')) $('reviews-sub').textContent = sc.reviewsSub || '';
@@ -3874,22 +4184,60 @@
       if ($('order-sub')) $('order-sub').textContent = sc.orderSub || '';
       if ($('order-cod-note')) $('order-cod-note').textContent = sc.orderCodNote || 'ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন';
 
+      if ($('checkout-step1-title')) $('checkout-step1-title').textContent = ui.checkoutStep1Title;
+      if ($('checkout-bundle-label')) $('checkout-bundle-label').textContent = ui.checkoutBundleLabel;
+      if ($('checkout-color-label')) $('checkout-color-label').textContent = ui.checkoutColorLabel;
+      if ($('checkout-size-label')) $('checkout-size-label').textContent = ui.checkoutSizeLabel;
+      if ($('checkout-qty-label')) $('checkout-qty-label').textContent = ui.checkoutQtyLabel;
+      if ($('btn-add-variant')) $('btn-add-variant').textContent = ui.checkoutAddVariantBtn;
+      if ($('checkout-selected-label')) $('checkout-selected-label').textContent = ui.checkoutSelectedLabel;
+      if ($('checkout-summary-title')) $('checkout-summary-title').textContent = ui.checkoutSummaryTitle;
+      if ($('sum-th-variant')) $('sum-th-variant').textContent = ui.sumThVariant;
+      if ($('sum-th-qty')) $('sum-th-qty').textContent = ui.sumThQty;
+      if ($('sum-th-price')) $('sum-th-price').textContent = ui.sumThPrice;
+      if ($('sum-subtotal-label')) $('sum-subtotal-label').textContent = ui.sumSubtotalLabel;
+      if ($('sum-savings-label')) $('sum-savings-label').textContent = ui.sumSavingsLabel;
+      if ($('sum-delivery-label')) $('sum-delivery-label').textContent = ui.sumDeliveryLabel;
+      if ($('sum-grand-label')) $('sum-grand-label').textContent = ui.sumGrandLabel;
+      if ($('checkout-step2-title')) $('checkout-step2-title').textContent = ui.checkoutStep2Title;
+      if ($('checkout-step2-badge')) $('checkout-step2-badge').textContent = ui.checkoutStep2Badge;
+      if ($('lbl-cust-name')) $('lbl-cust-name').textContent = ui.lblCustName;
+      if ($('cust-name')) $('cust-name').placeholder = ui.phCustName;
+      if ($('lbl-cust-mobile')) $('lbl-cust-mobile').textContent = ui.lblCustMobile;
+      if ($('cust-mobile')) $('cust-mobile').placeholder = ui.phCustMobile;
+      if ($('lbl-cust-district')) $('lbl-cust-district').textContent = ui.lblCustDistrict;
+      if ($('cust-district')?.options?.[0]) $('cust-district').options[0].textContent = ui.phCustDistrict;
+      if ($('lbl-cust-upazila')) $('lbl-cust-upazila').textContent = ui.lblCustUpazila;
+      if ($('cust-upazila')?.options?.[0]) $('cust-upazila').options[0].textContent = ui.phCustUpazila;
+      if ($('lbl-cust-address')) $('lbl-cust-address').textContent = ui.lblCustAddress;
+      if ($('cust-address')) $('cust-address').placeholder = ui.phCustAddress;
+      if ($('lbl-cust-notes')) $('lbl-cust-notes').textContent = ui.lblCustNotes;
+      if ($('cust-notes')) $('cust-notes').placeholder = ui.phCustNotes;
+      if ($('cust-notes-help-text')) $('cust-notes-help-text').textContent = ui.custNotesHelp;
+      if ($('cust-notes-tooltip')) $('cust-notes-tooltip').textContent = ui.custNotesTooltip;
+
       // Footer
       $('footer-business-name').textContent = bizName;
       $('footer-tagline').textContent = s.tagline || '';
+      if ($('footer-contact-heading')) $('footer-contact-heading').textContent = ui.footerContactHeading;
       const phoneClean = (s.contactPhone || '').replace(/[^0-9+]/g, '');
       $('footer-phone-link').href = `tel:${phoneClean}`;
-      $('footer-phone-link').textContent = `হটলাইন: ${s.contactPhone || ''}`;
+      $('footer-phone-link').textContent = `${ui.footerHotlinePrefix} ${s.contactPhone || ''}`;
       const waClean = (s.whatsappNumber || '').replace(/[^0-9]/g, '');
       $('footer-wa-link').href = `https://wa.me/${waClean}`;
+      $('footer-wa-link').textContent = ui.footerWaText;
       $('footer-fb-link').href = s.facebookPageUrl || 'https://facebook.com';
+      $('footer-fb-link').textContent = ui.footerFbText;
+      if ($('footer-policy-heading')) $('footer-policy-heading').textContent = ui.footerPolicyHeading;
+      if ($('open-privacy-btn')) $('open-privacy-btn').textContent = ui.footerPrivacyBtn;
+      if ($('open-terms-btn')) $('open-terms-btn').textContent = ui.footerTermsBtn;
       $('footer-copyright').textContent = s.copyrightText || '';
 
       // Confirm button stock lock
       const submitBtn = $('btn-confirm-order');
       if (!p.inStock) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span>সাময়িকভাবে স্টক শেষ</span>';
+        submitBtn.innerHTML = `<span>${escapeHtml(ui.outOfStockBadge)}</span>`;
       } else if (!state.isSubmittingOrder) {
         submitBtn.disabled = false;
         submitBtn.innerHTML = `<span>${escapeHtml(sc.orderConfirmBtnText || 'অর্ডার কনফার্ম করুন')}</span>`;
@@ -3898,12 +4246,17 @@
 
     function renderVideoSection() {
       const wrap = $('video-frame-wrap');
-      const parsed = parseYouTubeUrl(state.product.youtubeUrl);
+      const ui = getUiCopy();
+      const rawUrl = String(state.product.youtubeUrl || '').trim();
+      const cleanUrl = rawUrl.includes('dQw4w9WgXcQ') ? '' : rawUrl;
+      const parsed = parseYouTubeUrl(cleanUrl);
       if (!parsed) {
         wrap.classList.remove('is-shorts');
-        wrap.innerHTML = `<div class="video-empty"><strong>প্রোমোশনাল ভিডিও শীঘ্রই যুক্ত করা হবে</strong><span>অ্যাডমিন প্যানেল থেকে যেকোনো YouTube বা Shorts লিংক যুক্ত করুন।</span></div>`;
+        wrap.classList.add('is-empty');
+        wrap.innerHTML = `<div class="video-empty"><strong>${escapeHtml(ui.videoEmptyTitle)}</strong><span>${escapeHtml(ui.videoEmptySub)}</span></div>`;
         return;
       }
+      wrap.classList.remove('is-empty');
       wrap.classList.toggle('is-shorts', parsed.isShorts);
       wrap.innerHTML = `<iframe src="${escapeHtml(parsed.embedUrl)}" title="প্রোডাক্ট রিভিউ ভিডিও" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     }
@@ -3938,6 +4291,7 @@
 
     function renderGallery() {
       const colors = state.product.colors || [];
+      const ui = getUiCopy();
 
       // 4-Color Product Showcase Cards
       const showcaseEl = $('color-showcase-grid');
@@ -3956,11 +4310,11 @@
                   <span class="color-dot" style="background:${escapeHtml(c.hex || '#333')}"></span>
                   <span>${escapeHtml(c.name)}</span>
                 </div>
-                <div style="font-size:0.86rem;color:var(--ink-secondary);display:flex;justify-content:space-between;align-items:center;">
+                <div class="color-card-meta">
                   <span class="tabular-nums" style="font-weight:700;">${formatBDT(state.product.currentPrice)}</span>
-                  <span style="color:${inStk ? 'var(--brand-green)' : 'var(--danger)'};font-weight:600;">${inStk ? 'স্টকে আছে' : 'স্টক শেষ'}</span>
+                  <span style="color:${inStk ? 'var(--brand-green)' : 'var(--danger)'};font-weight:600;">${escapeHtml(inStk ? ui.inStockBadge : ui.outOfStockBadge)}</span>
                 </div>
-                <div class="color-card-action">${inStk ? 'ছবি দেখুন ও সিলেক্ট করুন →' : 'স্টক নেই'}</div>
+                <div class="color-card-action">${escapeHtml(inStk ? ui.colorCardCta : ui.colorCardOutOfStock)}</div>
               </div>
             </article>
           `;
@@ -3984,7 +4338,7 @@
 
       const filterBar = $('gallery-filter-bar');
       filterBar.innerHTML = [
-        `<button type="button" class="gallery-filter-btn ${state.galleryFilter === 'All' ? 'active' : ''}" data-gcolor="All">সব ছবি</button>`,
+        `<button type="button" class="gallery-filter-btn ${state.galleryFilter === 'All' ? 'active' : ''}" data-gcolor="All">${escapeHtml(ui.galleryAllBtn)}</button>`,
         ...colors.map((c) => `
           <button type="button" class="gallery-filter-btn ${state.galleryFilter === c.name ? 'active' : ''}" data-gcolor="${escapeHtml(c.name)}">
             <span class="color-dot" style="background:${escapeHtml(c.hex)}"></span>
@@ -4053,6 +4407,7 @@
       const allReviews = Array.isArray(state.product.reviews) ? state.product.reviews : [];
       const photoReviews = allReviews.filter((r) => normalizeImageUrl(r.photoUrl));
       const shown = state.reviewsFilter === 'photo' ? photoReviews : allReviews;
+      const ui = getUiCopy();
 
       const avg = allReviews.length
         ? (allReviews.reduce((acc, r) => acc + (Number(r.rating) || 5), 0) / allReviews.length).toFixed(1)
@@ -4061,14 +4416,14 @@
       if ($('reviews-avg-score')) $('reviews-avg-score').textContent = `${avg} / 5`;
       if ($('reviews-avg-stars')) $('reviews-avg-stars').innerHTML = renderStarIcons(Math.round(Number(avg)), 19);
       if ($('reviews-verified-count')) {
-        $('reviews-verified-count').textContent = `${allReviews.length}টি ভেরিফাইড ক্রেতা রিভিউ (${photoReviews.length}টি ছবিসহ)`;
+        $('reviews-verified-count').textContent = `${allReviews.length}${ui.reviewsVerifiedSuffix} (${photoReviews.length}${ui.reviewsPhotoSuffix})`;
       }
 
       const filterBar = $('reviews-filter-bar');
       if (filterBar) {
         filterBar.innerHTML = `
-          <button type="button" class="reviews-filter-btn ${state.reviewsFilter === 'all' ? 'active' : ''}" data-rfilter="all">সব রিভিউ (${allReviews.length})</button>
-          <button type="button" class="reviews-filter-btn ${state.reviewsFilter === 'photo' ? 'active' : ''}" data-rfilter="photo">ছবিসহ রিভিউ (${photoReviews.length})</button>
+          <button type="button" class="reviews-filter-btn ${state.reviewsFilter === 'all' ? 'active' : ''}" data-rfilter="all">${escapeHtml(ui.reviewsAllBtn)} (${allReviews.length})</button>
+          <button type="button" class="reviews-filter-btn ${state.reviewsFilter === 'photo' ? 'active' : ''}" data-rfilter="photo">${escapeHtml(ui.reviewsPhotoBtn)} (${photoReviews.length})</button>
         `;
         filterBar.querySelectorAll('button').forEach((btn) => {
           btn.onclick = () => {
@@ -4092,7 +4447,7 @@
             ${cleanPhoto ? `
               <div class="review-photo-wrap" data-rphoto-idx="${idx}" title="বড় করে দেখতে ক্লিক করুন">
                 <img src="${escapeHtml(cleanPhoto)}" alt="${escapeHtml(rev.customerName)} — ক্রেতা রিভিউ" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
-                <span class="review-photo-tag">ছবি জুম করুন</span>
+                <span class="review-photo-tag">${escapeHtml(ui.reviewsZoomTag)}</span>
               </div>
             ` : ''}
             <div class="review-body">
@@ -4103,12 +4458,12 @@
                 ${rev.verified !== false ? `
                   <span class="verified-badge">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>
-                    ভেরিফাইড ক্রেতা
+                    ${escapeHtml(ui.reviewsVerifiedBadge)}
                   </span>
                 ` : ''}
               </div>
               <p class="review-quote">“${escapeHtml(rev.text)}”</p>
-              ${rev.variant ? `<div class="review-variant-tag">কিনেছেন: ${escapeHtml(rev.variant)}</div>` : ''}
+              ${rev.variant ? `<div class="review-variant-tag">${escapeHtml(ui.reviewsBoughtPrefix)} ${escapeHtml(rev.variant)}</div>` : ''}
               <div class="review-author-row">
                 <div>
                   <div class="review-author-name">${escapeHtml(rev.customerName)}</div>
@@ -4168,6 +4523,7 @@
 
     function renderBundleCards() {
       const bundles = state.product.bundles || [];
+      const ui = getUiCopy();
       $('bundle-cards-grid').innerHTML = bundles.map((b, i) => `
         <div class="bundle-card ${i === 1 ? 'featured' : ''}" data-bundle-qty="${Number(b.qty)}">
           <div>
@@ -4178,7 +4534,7 @@
             <div class="bundle-price tabular-nums">${formatBDT(b.price)}</div>
             <div class="bundle-savings">${escapeHtml(b.savingsText || '')}</div>
           </div>
-          <button type="button" class="bundle-select-btn">এই প্যাকেজটি নিন</button>
+          <button type="button" class="bundle-select-btn">${escapeHtml(ui.bundleSelectBtn)}</button>
         </div>
       `).join('');
 
@@ -4228,12 +4584,13 @@
       }
 
       const totalQty = getTotalCartQuantity();
-      $('total-qty-pill').textContent = `মোট: ${totalQty} পিস`;
+      const ui = getUiCopy();
+      $('total-qty-pill').textContent = `${ui.checkoutTotalPrefix} ${totalQty} ${ui.checkoutPieceUnit}`;
 
       // Bundle strip inside checkout
       $('order-bundle-strip').innerHTML = (p.bundles || []).map((b) => `
         <button type="button" class="order-bundle-opt ${totalQty === Number(b.qty) ? 'active' : ''}" data-bqty="${Number(b.qty)}">
-          <strong>${Number(b.qty)} পিস</strong>
+          <strong>${Number(b.qty)} ${escapeHtml(ui.checkoutPieceUnit)}</strong>
           <span class="tabular-nums">${formatBDT(b.price)}</span>
         </button>
       `).join('');
@@ -4315,7 +4672,7 @@
               <div class="variant-row-info">
                 <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.color)}" style="width:34px;height:34px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
                 <span class="color-dot" style="background:${escapeHtml(hex)}"></span>
-                <span>${escapeHtml(item.color)} – ${escapeHtml(item.size)} – <strong class="tabular-nums">${item.quantity} পিস</strong></span>
+                <span>${escapeHtml(item.color)} – ${escapeHtml(item.size)} – <strong class="tabular-nums">${item.quantity} ${escapeHtml(ui.checkoutPieceUnit)}</strong></span>
               </div>
               <div class="variant-row-actions">
                 <div class="mini-stepper">
@@ -4368,6 +4725,7 @@
       const totalQty = getTotalCartQuantity();
       const pricing = calculatePricingForQuantity(totalQty);
       const delivery = calculateDeliveryInfo(state.selectedDistrict, state.selectedUpazila);
+      const ui = getUiCopy();
 
       const tbody = $('order-summary-tbody');
       if (!state.cartItems.length) {
@@ -4377,15 +4735,15 @@
           <tr>
             <td>
               <strong>${escapeHtml(state.product.name)}</strong><br/>
-              <span style="font-size:0.84rem;color:var(--ink-secondary);">কালার: ${escapeHtml(item.color)} · সাইজ: ${escapeHtml(item.size)}</span>
+              <span style="font-size:0.84rem;color:var(--ink-secondary);">${escapeHtml(item.color)} · ${escapeHtml(item.size)}</span>
             </td>
-            <td class="tabular-nums">${item.quantity} পিস</td>
+            <td class="tabular-nums">${item.quantity} ${escapeHtml(ui.checkoutPieceUnit)}</td>
             <td style="text-align:right;" class="tabular-nums">${idx === 0 ? escapeHtml(pricing.bundleLabel) : 'বান্ডেলে অন্তর্ভুক্ত'}</td>
           </tr>
         `).join('');
       }
 
-      $('sum-qty-label').textContent = `${totalQty} পিস`;
+      $('sum-qty-label').textContent = `${totalQty} ${ui.checkoutPieceUnit}`;
       $('sum-subtotal').textContent = formatBDT(pricing.subtotal);
 
       if (pricing.savings > 0) {
@@ -4397,7 +4755,7 @@
 
       const areaText = state.selectedDistrict
         ? (state.selectedUpazila ? `${state.selectedUpazila}, ${state.selectedDistrict}` : state.selectedDistrict)
-        : 'ঢাকার ভেতর/বাইরে';
+        : ui.sumAreaDefault;
       $('sum-area-label').textContent = areaText;
 
       const deliveryFee = delivery.disabled ? 0 : delivery.charge;
@@ -4703,33 +5061,31 @@
       if (!payload) return false;
       let changed = false;
       const def = structuredClone(DEFAULT_PRODUCT);
-      const nextProd = (payload.product && !isLegacyPoloProduct(payload.product))
+      let nextProd = (payload.product && !isLegacyPoloProduct(payload.product))
         ? {
             ...def,
             ...payload.product,
-            sectionCopy: { ...def.sectionCopy, ...(payload.product.sectionCopy || {}) }
+            sectionCopy: {
+              ...def.sectionCopy,
+              ...(payload.product.sectionCopy || {}),
+              ui: {
+                ...def.sectionCopy.ui,
+                ...(payload.product.sectionCopy?.ui || {})
+              }
+            }
           }
         : structuredClone(state.product);
 
+      if (String(nextProd.youtubeUrl || '').includes('dQw4w9WgXcQ')) {
+        nextProd.youtubeUrl = '';
+      }
+
       const nextSettings = payload.settings
-        ? (() => {
-            const merged = { ...structuredClone(DEFAULT_SETTINGS), ...payload.settings };
-            if (String(merged.tagline || '').includes('পোলো')) {
-              merged.tagline = DEFAULT_SETTINGS.tagline;
-            }
-            return merged;
-          })()
+        ? { ...structuredClone(DEFAULT_SETTINGS), ...payload.settings }
         : structuredClone(state.settings);
 
-      const nextFaqs = Array.isArray(payload.faqs)
-        ? payload.faqs.map((f) => {
-            const text = `${f.question || ''} ${f.answer || ''}`;
-            if (text.includes('পোলো') || text.includes('পিকে কটন')) {
-              const matchDef = DEFAULT_FAQS.find((df) => df.id === f.id);
-              return matchDef ? structuredClone(matchDef) : f;
-            }
-            return f;
-          })
+      const nextFaqs = (Array.isArray(payload.faqs) && payload.faqs.length > 0)
+        ? payload.faqs
         : structuredClone(state.faqs);
 
       const nextFp = getStorefrontFingerprint(nextProd, nextSettings, nextFaqs);
@@ -4784,7 +5140,7 @@
     async function fetchDirectFirestoreRest() {
       const cfg = await getClientFbConfig();
       const base = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/${encodeURIComponent(cfg.firestoreDatabaseId)}/documents`;
-      const kp = `key=${encodeURIComponent(cfg.apiKey)}`;
+      const kp = `key=${encodeURIComponent(cfg.apiKey)}&_t=${Date.now()}`;
       const [prodRes, setRes, faqRes] = await Promise.allSettled([
         fetch(`${base}/products/main?${kp}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
         fetch(`${base}/settings/site?${kp}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
@@ -4814,10 +5170,10 @@
       try {
         let payload = null;
         try {
-          const apiRes = await fetch('/api/storefront', { cache: 'no-store' });
+          const apiRes = await fetch(`/api/storefront?_t=${now}`, { cache: 'no-store' });
           if (apiRes.ok) {
             const json = await apiRes.json();
-            if (json && (json.product || json.settings || json.faqs)) {
+            if (json && (json.product || json.settings || (Array.isArray(json.faqs) && json.faqs.length > 0))) {
               payload = json;
             }
           }
@@ -4827,7 +5183,7 @@
           payload = await fetchDirectFirestoreRest();
         }
 
-        if (payload && (payload.product || payload.settings || payload.faqs)) {
+        if (payload && (payload.product || payload.settings || (Array.isArray(payload.faqs) && payload.faqs.length > 0))) {
           const updated = applyStorefrontPayload(payload);
           if (updated) saveStorefrontCacheLocal();
         }
@@ -4839,22 +5195,33 @@
     }
 
     function startLiveStorefrontSync() {
-      // Automatic multi-device background refresh every 12s & on tab focus
+      // Automatic multi-device background refresh every 10s & on tab focus
       setInterval(() => {
         if (document.hidden) return;
         if (state.isSubmittingOrder) return;
         if ($('admin-dashboard')?.classList.contains('open')) return;
         loadStorefrontUltraFast(false);
-      }, 12 * 1000);
+      }, 10 * 1000);
+
+      if ('BroadcastChannel' in window) {
+        try {
+          const ch = new BroadcastChannel('bostronir_storefront_sync');
+          ch.onmessage = () => {
+            if (!$('admin-dashboard')?.classList.contains('open')) {
+              loadStorefrontUltraFast(true);
+            }
+          };
+        } catch (_) {}
+      }
 
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden && !$('admin-dashboard')?.classList.contains('open')) {
-          loadStorefrontUltraFast(false);
+          loadStorefrontUltraFast(true);
         }
       });
       window.addEventListener('focus', () => {
         if (!$('admin-dashboard')?.classList.contains('open')) {
-          loadStorefrontUltraFast(false);
+          loadStorefrontUltraFast(true);
         }
       });
     }
@@ -4866,19 +5233,48 @@
     let logoClickTimer = null;
 
     function setupSecretAdminTriggers() {
-      const logo = $('brand-logo');
-      logo.addEventListener('click', () => {
-        logoClickCount += 1;
-        clearTimeout(logoClickTimer);
-        if (logoClickCount >= 5) {
-          logoClickCount = 0;
+      const footerAdminBtn = $('footer-admin-btn');
+      if (footerAdminBtn) {
+        footerAdminBtn.addEventListener('click', (e) => {
+          e.preventDefault();
           openAdminEntry();
-          return;
-        }
-        logoClickTimer = setTimeout(() => {
-          logoClickCount = 0;
-        }, 2200);
-      });
+        });
+      }
+
+      const bindLongPress = (el) => {
+        if (!el) return;
+        let pressTimer = null;
+        const startPress = () => {
+          clearTimeout(pressTimer);
+          pressTimer = setTimeout(() => {
+            openAdminEntry();
+          }, 1100);
+        };
+        const cancelPress = () => clearTimeout(pressTimer);
+        el.addEventListener('pointerdown', startPress, { passive: true });
+        el.addEventListener('pointerup', cancelPress, { passive: true });
+        el.addEventListener('pointercancel', cancelPress, { passive: true });
+        el.addEventListener('pointerleave', cancelPress, { passive: true });
+      };
+
+      const logo = $('brand-logo');
+      bindLongPress(logo);
+      bindLongPress($('footer-business-name'));
+
+      if (logo) {
+        logo.addEventListener('click', () => {
+          logoClickCount += 1;
+          clearTimeout(logoClickTimer);
+          if (logoClickCount >= 5) {
+            logoClickCount = 0;
+            openAdminEntry();
+            return;
+          }
+          logoClickTimer = setTimeout(() => {
+            logoClickCount = 0;
+          }, 3000);
+        });
+      }
 
       document.addEventListener('keydown', (e) => {
         if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
@@ -4938,17 +5334,18 @@
       }
     }
 
+    function isInAppWebView() {
+      const ua = navigator.userAgent || '';
+      return /FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|wv\)/i.test(ua);
+    }
+
+    function isMobileBrowser() {
+      return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || window.innerWidth <= 768;
+    }
+
     async function openAdminEntry() {
-      showToast('অ্যাডমিন প্যানেল প্রস্তুত হচ্ছে...');
-      const ok = await ensureFullFirebaseSdk();
-      if ($('toast-container')) $('toast-container').innerHTML = '';
-      if (ok && auth?.currentUser && !state.isAdmin) {
-        state.currentUser = auth.currentUser;
-        state.isAdmin = await verifyIsAdminUser(auth.currentUser);
-      }
-      if (ok && state.currentUser && state.isAdmin) {
-        openAdminDashboard();
-      } else {
+      const loginModal = $('admin-login-modal');
+      if (loginModal && !state.isAdmin) {
         $('admin-verify-wrap').style.display = 'none';
         if ($('admin-newtab-wrap')) {
           const isInIframe = window.self !== window.top;
@@ -4957,10 +5354,26 @@
           url.searchParams.set('admin', '1');
           $('admin-open-newtab-link').href = url.toString();
         }
-        $('admin-login-error').textContent = ok
-          ? ''
-          : 'Firebase Auth সার্ভিস লোড হতে সমস্যা হয়েছে। পেজ রিলোড করে আবার চেষ্টা করুন।';
-        $('admin-login-modal').classList.add('open');
+        if (isInAppWebView()) {
+          $('admin-login-error').textContent = 'আপনি WhatsApp বা Facebook-এর ভেতরের ব্রাউজারে আছেন। এখানে Google লগইন কাজ করে না — Chrome/Safari ব্রাউজারে ?admin=1 লিংকটি খুলুন অথবা নিচে ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।';
+        } else {
+          $('admin-login-error').textContent = '';
+        }
+        loginModal.classList.add('open');
+      }
+
+      const ok = await ensureFullFirebaseSdk();
+      if ($('toast-container')) $('toast-container').innerHTML = '';
+      if (ok && auth?.currentUser && !state.isAdmin) {
+        state.currentUser = auth.currentUser;
+        state.isAdmin = await verifyIsAdminUser(auth.currentUser);
+      }
+      if (ok && state.currentUser && state.isAdmin) {
+        loginModal?.classList.remove('open');
+        openAdminDashboard();
+      } else if (!ok) {
+        $('admin-login-error').textContent = 'Firebase Auth সার্ভিস লোড হতে সমস্যা হয়েছে। পেজ রিলোড করে আবার চেষ্টা করুন।';
+        loginModal?.classList.add('open');
       }
     }
 
@@ -5042,6 +5455,11 @@
       errEl.textContent = '';
       $('admin-verify-wrap').style.display = 'none';
 
+      if (isInAppWebView()) {
+        errEl.textContent = 'WhatsApp বা Facebook-এর ইন-অ্যাপ ব্রাউজারে Google লগইন সাপোর্ট করে না। অনুগ্রহ করে Chrome বা Safari দিয়ে সাইটটি খুলুন অথবা নিচে ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।';
+        return;
+      }
+
       const googleBtn = $('btn-admin-google');
       const prevBtnText = googleBtn ? googleBtn.textContent : '';
       if (googleBtn) {
@@ -5050,10 +5468,14 @@
       }
 
       try {
-        const sdkOk = await ensureFullFirebaseSdk();
-        if (!sdkOk || !auth) {
-          errEl.textContent = 'Auth সংযোগ প্রস্তুত করা যায়নি। পেজ রিলোড করে চেষ্টা করুন।';
-          return;
+        // Note: openAdminEntry pre-warms Firebase SDK so auth is normally already loaded
+        // on click (preserving the mobile browser user-gesture window for popups).
+        if (!auth || !googleProvider) {
+          const sdkOk = await ensureFullFirebaseSdk();
+          if (!sdkOk || !auth) {
+            errEl.textContent = 'Auth সংযোগ প্রস্তুত করা যায়নি। পেজ রিলোড করে চেষ্টা করুন।';
+            return;
+          }
         }
 
         const cred = await signInWithPopup(auth, googleProvider);
@@ -5070,7 +5492,13 @@
       } catch (err) {
         const code = err?.code || '';
         const isInIframe = window.self !== window.top;
-        if ((code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') && !isInIframe && signInWithRedirect) {
+        const canRedirect = (
+          code === 'auth/popup-blocked' ||
+          code === 'auth/cancelled-popup-request' ||
+          code === 'auth/operation-not-supported-in-this-environment' ||
+          (isMobileBrowser() && code === 'auth/popup-closed-by-user')
+        );
+        if (canRedirect && !isInIframe && signInWithRedirect) {
           sessionStorage.setItem('bostronir_admin_redirect', '1');
           showToast('Google লগইন পেজে নিয়ে যাওয়া হচ্ছে...');
           await signInWithRedirect(auth, googleProvider);
@@ -5094,14 +5522,20 @@
     // =========================================================================
     // 11. HIDDEN ADMIN DASHBOARD
     // =========================================================================
+    let isOpeningAdminDash = false;
     async function openAdminDashboard() {
-      if (!state.isAdmin) return;
-      $('admin-user-email').textContent = state.currentUser?.email || '';
-      const dash = $('admin-dashboard');
-      dash.classList.add('open');
-      dash.setAttribute('aria-hidden', 'false');
-      await loadAdminInitialData();
-      renderAdminTab();
+      if (!state.isAdmin || isOpeningAdminDash) return;
+      isOpeningAdminDash = true;
+      try {
+        $('admin-user-email').textContent = state.currentUser?.email || '';
+        const dash = $('admin-dashboard');
+        dash.classList.add('open');
+        dash.setAttribute('aria-hidden', 'false');
+        await loadAdminInitialData();
+        renderAdminTab();
+      } finally {
+        isOpeningAdminDash = false;
+      }
     }
 
     function closeAdminDashboard() {
@@ -5144,7 +5578,12 @@
         state.adminOrdersLastDoc = snap.docs[snap.docs.length - 1] || null;
         state.adminOrdersHasMore = snap.docs.length === 25;
       } catch (err) {
-        showToast('Failed to load orders from Firestore.', true);
+        const msg = String(err?.message || '');
+        if (msg.includes('permission') || msg.includes('Missing or insufficient permissions')) {
+          showToast('Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। আপনার নিজের Firebase প্রজেক্ট সেটআপ করুন বা অনুমোদিত অ্যাকাউন্ট দিয়ে লগইন করুন।', true);
+        } else {
+          showToast('Failed to load orders from Firestore.', true);
+        }
         try { handleFirestoreError(err, OperationType.LIST, 'orders'); } catch (_) {}
       }
     }
@@ -5172,7 +5611,12 @@
         await invalidateServerCache();
         showToast('Default product, settings & FAQs synced to Firestore!');
       } catch (err) {
-        showToast('Failed to initialize database documents.', true);
+        const msg = String(err?.message || '');
+        if (msg.includes('permission') || msg.includes('Missing or insufficient permissions')) {
+          showToast('Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। আপনার নিজের Firebase প্রজেক্ট সেটআপ করুন বা অনুমোদিত অ্যাকাউন্ট ব্যবহার করুন।', true);
+        } else {
+          showToast('Failed to initialize database documents.', true);
+        }
         try { handleFirestoreError(err, OperationType.WRITE, 'products/main'); } catch (_) {}
       }
     }
@@ -5508,6 +5952,7 @@
     function renderAdminProductTab(root) {
       const p = state.product;
       const sc = { ...DEFAULT_PRODUCT.sectionCopy, ...(p.sectionCopy || {}) };
+      const ui = { ...DEFAULT_PRODUCT.sectionCopy.ui, ...(p.sectionCopy?.ui || {}) };
       root.innerHTML = `
         <form id="admin-product-form">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:12px 16px;background:var(--bg-tint);border:1px solid var(--brand-border-strong);border-radius:12px;">
@@ -5622,6 +6067,83 @@
               <div class="form-group"><label class="form-label">Menu Link 3 (Bundles)</label><input type="text" id="ap-sc-navBundles" class="form-control" value="${escapeHtml(sc.navBundles)}" /></div>
               <div class="form-group"><label class="form-label">Menu Link 4 (Order)</label><input type="text" id="ap-sc-navOrder" class="form-control" value="${escapeHtml(sc.navOrder)}" /></div>
             </div>
+
+            <details style="margin-top:12px;border:1px solid var(--brand-border);border-radius:10px;padding:10px 12px;background:var(--bg-soft);">
+              <summary style="cursor:pointer;font-weight:700;color:var(--brand-green);font-size:0.92rem;">কার্ড, ভিডিও, গ্যালারি ও রিভিউয়ের প্রতিটি লেখা এডিট করুন (Gallery, Video &amp; Reviews UI)</summary>
+              <div class="admin-grid-2" style="margin-top:12px;">
+                <div class="form-group"><label class="form-label">Color Card Action Text</label><input type="text" id="ap-ui-colorCardCta" class="form-control" value="${escapeHtml(ui.colorCardCta)}" /></div>
+                <div class="form-group"><label class="form-label">Color Card Out-of-Stock Text</label><input type="text" id="ap-ui-colorCardOutOfStock" class="form-control" value="${escapeHtml(ui.colorCardOutOfStock)}" /></div>
+                <div class="form-group"><label class="form-label">Card Stock Available Tag</label><input type="text" id="ap-ui-inStockBadge" class="form-control" value="${escapeHtml(ui.inStockBadge)}" /></div>
+                <div class="form-group"><label class="form-label">Card Stock Out Tag</label><input type="text" id="ap-ui-outOfStockBadge" class="form-control" value="${escapeHtml(ui.outOfStockBadge)}" /></div>
+                <div class="form-group"><label class="form-label">Description In-Stock Tag</label><input type="text" id="ap-ui-descInStock" class="form-control" value="${escapeHtml(ui.descInStock)}" /></div>
+                <div class="form-group"><label class="form-label">Description Out-of-Stock Tag</label><input type="text" id="ap-ui-descOutOfStock" class="form-control" value="${escapeHtml(ui.descOutOfStock)}" /></div>
+                <div class="form-group"><label class="form-label">Gallery All Filter Button</label><input type="text" id="ap-ui-galleryAllBtn" class="form-control" value="${escapeHtml(ui.galleryAllBtn)}" /></div>
+                <div class="form-group"><label class="form-label">Gallery Zoom Hint</label><input type="text" id="ap-ui-galleryZoomHint" class="form-control" value="${escapeHtml(ui.galleryZoomHint)}" /></div>
+                <div class="form-group"><label class="form-label">Empty Video Title</label><input type="text" id="ap-ui-videoEmptyTitle" class="form-control" value="${escapeHtml(ui.videoEmptyTitle)}" /></div>
+                <div class="form-group"><label class="form-label">Empty Video Subtitle</label><input type="text" id="ap-ui-videoEmptySub" class="form-control" value="${escapeHtml(ui.videoEmptySub)}" /></div>
+                <div class="form-group"><label class="form-label">Reviews Count Suffix</label><input type="text" id="ap-ui-reviewsVerifiedSuffix" class="form-control" value="${escapeHtml(ui.reviewsVerifiedSuffix)}" /></div>
+                <div class="form-group"><label class="form-label">Photo Reviews Suffix</label><input type="text" id="ap-ui-reviewsPhotoSuffix" class="form-control" value="${escapeHtml(ui.reviewsPhotoSuffix)}" /></div>
+                <div class="form-group"><label class="form-label">All Reviews Filter Tab</label><input type="text" id="ap-ui-reviewsAllBtn" class="form-control" value="${escapeHtml(ui.reviewsAllBtn)}" /></div>
+                <div class="form-group"><label class="form-label">Photo Reviews Filter Tab</label><input type="text" id="ap-ui-reviewsPhotoBtn" class="form-control" value="${escapeHtml(ui.reviewsPhotoBtn)}" /></div>
+                <div class="form-group"><label class="form-label">Verified Buyer Badge</label><input type="text" id="ap-ui-reviewsVerifiedBadge" class="form-control" value="${escapeHtml(ui.reviewsVerifiedBadge)}" /></div>
+                <div class="form-group"><label class="form-label">Review Photo Zoom Tag</label><input type="text" id="ap-ui-reviewsZoomTag" class="form-control" value="${escapeHtml(ui.reviewsZoomTag)}" /></div>
+                <div class="form-group"><label class="form-label">Review Variant Prefix</label><input type="text" id="ap-ui-reviewsBoughtPrefix" class="form-control" value="${escapeHtml(ui.reviewsBoughtPrefix)}" /></div>
+                <div class="form-group"><label class="form-label">Bundle Card Button Text</label><input type="text" id="ap-ui-bundleSelectBtn" class="form-control" value="${escapeHtml(ui.bundleSelectBtn)}" /></div>
+              </div>
+            </details>
+
+            <details style="margin-top:10px;border:1px solid var(--brand-border);border-radius:10px;padding:10px 12px;background:var(--bg-soft);">
+              <summary style="cursor:pointer;font-weight:700;color:var(--brand-green);font-size:0.92rem;">অর্ডার ও চেকআউট ফর্মের প্রতিটি লেখা এডিট করুন (Checkout Form, Labels &amp; Summary)</summary>
+              <div class="admin-grid-2" style="margin-top:12px;">
+                <div class="form-group"><label class="form-label">Step 1 Title</label><input type="text" id="ap-ui-checkoutStep1Title" class="form-control" value="${escapeHtml(ui.checkoutStep1Title)}" /></div>
+                <div class="form-group"><label class="form-label">Total Prefix (e.g. মোট:)</label><input type="text" id="ap-ui-checkoutTotalPrefix" class="form-control" value="${escapeHtml(ui.checkoutTotalPrefix)}" /></div>
+                <div class="form-group"><label class="form-label">Piece Unit (e.g. পিস)</label><input type="text" id="ap-ui-checkoutPieceUnit" class="form-control" value="${escapeHtml(ui.checkoutPieceUnit)}" /></div>
+                <div class="form-group"><label class="form-label">Bundle Strip Label</label><input type="text" id="ap-ui-checkoutBundleLabel" class="form-control" value="${escapeHtml(ui.checkoutBundleLabel)}" /></div>
+                <div class="form-group"><label class="form-label">Color Picker Label</label><input type="text" id="ap-ui-checkoutColorLabel" class="form-control" value="${escapeHtml(ui.checkoutColorLabel)}" /></div>
+                <div class="form-group"><label class="form-label">Size Picker Label</label><input type="text" id="ap-ui-checkoutSizeLabel" class="form-control" value="${escapeHtml(ui.checkoutSizeLabel)}" /></div>
+                <div class="form-group"><label class="form-label">Quantity Picker Label</label><input type="text" id="ap-ui-checkoutQtyLabel" class="form-control" value="${escapeHtml(ui.checkoutQtyLabel)}" /></div>
+                <div class="form-group"><label class="form-label">Add Variant Button</label><input type="text" id="ap-ui-checkoutAddVariantBtn" class="form-control" value="${escapeHtml(ui.checkoutAddVariantBtn)}" /></div>
+                <div class="form-group"><label class="form-label">Selected Variants Label</label><input type="text" id="ap-ui-checkoutSelectedLabel" class="form-control" value="${escapeHtml(ui.checkoutSelectedLabel)}" /></div>
+                <div class="form-group"><label class="form-label">Order Summary Heading</label><input type="text" id="ap-ui-checkoutSummaryTitle" class="form-control" value="${escapeHtml(ui.checkoutSummaryTitle)}" /></div>
+                <div class="form-group"><label class="form-label">Summary Table Col 1</label><input type="text" id="ap-ui-sumThVariant" class="form-control" value="${escapeHtml(ui.sumThVariant)}" /></div>
+                <div class="form-group"><label class="form-label">Summary Table Col 2</label><input type="text" id="ap-ui-sumThQty" class="form-control" value="${escapeHtml(ui.sumThQty)}" /></div>
+                <div class="form-group"><label class="form-label">Summary Table Col 3</label><input type="text" id="ap-ui-sumThPrice" class="form-control" value="${escapeHtml(ui.sumThPrice)}" /></div>
+                <div class="form-group"><label class="form-label">Subtotal Label</label><input type="text" id="ap-ui-sumSubtotalLabel" class="form-control" value="${escapeHtml(ui.sumSubtotalLabel)}" /></div>
+                <div class="form-group"><label class="form-label">Savings Label</label><input type="text" id="ap-ui-sumSavingsLabel" class="form-control" value="${escapeHtml(ui.sumSavingsLabel)}" /></div>
+                <div class="form-group"><label class="form-label">Delivery Label</label><input type="text" id="ap-ui-sumDeliveryLabel" class="form-control" value="${escapeHtml(ui.sumDeliveryLabel)}" /></div>
+                <div class="form-group"><label class="form-label">Default Area Text</label><input type="text" id="ap-ui-sumAreaDefault" class="form-control" value="${escapeHtml(ui.sumAreaDefault)}" /></div>
+                <div class="form-group"><label class="form-label">Grand Total Label</label><input type="text" id="ap-ui-sumGrandLabel" class="form-control" value="${escapeHtml(ui.sumGrandLabel)}" /></div>
+                <div class="form-group"><label class="form-label">Step 2 Title</label><input type="text" id="ap-ui-checkoutStep2Title" class="form-control" value="${escapeHtml(ui.checkoutStep2Title)}" /></div>
+                <div class="form-group"><label class="form-label">Step 2 COD Badge</label><input type="text" id="ap-ui-checkoutStep2Badge" class="form-control" value="${escapeHtml(ui.checkoutStep2Badge)}" /></div>
+                <div class="form-group"><label class="form-label">Name Field Label</label><input type="text" id="ap-ui-lblCustName" class="form-control" value="${escapeHtml(ui.lblCustName)}" /></div>
+                <div class="form-group"><label class="form-label">Name Placeholder</label><input type="text" id="ap-ui-phCustName" class="form-control" value="${escapeHtml(ui.phCustName)}" /></div>
+                <div class="form-group"><label class="form-label">Mobile Field Label</label><input type="text" id="ap-ui-lblCustMobile" class="form-control" value="${escapeHtml(ui.lblCustMobile)}" /></div>
+                <div class="form-group"><label class="form-label">Mobile Placeholder</label><input type="text" id="ap-ui-phCustMobile" class="form-control" value="${escapeHtml(ui.phCustMobile)}" /></div>
+                <div class="form-group"><label class="form-label">District Field Label</label><input type="text" id="ap-ui-lblCustDistrict" class="form-control" value="${escapeHtml(ui.lblCustDistrict)}" /></div>
+                <div class="form-group"><label class="form-label">District Placeholder</label><input type="text" id="ap-ui-phCustDistrict" class="form-control" value="${escapeHtml(ui.phCustDistrict)}" /></div>
+                <div class="form-group"><label class="form-label">Upazila Field Label</label><input type="text" id="ap-ui-lblCustUpazila" class="form-control" value="${escapeHtml(ui.lblCustUpazila)}" /></div>
+                <div class="form-group"><label class="form-label">Upazila Placeholder</label><input type="text" id="ap-ui-phCustUpazila" class="form-control" value="${escapeHtml(ui.phCustUpazila)}" /></div>
+                <div class="form-group"><label class="form-label">Address Field Label</label><input type="text" id="ap-ui-lblCustAddress" class="form-control" value="${escapeHtml(ui.lblCustAddress)}" /></div>
+                <div class="form-group"><label class="form-label">Address Placeholder</label><input type="text" id="ap-ui-phCustAddress" class="form-control" value="${escapeHtml(ui.phCustAddress)}" /></div>
+                <div class="form-group"><label class="form-label">Notes Field Label</label><input type="text" id="ap-ui-lblCustNotes" class="form-control" value="${escapeHtml(ui.lblCustNotes)}" /></div>
+                <div class="form-group"><label class="form-label">Notes Placeholder</label><input type="text" id="ap-ui-phCustNotes" class="form-control" value="${escapeHtml(ui.phCustNotes)}" /></div>
+                <div class="form-group"><label class="form-label">Notes Help Text</label><input type="text" id="ap-ui-custNotesHelp" class="form-control" value="${escapeHtml(ui.custNotesHelp)}" /></div>
+                <div class="form-group"><label class="form-label">Notes Tooltip Text</label><input type="text" id="ap-ui-custNotesTooltip" class="form-control" value="${escapeHtml(ui.custNotesTooltip)}" /></div>
+              </div>
+            </details>
+
+            <details style="margin-top:10px;border:1px solid var(--brand-border);border-radius:10px;padding:10px 12px;background:var(--bg-soft);">
+              <summary style="cursor:pointer;font-weight:700;color:var(--brand-green);font-size:0.92rem;">ফুটার ও নীতিমালা বাটন টেক্সট এডিট করুন (Footer Labels)</summary>
+              <div class="admin-grid-2" style="margin-top:12px;">
+                <div class="form-group"><label class="form-label">Contact Heading</label><input type="text" id="ap-ui-footerContactHeading" class="form-control" value="${escapeHtml(ui.footerContactHeading)}" /></div>
+                <div class="form-group"><label class="form-label">Hotline Prefix</label><input type="text" id="ap-ui-footerHotlinePrefix" class="form-control" value="${escapeHtml(ui.footerHotlinePrefix)}" /></div>
+                <div class="form-group"><label class="form-label">WhatsApp Link Text</label><input type="text" id="ap-ui-footerWaText" class="form-control" value="${escapeHtml(ui.footerWaText)}" /></div>
+                <div class="form-group"><label class="form-label">Facebook Link Text</label><input type="text" id="ap-ui-footerFbText" class="form-control" value="${escapeHtml(ui.footerFbText)}" /></div>
+                <div class="form-group"><label class="form-label">Policy Heading</label><input type="text" id="ap-ui-footerPolicyHeading" class="form-control" value="${escapeHtml(ui.footerPolicyHeading)}" /></div>
+                <div class="form-group"><label class="form-label">Privacy Button Text</label><input type="text" id="ap-ui-footerPrivacyBtn" class="form-control" value="${escapeHtml(ui.footerPrivacyBtn)}" /></div>
+                <div class="form-group"><label class="form-label">Terms Button Text</label><input type="text" id="ap-ui-footerTermsBtn" class="form-control" value="${escapeHtml(ui.footerTermsBtn)}" /></div>
+              </div>
+            </details>
           </div>
 
           <div class="admin-card">
@@ -6229,9 +6751,16 @@
 
           const sectionCopy = {};
           Object.keys(DEFAULT_PRODUCT.sectionCopy).forEach((k) => {
+            if (k === 'ui') return;
             const el = $(`ap-sc-${k}`);
             sectionCopy[k] = el ? el.value.trim() : DEFAULT_PRODUCT.sectionCopy[k];
           });
+          const uiCopy = {};
+          Object.keys(DEFAULT_PRODUCT.sectionCopy.ui).forEach((k) => {
+            const el = $(`ap-ui-${k}`);
+            uiCopy[k] = el ? el.value.trim() : DEFAULT_PRODUCT.sectionCopy.ui[k];
+          });
+          sectionCopy.ui = uiCopy;
 
           // Sync pending new color variant if typed before Save
           const pendingColName = $('ap-new-col-name')?.value.trim();
@@ -6330,7 +6859,18 @@
           };
 
           await setDoc(doc(db, 'products', 'main'), updatedProduct);
-          state.product = { ...structuredClone(DEFAULT_PRODUCT), ...updatedProduct };
+          state.product = {
+            ...structuredClone(DEFAULT_PRODUCT),
+            ...updatedProduct,
+            sectionCopy: {
+              ...structuredClone(DEFAULT_PRODUCT.sectionCopy),
+              ...(updatedProduct.sectionCopy || {}),
+              ui: {
+                ...structuredClone(DEFAULT_PRODUCT.sectionCopy.ui),
+                ...(updatedProduct.sectionCopy?.ui || {})
+              }
+            }
+          };
           if (state.product.defaultColor) state.pickerColor = state.product.defaultColor;
           saveStorefrontCacheLocal(state.product, state.settings, state.faqs);
           renderHeroAndInfo();
@@ -6344,7 +6884,12 @@
           await invalidateServerCache();
           showToast('Product updated in Firestore and live for all visitors!');
         } catch (err) {
-          showToast('Failed to save product.', true);
+          const msg = String(err?.message || '');
+          if (msg.includes('permission') || msg.includes('Missing or insufficient permissions')) {
+            showToast('Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। আপনার নিজের Firebase প্রজেক্ট সেটআপ করুন বা অনুমোদিত অ্যাকাউন্ট ব্যবহার করুন।', true);
+          } else {
+            showToast('Failed to save product: ' + (err?.code || 'unknown error'), true);
+          }
           try { handleFirestoreError(err, OperationType.WRITE, 'products/main'); } catch (_) {}
         }
       };
@@ -6572,7 +7117,12 @@
           await invalidateServerCache();
           showToast('Website settings & delivery charges saved!');
         } catch (err) {
-          showToast('Failed to save settings.', true);
+          const msg = String(err?.message || '');
+          if (msg.includes('permission') || msg.includes('Missing or insufficient permissions')) {
+            showToast('Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। আপনার নিজের Firebase প্রজেক্ট সেটআপ করুন বা অনুমোদিত অ্যাকাউন্ট ব্যবহার করুন।', true);
+          } else {
+            showToast('Failed to save settings.', true);
+          }
           try { handleFirestoreError(err, OperationType.WRITE, 'settings/site'); } catch (_) {}
         }
       };
