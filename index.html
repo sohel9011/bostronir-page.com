@@ -8,7 +8,7 @@
   <meta property="og:title" content="বস্ত্রনীড় — ইতালিয়ান স্ট্রেচ টুইল লাক্সারি মেন্স ট্রাউজার" />
   <meta property="og:description" content="বস্ত্রনীড়-এর ৪টি এক্সক্লুসিভ কালার ও একাধিক সাইজের লাক্সারি ট্রাউজার একসাথে অর্ডার করুন মেগা বান্ডেল অফারে। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।" />
   <meta property="og:type" content="product" />
-  <meta property="og:image" content="/src/assets/images/hero_trouser_collection_1797437021172.jpg" />
+  <meta property="og:image" content="src/assets/images/hero_trouser_collection_1797437021172.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0B5D3B" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -132,6 +132,7 @@
       flex-shrink: 0;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -338,8 +339,14 @@
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 20px;
       align-items: center;
+    }
+
+    @media (max-width: 959px) {
+      .hero-media-card {
+        order: -1;
+      }
     }
 
     @media (min-width: 960px) {
@@ -2144,6 +2151,185 @@
         display: none !important;
       }
     }
+
+    /* Mobile-First Responsive Polish */
+    @media (max-width: 639px) {
+      .container {
+        padding: 0 14px;
+      }
+      .header-inner {
+        height: 56px;
+        gap: 10px;
+      }
+      .brand-wordmark {
+        font-size: 1.1rem;
+        gap: 8px;
+      }
+      .brand-logo-img {
+        height: 32px;
+        max-width: 110px;
+      }
+      .header-cta {
+        padding: 8px 14px;
+        font-size: 0.86rem;
+        min-height: 38px;
+      }
+      .hero-section {
+        padding: 18px 0 36px;
+      }
+      .hero-grid {
+        gap: 18px;
+      }
+      .hero-media-caption {
+        padding: 10px 12px;
+        font-size: 0.82rem;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .mega-offer-ribbon {
+        font-size: 0.82rem;
+        padding: 5px 12px;
+        margin-bottom: 10px;
+      }
+      .hero-headline {
+        font-size: 1.52rem;
+        line-height: 1.24;
+        margin-bottom: 10px;
+      }
+      .hero-subheadline {
+        font-size: 0.95rem;
+        margin-bottom: 14px;
+      }
+      .hero-offer-box {
+        padding: 14px;
+        margin-bottom: 16px;
+      }
+      .hero-price-current {
+        font-size: 1.65rem;
+      }
+      .hero-price-original {
+        font-size: 1rem;
+      }
+      .hero-countdown {
+        font-size: 0.85rem;
+        gap: 6px;
+      }
+      .countdown-blocks {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+        width: 100%;
+      }
+      .cd-box {
+        text-align: center;
+        padding: 5px 4px;
+        font-size: 0.78rem;
+      }
+      .btn-orange-lg {
+        font-size: 1.04rem;
+        padding: 14px 20px;
+        min-height: 50px;
+      }
+      .hero-trust-line {
+        font-size: 0.84rem;
+        gap: 6px;
+      }
+      .section-block {
+        padding: 38px 0;
+      }
+      .section-heading {
+        margin-bottom: 24px;
+      }
+      .color-cards-grid {
+        gap: 10px;
+      }
+      .color-card-body {
+        padding: 10px;
+      }
+      .color-card-title {
+        font-size: 0.9rem;
+      }
+      .gallery-nav-btn {
+        width: 38px;
+        height: 38px;
+      }
+      .desc-card {
+        padding: 18px 16px;
+      }
+      .reviews-summary-card {
+        padding: 16px;
+      }
+      .order-section {
+        padding: 40px 0 56px;
+      }
+      .checkout-card {
+        padding: 16px;
+      }
+      .checkout-step-title {
+        flex-wrap: wrap;
+        font-size: 1.08rem;
+      }
+      .variant-builder-box {
+        padding: 12px;
+      }
+      .picker-preview-bar {
+        flex-wrap: wrap;
+      }
+      .picker-qty-add {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .qty-stepper {
+        justify-content: space-between;
+      }
+      .btn-add-variant {
+        width: 100%;
+        min-width: 0;
+      }
+      .variant-row {
+        padding: 10px;
+      }
+      .variant-row-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .summary-table th,
+      .summary-table td {
+        padding: 8px;
+        font-size: 0.84rem;
+      }
+      .form-control {
+        font-size: 16px;
+      }
+      .modal-backdrop {
+        padding: 10px;
+      }
+      .modal-panel {
+        padding: 16px;
+        max-height: 92vh;
+      }
+      .toast-container {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        max-width: none;
+      }
+      .admin-topbar {
+        padding: 10px 14px;
+      }
+      .admin-nav-tabs {
+        padding: 8px 12px;
+      }
+      .admin-body {
+        padding: 12px;
+      }
+      .admin-card {
+        padding: 14px;
+      }
+      .kpi-grid {
+        gap: 10px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2151,7 +2337,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <div id="brand-logo" class="brand-wordmark" title="বস্ত্রনীড়">
-        <img id="brand-logo-img" class="brand-logo-img" src="https://imgur.com/s1kgEjy.png" alt="বস্ত্রনীড় লোগো" referrerpolicy="no-referrer" />
+        <img id="brand-logo-img" class="brand-logo-img" src="https://i.imgur.com/s1kgEjy.png" alt="বস্ত্রনীড় লোগো" referrerpolicy="no-referrer" />
         <span id="brand-logo-text">বস্ত্রনীড়</span>
       </div>
       <nav class="header-nav" aria-label="প্রধান মেনু">
@@ -2204,7 +2390,7 @@
 
         <div class="hero-media-card">
           <div class="hero-media-wrap">
-            <img id="hero-banner-img" src="/src/assets/images/hero_trouser_collection_1797437021172.jpg" alt="বস্ত্রনীড় লাক্সারি ট্রাউজার কালেকশন" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" />
+            <img id="hero-banner-img" src="src/assets/images/hero_trouser_collection_1797437021172.jpg" alt="বস্ত্রনীড় লাক্সারি ট্রাউজার কালেকশন" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" />
           </div>
           <div class="hero-media-caption">
             <span id="hero-stock-label">স্টক এভেইলেবল — আজই ডিসপ্যাচ</span>
@@ -2252,7 +2438,7 @@
         <div id="gallery-filter-bar" class="gallery-filter-bar"></div>
         <div class="gallery-stage">
           <div id="gallery-viewport" class="gallery-viewport" title="বড় করে দেখতে ক্লিক করুন">
-            <img id="gallery-main-img" src="/src/assets/images/trouser_navy_blue_1797437022097.jpg" alt="প্রোডাক্ট ভিউ" loading="lazy" referrerpolicy="no-referrer" />
+            <img id="gallery-main-img" src="src/assets/images/trouser_navy_blue_1797437022097.jpg" alt="প্রোডাক্ট ভিউ" loading="lazy" referrerpolicy="no-referrer" />
             <button type="button" id="gallery-prev" class="gallery-nav-btn prev" aria-label="আগের ছবি">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
             </button>
@@ -2843,7 +3029,7 @@
 
     async function getClientFbConfig() {
       if (fbConfigCache) return fbConfigCache;
-      const res = await fetch('/firebase-applet-config.json', { cache: 'no-store' });
+      const res = await fetch('./firebase-applet-config.json', { cache: 'no-store' });
       if (!res.ok) throw new Error('Failed to load firebase-applet-config.json');
       fbConfigCache = await res.json();
       return fbConfigCache;
@@ -3065,18 +3251,18 @@
       ],
       youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
       images: [
-        { url: '/src/assets/images/hero_trouser_collection_1797437021172.jpg', color: 'All', caption: 'বস্ত্রনীড় লাক্সারি স্ট্রেচ টুইল ট্রাউজার কালেকশন — ৪টি এক্সক্লুসিভ কালার' },
-        { url: '/src/assets/images/trouser_navy_blue_1797437022097.jpg', color: 'Navy Blue', caption: 'Navy Blue — ক্লাসিক এক্সিকিউটিভ স্লিম-টেপার্ড লুক' },
-        { url: '/src/assets/images/trouser_jet_black_1797437022439.jpg', color: 'Black', caption: 'Black — জেট ব্ল্যাক মিনিমাল চিনো ফিট' },
-        { url: '/src/assets/images/trouser_olive_green_1797437023722.jpg', color: 'Olive', caption: 'Olive — আভিজাত্যপূর্ণ অলিভ গ্রিন টুইল' },
-        { url: '/src/assets/images/trouser_charcoal_gray_1797437023600.jpg', color: 'Charcoal Gray', caption: 'Charcoal Gray — প্রিমিয়াম চারকোল গ্রে ফিনিশ' },
-        { url: '/src/assets/images/trouser_fabric_detail_1797437024402.jpg', color: 'All', caption: '৩০০ জিএসএম স্ট্রেচ টুইল উইভ, অরিজিনাল YKK জিপার ও টেইলার্ড ওয়েস্টব্যান্ড' }
+        { url: 'src/assets/images/hero_trouser_collection_1797437021172.jpg', color: 'All', caption: 'বস্ত্রনীড় লাক্সারি স্ট্রেচ টুইল ট্রাউজার কালেকশন — ৪টি এক্সক্লুসিভ কালার' },
+        { url: 'src/assets/images/trouser_navy_blue_1797437022097.jpg', color: 'Navy Blue', caption: 'Navy Blue — ক্লাসিক এক্সিকিউটিভ স্লিম-টেপার্ড লুক' },
+        { url: 'src/assets/images/trouser_jet_black_1797437022439.jpg', color: 'Black', caption: 'Black — জেট ব্ল্যাক মিনিমাল চিনো ফিট' },
+        { url: 'src/assets/images/trouser_olive_green_1797437023722.jpg', color: 'Olive', caption: 'Olive — আভিজাত্যপূর্ণ অলিভ গ্রিন টুইল' },
+        { url: 'src/assets/images/trouser_charcoal_gray_1797437023600.jpg', color: 'Charcoal Gray', caption: 'Charcoal Gray — প্রিমিয়াম চারকোল গ্রে ফিনিশ' },
+        { url: 'src/assets/images/trouser_fabric_detail_1797437024402.jpg', color: 'All', caption: '৩০০ জিএসএম স্ট্রেচ টুইল উইভ, অরিজিনাল YKK জিপার ও টেইলার্ড ওয়েস্টব্যান্ড' }
       ],
       colors: [
-        { name: 'Navy Blue', hex: '#1B2D4F', imageUrl: '/src/assets/images/trouser_navy_blue_1797437022097.jpg', inStock: true },
-        { name: 'Black', hex: '#18181B', imageUrl: '/src/assets/images/trouser_jet_black_1797437022439.jpg', inStock: true },
-        { name: 'Olive', hex: '#55613B', imageUrl: '/src/assets/images/trouser_olive_green_1797437023722.jpg', inStock: true },
-        { name: 'Charcoal Gray', hex: '#374151', imageUrl: '/src/assets/images/trouser_charcoal_gray_1797437023600.jpg', inStock: true }
+        { name: 'Navy Blue', hex: '#1B2D4F', imageUrl: 'src/assets/images/trouser_navy_blue_1797437022097.jpg', inStock: true },
+        { name: 'Black', hex: '#18181B', imageUrl: 'src/assets/images/trouser_jet_black_1797437022439.jpg', inStock: true },
+        { name: 'Olive', hex: '#55613B', imageUrl: 'src/assets/images/trouser_olive_green_1797437023722.jpg', inStock: true },
+        { name: 'Charcoal Gray', hex: '#374151', imageUrl: 'src/assets/images/trouser_charcoal_gray_1797437023600.jpg', inStock: true }
       ],
       defaultColor: 'Navy Blue',
       sizes: ['30', '32', '34', '36', '38'],
@@ -3101,7 +3287,7 @@
           rating: 5,
           variant: 'Navy Blue ও Black · সাইজ 32 (২ পিস কম্বো)',
           text: '৩০০ জিএসএম স্ট্রেচ টুইল কাপড়টা হাতে নিয়েই বুঝেছি আসলেই লাক্সারি এক্সপোর্ট কোয়ালিটি। অফিসে সারাদিন পরে থাকতে দারুণ আরামদায়ক, ফিটিংটাও অনেক স্মার্ট।',
-          photoUrl: '/src/assets/images/trouser_navy_blue_1797437022097.jpg',
+          photoUrl: 'src/assets/images/trouser_navy_blue_1797437022097.jpg',
           dateText: '৩ দিন আগে',
           verified: true
         },
@@ -3112,7 +3298,7 @@
           rating: 5,
           variant: 'Olive · সাইজ 34',
           text: 'ডেলিভারি ম্যানের সামনে খুলে YKK জিপার, সেলাই আর রঙ চেক করে নিয়েছি। বড় ব্র্যান্ডের ৪–৫ হাজার টাকার চিনো ট্রাউজারের চেয়েও কাপড়টা ভালো লেগেছে।',
-          photoUrl: '/src/assets/images/trouser_olive_green_1797437023722.jpg',
+          photoUrl: 'src/assets/images/trouser_olive_green_1797437023722.jpg',
           dateText: '৫ দিন আগে',
           verified: true
         },
@@ -3123,7 +3309,7 @@
           rating: 5,
           variant: 'Charcoal Gray · সাইজ 32',
           text: 'প্রথমে ১ পিস নিয়েছিলাম ট্রায়াল হিসেবে, স্লিম-টেপার্ড ফিট আর স্ট্রেচ ভাব এত পছন্দ হয়েছে যে অফিসের জন্য আরও ৩ পিসের এক্সিকিউটিভ সেট অর্ডার করেছি।',
-          photoUrl: '/src/assets/images/trouser_charcoal_gray_1797437023600.jpg',
+          photoUrl: 'src/assets/images/trouser_charcoal_gray_1797437023600.jpg',
           dateText: '১ সপ্তাহ আগে',
           verified: true
         },
@@ -3134,7 +3320,7 @@
           rating: 5,
           variant: 'Black · সাইজ 34',
           text: 'সারাদিন বাইক চালানোর পরেও হাঁটুর জায়গা কুঁচকে বা ঢিলা হয়ে যায় না, আর দুইবার ধোয়ার পরেও জেট ব্ল্যাক রঙ একদম নতুনের মতোই আছে।',
-          photoUrl: '/src/assets/images/trouser_jet_black_1797437022439.jpg',
+          photoUrl: 'src/assets/images/trouser_jet_black_1797437022439.jpg',
           dateText: '১ সপ্তাহ আগে',
           verified: true
         },
@@ -3145,7 +3331,7 @@
           rating: 5,
           variant: 'Navy Blue · সাইজ 36',
           text: 'ওয়েস্টব্যান্ডের ফিনিশিং, ভেতরের পকেট কাপড় এবং ব্রাস জিপারের কোয়ালিটি এক কথায় অসাধারণ। ব্লেজার বা ফর্মাল শার্টের সাথে দারুণ মানায়।',
-          photoUrl: '/src/assets/images/trouser_fabric_detail_1797437024402.jpg',
+          photoUrl: 'src/assets/images/trouser_fabric_detail_1797437024402.jpg',
           dateText: '২ সপ্তাহ আগে',
           verified: true
         },
@@ -3156,7 +3342,7 @@
           rating: 5,
           variant: '৪ পিস ওয়ারড্রোব মেগা প্যাক',
           text: '৪টা কালারের ট্রাউজারই একসাথে বান্ডেল অফারে নিয়েছি, প্রতি পিসে অনেক টাকা সাশ্রয় হয়েছে। প্যাকেজিং ও দ্রুত হোম ডেলিভারি সার্ভিস চমৎকার।',
-          photoUrl: '/src/assets/images/hero_trouser_collection_1797437021172.jpg',
+          photoUrl: 'src/assets/images/hero_trouser_collection_1797437021172.jpg',
           dateText: '২ সপ্তাহ আগে',
           verified: true
         }
@@ -3164,23 +3350,23 @@
     };
 
     const COLOR_PRESETS = [
-      { name: 'Navy Blue', hex: '#1B2D4F', imageUrl: '/src/assets/images/trouser_navy_blue_1797437022097.jpg' },
-      { name: 'Black', hex: '#18181B', imageUrl: '/src/assets/images/trouser_jet_black_1797437022439.jpg' },
-      { name: 'Olive', hex: '#55613B', imageUrl: '/src/assets/images/trouser_olive_green_1797437023722.jpg' },
-      { name: 'Charcoal Gray', hex: '#374151', imageUrl: '/src/assets/images/trouser_charcoal_gray_1797437023600.jpg' },
-      { name: 'Bottle Green', hex: '#0B5D3B', imageUrl: '/src/assets/images/trouser_olive_green_1797437023722.jpg' },
-      { name: 'Midnight Blue', hex: '#1E293B', imageUrl: '/src/assets/images/trouser_navy_blue_1797437022097.jpg' },
-      { name: 'Khaki Beige', hex: '#B89F7D', imageUrl: '/src/assets/images/hero_trouser_collection_1797437021172.jpg' },
-      { name: 'Ash Gray', hex: '#9CA3AF', imageUrl: '/src/assets/images/trouser_charcoal_gray_1797437023600.jpg' },
-      { name: 'Chocolate', hex: '#5C3A21', imageUrl: '/src/assets/images/trouser_jet_black_1797437022439.jpg' },
-      { name: 'Slate Blue', hex: '#334155', imageUrl: '/src/assets/images/trouser_navy_blue_1797437022097.jpg' },
-      { name: 'Dark Olive', hex: '#3F4A2C', imageUrl: '/src/assets/images/trouser_olive_green_1797437023722.jpg' },
-      { name: 'Off White', hex: '#F1F5F9', imageUrl: '/src/assets/images/hero_trouser_collection_1797437021172.jpg' }
+      { name: 'Navy Blue', hex: '#1B2D4F', imageUrl: 'src/assets/images/trouser_navy_blue_1797437022097.jpg' },
+      { name: 'Black', hex: '#18181B', imageUrl: 'src/assets/images/trouser_jet_black_1797437022439.jpg' },
+      { name: 'Olive', hex: '#55613B', imageUrl: 'src/assets/images/trouser_olive_green_1797437023722.jpg' },
+      { name: 'Charcoal Gray', hex: '#374151', imageUrl: 'src/assets/images/trouser_charcoal_gray_1797437023600.jpg' },
+      { name: 'Bottle Green', hex: '#0B5D3B', imageUrl: 'src/assets/images/trouser_olive_green_1797437023722.jpg' },
+      { name: 'Midnight Blue', hex: '#1E293B', imageUrl: 'src/assets/images/trouser_navy_blue_1797437022097.jpg' },
+      { name: 'Khaki Beige', hex: '#B89F7D', imageUrl: 'src/assets/images/hero_trouser_collection_1797437021172.jpg' },
+      { name: 'Ash Gray', hex: '#9CA3AF', imageUrl: 'src/assets/images/trouser_charcoal_gray_1797437023600.jpg' },
+      { name: 'Chocolate', hex: '#5C3A21', imageUrl: 'src/assets/images/trouser_jet_black_1797437022439.jpg' },
+      { name: 'Slate Blue', hex: '#334155', imageUrl: 'src/assets/images/trouser_navy_blue_1797437022097.jpg' },
+      { name: 'Dark Olive', hex: '#3F4A2C', imageUrl: 'src/assets/images/trouser_olive_green_1797437023722.jpg' },
+      { name: 'Off White', hex: '#F1F5F9', imageUrl: 'src/assets/images/hero_trouser_collection_1797437021172.jpg' }
     ];
 
     const DEFAULT_SETTINGS = {
       businessName: 'বস্ত্রনীড়',
-      logoUrl: 'https://imgur.com/s1kgEjy.png',
+      logoUrl: 'https://i.imgur.com/s1kgEjy.png',
       tagline: 'বস্ত্রনীড় — বাংলাদেশের নিজস্ব প্রিমিয়াম মেন্সওয়্যার ব্র্যান্ড। শতভাগ অরিজিনাল এক্সপোর্ট লাক্সারি স্ট্রেচ টুইল ট্রাউজার।',
       contactPhone: '01700-000000',
       whatsappNumber: '8801700000000',
@@ -3270,13 +3456,20 @@
     function normalizeImageUrl(rawUrl) {
       const url = String(rawUrl || '').trim();
       if (!url) return '';
-      // Auto-convert bare imgur.com/<id> links into direct image CDN links
+      if (url.startsWith('/src/assets/')) {
+        return url.slice(1);
+      }
+      // Auto-convert bare imgur.com/<id> or imgur.com/<id>.ext links into direct image CDN links
+      const imgurDirectExt = url.match(/^https?:\/\/(?:www\.)?imgur\.com\/([a-zA-Z0-9]{5,12}\.(?:png|jpe?g|webp|gif))(?:[?#].*)?$/i);
+      if (imgurDirectExt) {
+        return `https://i.imgur.com/${imgurDirectExt[1]}`;
+      }
       const imgurPage = url.match(/^https?:\/\/(?:www\.)?imgur\.com\/([a-zA-Z0-9]{5,10})(?:[/?#].*)?$/);
       if (imgurPage && imgurPage[1] !== 'gallery' && imgurPage[1] !== 'a') {
         return `https://i.imgur.com/${imgurPage[1]}.jpg`;
       }
       // Auto-convert Google Drive share links into direct image links
-      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([a-zA-Z0-9_-]+)/);
       if (driveMatch) {
         return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
       }
@@ -3528,9 +3721,10 @@
       const logoText = $('brand-logo-text');
       if (logoText) logoText.textContent = bizName;
       if (logoImg) {
-        if (s.logoUrl) {
+        const cleanLogo = normalizeImageUrl(s.logoUrl);
+        if (cleanLogo) {
           logoImg.style.display = 'block';
-          logoImg.src = s.logoUrl;
+          logoImg.src = cleanLogo;
           logoImg.alt = `${bizName} লোগো`;
           logoImg.onerror = () => { logoImg.style.display = 'none'; };
         } else {
@@ -3562,11 +3756,27 @@
 
       const heroImg = $('hero-banner-img');
       if (heroImg) {
-        const primaryImgUrl = (p.images && p.images[0] && p.images[0].url) || '/src/assets/images/hero_trouser_collection_1797437021172.jpg';
+        const rawPrimary = (p.images && p.images[0] && p.images[0].url) || 'src/assets/images/hero_trouser_collection_1797437021172.jpg';
+        const primaryImgUrl = normalizeImageUrl(rawPrimary) || 'src/assets/images/hero_trouser_collection_1797437021172.jpg';
+        heroImg.dataset.fallbackTried = '';
+        heroImg.style.display = 'block';
+        const existingFallback = heroImg.parentElement?.querySelector('.img-fallback-box');
+        if (existingFallback) existingFallback.remove();
         heroImg.src = primaryImgUrl;
         heroImg.alt = `${bizName} — ${p.name || ''}`;
         heroImg.onerror = () => {
-          heroImg.parentElement.innerHTML = `<div class="img-fallback-box">${escapeHtml(p.name)}</div>`;
+          if (!heroImg.dataset.fallbackTried) {
+            heroImg.dataset.fallbackTried = '1';
+            heroImg.src = 'src/assets/images/hero_trouser_collection_1797437021172.jpg';
+            return;
+          }
+          heroImg.style.display = 'none';
+          if (heroImg.parentElement && !heroImg.parentElement.querySelector('.img-fallback-box')) {
+            const box = document.createElement('div');
+            box.className = 'img-fallback-box';
+            box.textContent = p.name || bizName;
+            heroImg.parentElement.appendChild(box);
+          }
         };
       }
 
@@ -3627,7 +3837,7 @@
         const cImg = normalizeImageUrl(c.imageUrl) || getColorImage(c.name);
         return `
           <button type="button" class="swatch-item" data-dcolor="${escapeHtml(c.name)}" style="cursor:pointer;" title="${escapeHtml(c.name)} কালারের ছবি দেখুন">
-            <img src="${escapeHtml(cImg)}" alt="${escapeHtml(c.name)}" style="width:28px;height:28px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" />
+            <img src="${escapeHtml(cImg)}" alt="${escapeHtml(c.name)}" style="width:28px;height:28px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
             <span class="color-dot" style="background:${escapeHtml(c.hex || '#333')}"></span>
             <span style="font-weight:600;">${escapeHtml(c.name)}</span>
           </button>
@@ -3720,10 +3930,10 @@
     function getColorImage(colorName) {
       const p = state.product;
       const cObj = (p.colors || []).find((c) => c.name === colorName);
-      if (cObj && cObj.imageUrl) return cObj.imageUrl;
+      if (cObj && cObj.imageUrl) return normalizeImageUrl(cObj.imageUrl);
       const imgObj = (p.images || []).find((im) => im.color === colorName);
-      if (imgObj && imgObj.url) return imgObj.url;
-      return (p.images && p.images[0] && p.images[0].url) || '/src/assets/images/hero_trouser_collection_1797437021172.jpg';
+      if (imgObj && imgObj.url) return normalizeImageUrl(imgObj.url);
+      return normalizeImageUrl(p.images && p.images[0] && p.images[0].url) || 'src/assets/images/hero_trouser_collection_1797437021172.jpg';
     }
 
     function renderGallery() {
@@ -3733,13 +3943,13 @@
       const showcaseEl = $('color-showcase-grid');
       if (showcaseEl) {
         showcaseEl.innerHTML = colors.map((c) => {
-          const imgUrl = c.imageUrl || getColorImage(c.name);
+          const imgUrl = normalizeImageUrl(c.imageUrl) || getColorImage(c.name);
           const isSelected = state.pickerColor === c.name;
           const inStk = c.inStock !== false;
           return `
             <article class="color-product-card ${isSelected ? 'active' : ''}" data-scolor="${escapeHtml(c.name)}">
               <div class="color-card-img-wrap">
-                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(c.name)} — ${escapeHtml(state.product.name)}" loading="lazy" referrerpolicy="no-referrer" />
+                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(c.name)} — ${escapeHtml(state.product.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
               </div>
               <div class="color-card-body">
                 <div class="color-card-title">
@@ -3795,24 +4005,29 @@
       if (!list.length) return;
       if (state.galleryIndex >= list.length) state.galleryIndex = 0;
       const current = list[state.galleryIndex];
+      const currentUrl = normalizeImageUrl(current.url) || 'src/assets/images/hero_trouser_collection_1797437021172.jpg';
 
       const mainImg = $('gallery-main-img');
-      if (mainImg.getAttribute('data-active-url') !== current.url) {
-        mainImg.setAttribute('data-active-url', current.url);
+      if (mainImg.getAttribute('data-active-url') !== currentUrl) {
+        mainImg.setAttribute('data-active-url', currentUrl);
         mainImg.classList.remove('is-switching');
         void mainImg.offsetWidth;
         mainImg.classList.add('is-switching');
       }
-      mainImg.src = current.url;
+      mainImg.dataset.fb = '';
+      mainImg.src = currentUrl;
       mainImg.alt = current.caption || state.product.name;
       mainImg.onerror = () => {
-        mainImg.src = '/src/assets/images/hero_trouser_collection_1797437021172.jpg';
+        if (!mainImg.dataset.fb) {
+          mainImg.dataset.fb = '1';
+          mainImg.src = 'src/assets/images/hero_trouser_collection_1797437021172.jpg';
+        }
       };
 
       const thumbsEl = $('gallery-thumbs');
       thumbsEl.innerHTML = list.map((im, idx) => `
         <button type="button" class="gallery-thumb ${idx === state.galleryIndex ? 'active' : ''}" data-idx="${idx}" aria-label="ছবি ${idx + 1}">
-          <img src="${escapeHtml(im.url)}" alt="${escapeHtml(im.caption || '')}" loading="lazy" referrerpolicy="no-referrer" />
+          <img src="${escapeHtml(normalizeImageUrl(im.url))}" alt="${escapeHtml(im.caption || '')}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
         </button>
       `).join('');
 
@@ -3876,7 +4091,7 @@
           <article class="review-card">
             ${cleanPhoto ? `
               <div class="review-photo-wrap" data-rphoto-idx="${idx}" title="বড় করে দেখতে ক্লিক করুন">
-                <img src="${escapeHtml(cleanPhoto)}" alt="${escapeHtml(rev.customerName)} — ক্রেতা রিভিউ" loading="lazy" referrerpolicy="no-referrer" />
+                <img src="${escapeHtml(cleanPhoto)}" alt="${escapeHtml(rev.customerName)} — ক্রেতা রিভিউ" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
                 <span class="review-photo-tag">ছবি জুম করুন</span>
               </div>
             ` : ''}
@@ -4033,7 +4248,7 @@
       if (previewEl && activeColorObj) {
         const previewImg = normalizeImageUrl(activeColorObj.imageUrl) || getColorImage(activeColorObj.name);
         previewEl.innerHTML = `
-          <img id="picker-preview-img" src="${escapeHtml(previewImg)}" alt="${escapeHtml(activeColorObj.name)}" style="cursor:zoom-in;" title="ছবি বড় করে দেখতে ক্লিক করুন" referrerpolicy="no-referrer" />
+          <img id="picker-preview-img" src="${escapeHtml(previewImg)}" alt="${escapeHtml(activeColorObj.name)}" style="cursor:zoom-in;" title="ছবি বড় করে দেখতে ক্লিক করুন" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
           <div>
             <div style="font-weight:700;font-size:0.95rem;display:flex;align-items:center;gap:6px;">
               <span class="color-dot" style="background:${escapeHtml(activeColorObj.hex)}"></span>
@@ -4060,7 +4275,7 @@
         const cThumb = normalizeImageUrl(c.imageUrl) || getColorImage(c.name);
         return `
           <button type="button" class="choice-btn ${state.pickerColor === c.name ? 'active' : ''}" data-color="${escapeHtml(c.name)}" style="padding:6px 12px 6px 6px;">
-            <img src="${escapeHtml(cThumb)}" alt="${escapeHtml(c.name)}" style="width:32px;height:32px;object-fit:cover;border-radius:6px;border:1px solid rgba(0,0,0,0.12);background:#fff;flex-shrink:0;" referrerpolicy="no-referrer" />
+            <img src="${escapeHtml(cThumb)}" alt="${escapeHtml(c.name)}" style="width:32px;height:32px;object-fit:cover;border-radius:6px;border:1px solid rgba(0,0,0,0.12);background:#fff;flex-shrink:0;" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
             <span class="color-dot" style="background:${escapeHtml(c.hex)}"></span>
             <span>${escapeHtml(c.name)}</span>
           </button>
@@ -4098,7 +4313,7 @@
           return `
             <div class="variant-row">
               <div class="variant-row-info">
-                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.color)}" style="width:34px;height:34px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;" referrerpolicy="no-referrer" />
+                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.color)}" style="width:34px;height:34px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
                 <span class="color-dot" style="background:${escapeHtml(hex)}"></span>
                 <span>${escapeHtml(item.color)} – ${escapeHtml(item.size)} – <strong class="tabular-nums">${item.quantity} পিস</strong></span>
               </div>
@@ -4692,7 +4907,10 @@
         return 'Google লগইন পপআপটি সম্পূর্ণ হওয়ার আগেই বন্ধ হয়ে গেছে। আবার চেষ্টা করুন।';
       }
       if (code === 'auth/unauthorized-domain') {
-        return `এই ডোমেইন (${window.location.hostname}) Firebase Authorized Domains-এ নেই। ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন অথবা Firebase Console-এ ডোমেইনটি যোগ করুন।`;
+        return `এই ডোমেইন (${window.location.hostname}) Firebase Authorized Domains-এ যোগ করা নেই। Firebase Console -> Authentication -> Settings -> Authorized domains-এ "${window.location.hostname}" যোগ করুন অথবা ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।`;
+      }
+      if (code === 'auth/operation-not-allowed') {
+        return 'Firebase Console-এ Email/Password অথবা Google সাইন-ইন মেথড চালু করা নেই। অনুগ্রহ করে Google দিয়ে লগইন করুন অথবা Firebase Console -> Authentication -> Sign-in method থেকে চালু করুন।';
       }
       if (code === 'auth/too-many-requests') {
         return 'অনেকবার ভুল চেষ্টার কারণে সাময়িকভাবে লগইন স্থগিত আছে। কিছুক্ষণ পর আবার চেষ্টা করুন।';
@@ -4703,10 +4921,13 @@
       return msg || 'লগইন ব্যর্থ হয়েছে। আবার চেষ্টা করুন।';
     }
 
+    const BOOTSTRAP_ADMIN_EMAILS = ['sohel901190@gmail.com', 'dilmohammad9011@gmail.com'];
+
     async function verifyIsAdminUser(user) {
       if (!user || !db) return false;
+      const email = String(user.email || '').trim().toLowerCase();
       // Primary bootstrapped admin check (requires verified email)
-      if (user.email === 'sohel901190@gmail.com' && user.emailVerified) {
+      if (BOOTSTRAP_ADMIN_EMAILS.includes(email) && user.emailVerified) {
         return true;
       }
       try {
@@ -4801,7 +5022,7 @@
       const email = $('admin-email-input').value.trim();
       const pass = $('admin-pass-input').value;
       if (!email || pass.length < 6) {
-        errEl.textContent = 'প্রথমে উপরে আপনার অ্যাডমিন ইমেইল (sohel901190@gmail.com) এবং কমপক্ষে ৬ অক্ষরের একটি নতুন পাসওয়ার্ড লিখুন।';
+        errEl.textContent = 'প্রথমে উপরে আপনার অনুমোদিত অ্যাডমিন ইমেইল এবং কমপক্ষে ৬ অক্ষরের একটি নতুন পাসওয়ার্ড লিখুন।';
         return;
       }
 
@@ -4821,13 +5042,20 @@
       errEl.textContent = '';
       $('admin-verify-wrap').style.display = 'none';
 
-      const sdkOk = await ensureFullFirebaseSdk();
-      if (!sdkOk || !auth) {
-        errEl.textContent = 'Auth সংযোগ প্রস্তুত করা যায়নি। পেজ রিলোড করে চেষ্টা করুন।';
-        return;
+      const googleBtn = $('btn-admin-google');
+      const prevBtnText = googleBtn ? googleBtn.textContent : '';
+      if (googleBtn) {
+        googleBtn.disabled = true;
+        googleBtn.textContent = 'Google দিয়ে লগইন হচ্ছে...';
       }
 
       try {
+        const sdkOk = await ensureFullFirebaseSdk();
+        if (!sdkOk || !auth) {
+          errEl.textContent = 'Auth সংযোগ প্রস্তুত করা যায়নি। পেজ রিলোড করে চেষ্টা করুন।';
+          return;
+        }
+
         const cred = await signInWithPopup(auth, googleProvider);
         const ok = await verifyIsAdminUser(cred.user);
         if (!ok) {
@@ -4855,6 +5083,11 @@
           $('admin-open-newtab-link').href = url.toString();
         }
         errEl.textContent = formatAuthErrorBn(err);
+      } finally {
+        if (googleBtn) {
+          googleBtn.disabled = false;
+          googleBtn.textContent = prevBtnText;
+        }
       }
     }
 
@@ -5333,7 +5566,7 @@
             <div class="form-group" style="padding:12px;border:1px solid var(--brand-border);border-radius:10px;background:var(--bg-soft);margin-bottom:0;">
               <label class="form-label">প্রোডাক্টের মূল ছবি / হিরো ব্যানার ইমেজ URL (Main Hero Banner Image URL)</label>
               <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-                <img id="ap-hero-img-preview" src="${escapeHtml((p.images && p.images[0] && p.images[0].url) || '/src/assets/images/hero_trouser_collection_1797437021172.jpg')}" style="width:78px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--brand-border);background:#fff;" referrerpolicy="no-referrer" />
+                <img id="ap-hero-img-preview" src="${escapeHtml(normalizeImageUrl(p.images && p.images[0] && p.images[0].url) || 'src/assets/images/hero_trouser_collection_1797437021172.jpg')}" style="width:78px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--brand-border);background:#fff;" referrerpolicy="no-referrer" />
                 <input type="text" id="ap-hero-img-url" class="form-control" style="flex:1;min-width:220px;" value="${escapeHtml((p.images && p.images[0] && p.images[0].url) || '')}" placeholder="সরাসরি ইমেজ লিংক পেস্ট করুন (যেমন: https://i.imgur.com/...)" />
               </div>
             </div>
@@ -5427,7 +5660,7 @@
             <div style="padding:12px;border:1px dashed var(--brand-green);border-radius:10px;background:var(--bg-soft);margin-bottom:16px;">
               <div style="font-weight:700;font-size:0.9rem;color:var(--brand-green);margin-bottom:10px;">+ নতুন কালার ভ্যারিয়েশন ও প্রোডাক্টের ছবির লিংক যোগ করুন</div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;">
-                <img id="ap-new-col-preview" src="/src/assets/images/trouser_olive_green_1797437023722.jpg" style="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
+                <img id="ap-new-col-preview" src="src/assets/images/trouser_olive_green_1797437023722.jpg" style="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
                 <div style="min-width:150px;">
                   <label class="form-label">কালারের নাম</label>
                   <input type="text" id="ap-new-col-name" class="form-control" placeholder="যেমন: Bottle Green" />
@@ -5465,7 +5698,7 @@
             <p style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:10px;">সরাসরি যেকোনো ছবির লিংক (Imgur, ImgBB, Google Drive শেয়ার লিংক অথবা নিজস্ব হোস্টিং URL) পেস্ট করলেই অটো-প্রিভিউ দেখাবে। চাইলে প্রথম ছবিটি "Hero #1" বাটনে ক্লিক করে মেইন ব্যানার বানাতে পারেন।</p>
             <div id="ap-gallery-list" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;"></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:12px;border:1px dashed var(--brand-green);border-radius:10px;background:var(--bg-soft);">
-              <img id="ap-new-img-preview" src="/src/assets/images/hero_trouser_collection_1797437021172.jpg" style="width:58px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
+              <img id="ap-new-img-preview" src="src/assets/images/hero_trouser_collection_1797437021172.jpg" style="width:58px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
               <div style="flex:1;min-width:220px;">
                 <label class="form-label">নতুন ছবির Image URL দিন</label>
                 <input type="text" id="ap-new-img-url" class="form-control" placeholder="https://i.imgur.com/... অথবা Google Drive লিংক" />
@@ -5511,7 +5744,7 @@
                 <textarea id="ap-new-rev-text" class="form-control" style="min-height:70px;" placeholder="ক্রেতার অভিজ্ঞতা লিখুন..."></textarea>
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;">
-                <img id="ap-new-rev-preview" src="/src/assets/images/trouser_navy_blue_1797437022097.jpg" style="width:58px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
+                <img id="ap-new-rev-preview" src="src/assets/images/trouser_navy_blue_1797437022097.jpg" style="width:58px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;display:none;" referrerpolicy="no-referrer" />
                 <div style="flex:1;min-width:220px;">
                   <label class="form-label">ক্রেতার ছবির লিংক (Image URL — ঐচ্ছিক)</label>
                   <input type="text" id="ap-new-rev-photo" class="form-control" placeholder="https://i.imgur.com/... অথবা Google Drive লিংক" />
@@ -5675,7 +5908,7 @@
         if (!state.product.colors) state.product.colors = [];
         const cName = $('ap-new-col-name')?.value.trim() || 'Bottle Green';
         const cHex = $('ap-new-col-hex')?.value || '#0B5D3B';
-        const cUrl = normalizeImageUrl($('ap-new-col-url')?.value) || '/src/assets/images/trouser_olive_green_1797437023722.jpg';
+        const cUrl = normalizeImageUrl($('ap-new-col-url')?.value) || 'src/assets/images/trouser_olive_green_1797437023722.jpg';
         state.product.colors.push({
           name: cName,
           hex: cHex,
@@ -5838,7 +6071,7 @@
         revBox.innerHTML = revs.map((r, idx) => `
           <div style="padding:12px;border:1px solid var(--brand-border);border-radius:10px;background:var(--bg-soft);display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <img class="ap-rev-thumb" data-idx="${idx}" src="${escapeHtml(normalizeImageUrl(r.photoUrl) || '/src/assets/images/hero_trouser_collection_1797437021172.jpg')}" style="width:62px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;${r.photoUrl ? '' : 'opacity:0.45;'}" referrerpolicy="no-referrer" />
+              <img class="ap-rev-thumb" data-idx="${idx}" src="${escapeHtml(normalizeImageUrl(r.photoUrl) || 'src/assets/images/hero_trouser_collection_1797437021172.jpg')}" style="width:62px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--brand-border);background:#fff;${r.photoUrl ? '' : 'opacity:0.45;'}" referrerpolicy="no-referrer" />
               <input type="text" class="form-control ap-rev-name" data-idx="${idx}" value="${escapeHtml(r.customerName || '')}" placeholder="ক্রেতার নাম" style="width:150px;min-height:38px;" />
               <input type="text" class="form-control ap-rev-loc" data-idx="${idx}" value="${escapeHtml(r.location || '')}" placeholder="জেলা / এলাকা" style="width:140px;min-height:38px;" />
               <select class="form-control ap-rev-rating" data-idx="${idx}" style="width:110px;min-height:38px;padding:4px 8px;">
@@ -6007,7 +6240,7 @@
             colors.push({
               name: pendingColName || 'New Color',
               hex: $('ap-new-col-hex')?.value || '#0B5D3B',
-              imageUrl: pendingColUrl || '/src/assets/images/trouser_olive_green_1797437023722.jpg',
+              imageUrl: pendingColUrl || 'src/assets/images/trouser_olive_green_1797437023722.jpg',
               inStock: true
             });
             if ($('ap-new-col-name')) $('ap-new-col-name').value = '';
@@ -6131,7 +6364,7 @@
               </div>
               <div class="form-group">
                 <label class="form-label">Brand Logo URL</label>
-                <input type="url" id="as-logo" class="form-control" value="${escapeHtml(s.logoUrl || '')}" placeholder="https://imgur.com/s1kgEjy.png" />
+                <input type="url" id="as-logo" class="form-control" value="${escapeHtml(s.logoUrl || '')}" placeholder="https://i.imgur.com/s1kgEjy.png" />
               </div>
               <div class="form-group">
                 <label class="form-label">Facebook Meta Pixel ID (শুধু সংখ্যা দিন)</label>
@@ -6642,7 +6875,7 @@
         const list = getFilteredGalleryImages();
         const current = list[state.galleryIndex];
         if (!current) return;
-        $('lightbox-img').src = current.url;
+        $('lightbox-img').src = normalizeImageUrl(current.url) || 'src/assets/images/hero_trouser_collection_1797437021172.jpg';
         $('lightbox-caption').textContent = current.caption || state.product.name;
         state.lightboxZoomed = false;
         $('lightbox-img').style.transform = 'scale(1)';
