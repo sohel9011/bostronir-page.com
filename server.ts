@@ -6,7 +6,7 @@ import type { Request, Response } from 'express';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
-const CACHE_TTL_MS = 8 * 1000; // 8s RAM cache: absorbs huge ad spikes (~1 read / 8s per instance) while propagating Admin edits in seconds
+const CACHE_TTL_MS = 3 * 1000; // 3s RAM cache: absorbs traffic spikes while propagating Admin edits within 3s across instances
 
 interface FirebaseClientConfig {
   projectId: string;
@@ -78,9 +78,9 @@ async function fetchStorefrontFromFirestore(): Promise<StorefrontCache> {
   const keyParam = `key=${encodeURIComponent(fbConfig.apiKey)}`;
 
   const [prodRes, setRes, faqRes] = await Promise.allSettled([
-    fetch(`${base}/products/main?${keyParam}`),
-    fetch(`${base}/settings/site?${keyParam}`),
-    fetch(`${base}/faqs?pageSize=50&${keyParam}`)
+    fetch(`${base}/products/main?${keyParam}`, { cache: 'no-store' }),
+    fetch(`${base}/settings/site?${keyParam}`, { cache: 'no-store' }),
+    fetch(`${base}/faqs?pageSize=50&${keyParam}`, { cache: 'no-store' })
   ]);
 
   let product: Record<string, unknown> | null = ramCache?.product ?? null;
@@ -116,6 +116,26 @@ async function fetchStorefrontFromFirestore(): Promise<StorefrontCache> {
           })
           .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99))
       : [];
+  } else {
+    const faqIds = Array.from({ length: 12 }, (_, idx) => `faq${idx + 1}`);
+    const faqDocsRes = await Promise.allSettled(
+      faqIds.map((id) => fetch(`${base}/faqs/${id}?${keyParam}`, { cache: 'no-store' }))
+    );
+    const loadedFaqs: Array<Record<string, unknown>> = [];
+    for (let i = 0; i < faqDocsRes.length; i++) {
+      const r = faqDocsRes[i];
+      if (r.status === 'fulfilled' && r.value.ok) {
+        try {
+          const docJson = (await r.value.json()) as { fields?: Record<string, Record<string, unknown>> };
+          if (docJson.fields) {
+            loadedFaqs.push({ id: faqIds[i], ...decodeFirestoreDoc(docJson) });
+          }
+        } catch {}
+      }
+    }
+    if (loadedFaqs.length > 0) {
+      faqs = loadedFaqs.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+    }
   }
 
   const nextCache: StorefrontCache = {
@@ -186,10 +206,11 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  // High-scale public catalog endpoint: served from 8s server RAM cache with zero stale CDN/browser caching
-  app.get('/api/storefront', async (_req: Request, res: Response) => {
+  // High-scale public catalog endpoint: served from 3s server RAM cache (or ?fresh=1 bypass) with zero stale CDN/browser caching
+  app.get('/api/storefront', async (req: Request, res: Response) => {
     try {
-      const data = await getCachedStorefront(false);
+      const force = req.query.fresh === '1';
+      const data = await getCachedStorefront(force);
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
       res.setHeader('Pragma', 'no-cache');
       res.json(data);

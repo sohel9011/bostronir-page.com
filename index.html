@@ -5102,12 +5102,34 @@
       return name === 'প্রিমিয়াম এক্সপোর্ট পিকে কটন পোলো শার্ট' && imgs.includes('hero_polo_collection_1797433134621.jpg');
     }
 
-    function applyStorefrontPayload(payload) {
+    let lastProductUpdatedMs = 0;
+    let lastSettingsUpdatedMs = 0;
+
+    function parseDocUpdatedMs(docObj) {
+      const u = docObj?.updatedAt;
+      if (!u) return 0;
+      if (typeof u === 'number') return u;
+      if (typeof u === 'string') {
+        const parsed = Date.parse(u);
+        return Number.isFinite(parsed) ? parsed : 0;
+      }
+      if (typeof u === 'object') {
+        if (typeof u.toMillis === 'function') return u.toMillis();
+        if (typeof u.seconds === 'number') return u.seconds * 1000;
+      }
+      return 0;
+    }
+
+    function applyStorefrontPayload(payload, forceOverwrite = false) {
       if (!payload) return false;
       let changed = false;
       const def = structuredClone(DEFAULT_PRODUCT);
-      let nextProd = (payload.product && !isLegacyPoloProduct(payload.product))
-        ? {
+
+      let nextProd = structuredClone(state.product);
+      if (payload.product && !isLegacyPoloProduct(payload.product)) {
+        const incomingProdMs = parseDocUpdatedMs(payload.product);
+        if (forceOverwrite || lastProductUpdatedMs === 0 || incomingProdMs === 0 || incomingProdMs >= lastProductUpdatedMs) {
+          nextProd = {
             ...def,
             ...payload.product,
             sectionCopy: {
@@ -5118,16 +5140,23 @@
                 ...(payload.product.sectionCopy?.ui || {})
               }
             }
-          }
-        : structuredClone(state.product);
+          };
+          if (incomingProdMs > 0) lastProductUpdatedMs = incomingProdMs;
+        }
+      }
 
       if (String(nextProd.youtubeUrl || '').includes('dQw4w9WgXcQ')) {
         nextProd.youtubeUrl = '';
       }
 
-      const nextSettings = payload.settings
-        ? { ...structuredClone(DEFAULT_SETTINGS), ...payload.settings }
-        : structuredClone(state.settings);
+      let nextSettings = structuredClone(state.settings);
+      if (payload.settings) {
+        const incomingSetMs = parseDocUpdatedMs(payload.settings);
+        if (forceOverwrite || lastSettingsUpdatedMs === 0 || incomingSetMs === 0 || incomingSetMs >= lastSettingsUpdatedMs) {
+          nextSettings = { ...structuredClone(DEFAULT_SETTINGS), ...payload.settings };
+          if (incomingSetMs > 0) lastSettingsUpdatedMs = incomingSetMs;
+        }
+      }
 
       const nextFaqs = (Array.isArray(payload.faqs) && payload.faqs.length > 0)
         ? payload.faqs
@@ -5151,6 +5180,14 @@
         const availSizes = state.product.sizes || [];
         if (availSizes.length && !availSizes.includes(state.pickerSize)) {
           state.pickerSize = availSizes[0];
+        }
+
+        if (Array.isArray(state.cartItems) && state.cartItems.length) {
+          state.cartItems = state.cartItems.map((item) => ({
+            ...item,
+            color: (availColors.length && !availColors.includes(item.color)) ? (state.pickerColor || availColors[0]) : item.color,
+            size: (availSizes.length && !availSizes.includes(item.size)) ? (state.pickerSize || availSizes[0]) : item.size
+          }));
         }
         changed = true;
       }
@@ -5185,22 +5222,52 @@
     async function fetchDirectFirestoreRest() {
       const cfg = await getClientFbConfig();
       const base = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/${encodeURIComponent(cfg.firestoreDatabaseId)}/documents`;
-      const kp = `key=${encodeURIComponent(cfg.apiKey)}&_t=${Date.now()}`;
+      const kp = `key=${encodeURIComponent(cfg.apiKey)}`;
+      const fetchOpts = { cache: 'no-store' };
       const [prodRes, setRes, faqRes] = await Promise.allSettled([
-        fetch(`${base}/products/main?${kp}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
-        fetch(`${base}/settings/site?${kp}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
-        fetch(`${base}/faqs?pageSize=50&${kp}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null))
+        fetch(`${base}/products/main?${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null)),
+        fetch(`${base}/settings/site?${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null)),
+        fetch(`${base}/faqs?pageSize=50&${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null))
       ]);
       const product = prodRes.status === 'fulfilled' && prodRes.value?.fields ? decodeFsRestDoc(prodRes.value) : null;
       const settings = setRes.status === 'fulfilled' && setRes.value?.fields ? decodeFsRestDoc(setRes.value) : null;
-      const faqs = faqRes.status === 'fulfilled' && faqRes.value
+      let faqs = faqRes.status === 'fulfilled' && faqRes.value
         ? (Array.isArray(faqRes.value.documents)
             ? faqRes.value.documents
                 .map((d) => ({ id: (d.name || '').split('/').pop() || '', ...decodeFsRestDoc(d) }))
                 .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99))
             : [])
         : null;
+
+      if (!faqs) {
+        const faqIds = Array.from({ length: 12 }, (_, idx) => `faq${idx + 1}`);
+        const docResults = await Promise.allSettled(
+          faqIds.map((id) => fetch(`${base}/faqs/${id}?${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null)))
+        );
+        const list = [];
+        for (let i = 0; i < docResults.length; i++) {
+          const d = docResults[i];
+          if (d.status === 'fulfilled' && d.value?.fields) {
+            list.push({ id: faqIds[i], ...decodeFsRestDoc(d.value) });
+          }
+        }
+        if (list.length > 0) {
+          faqs = list.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+        }
+      }
       return { product, settings, faqs };
+    }
+
+    async function fetchExpressStorefrontApi(fresh = false) {
+      const apiUrl = fresh ? `/api/storefront?fresh=1&_t=${Date.now()}` : `/api/storefront?_t=${Date.now()}`;
+      const apiRes = await fetch(apiUrl, { cache: 'no-store' });
+      const ct = apiRes.headers.get('content-type') || '';
+      if (!apiRes.ok || !ct.includes('application/json')) return null;
+      const json = await apiRes.json();
+      if (json && (json.product || json.settings || (Array.isArray(json.faqs) && json.faqs.length > 0))) {
+        return json;
+      }
+      return null;
     }
 
     let syncInFlight = false;
@@ -5214,18 +5281,24 @@
       lastSyncRunMs = now;
       try {
         let payload = null;
-        try {
-          const apiRes = await fetch(`/api/storefront?_t=${now}`, { cache: 'no-store' });
-          if (apiRes.ok) {
-            const json = await apiRes.json();
-            if (json && (json.product || json.settings || (Array.isArray(json.faqs) && json.faqs.length > 0))) {
-              payload = json;
+        if (forceCheck) {
+          // On initial page load, focus, or explicit sync: read directly from Firestore REST first
+          // so every device across all origins sees the exact latest saved data with zero server RAM lag
+          try {
+            const direct = await fetchDirectFirestoreRest();
+            if (direct && (direct.product || direct.settings || (Array.isArray(direct.faqs) && direct.faqs.length > 0))) {
+              payload = direct;
             }
+          } catch (_) {}
+          if (!payload) {
+            try { payload = await fetchExpressStorefrontApi(true); } catch (_) {}
           }
-        } catch (_) {}
-
-        if (!payload) {
-          payload = await fetchDirectFirestoreRest();
+        } else {
+          // Background polling prefers low-cost server cache when available, falling back to Firestore REST
+          try { payload = await fetchExpressStorefrontApi(false); } catch (_) {}
+          if (!payload) {
+            try { payload = await fetchDirectFirestoreRest(); } catch (_) {}
+          }
         }
 
         if (payload && (payload.product || payload.settings || (Array.isArray(payload.faqs) && payload.faqs.length > 0))) {
@@ -5240,13 +5313,13 @@
     }
 
     function startLiveStorefrontSync() {
-      // Automatic multi-device background refresh every 10s & on tab focus
+      // Automatic multi-device background refresh every 8s & instant sync on focus/tab switch
       setInterval(() => {
         if (document.hidden) return;
         if (state.isSubmittingOrder) return;
         if ($('admin-dashboard')?.classList.contains('open')) return;
         loadStorefrontUltraFast(false);
-      }, 10 * 1000);
+      }, 8 * 1000);
 
       if ('BroadcastChannel' in window) {
         try {
@@ -5258,6 +5331,12 @@
           };
         } catch (_) {}
       }
+
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORE_CACHE_KEY && !$('admin-dashboard')?.classList.contains('open')) {
+          loadStorefrontUltraFast(true);
+        }
+      });
 
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden && !$('admin-dashboard')?.classList.contains('open')) {
@@ -5596,13 +5675,51 @@
 
     async function loadAdminInitialData() {
       if (!db || !state.isAdmin) return;
-      await fetchOrdersPage(true);
-      try {
-        const prefSnap = await getDoc(doc(db, 'admin_settings', 'preferences'));
-        if (prefSnap.exists()) {
-          state.adminPrefs = { ...state.adminPrefs, ...prefSnap.data() };
+      const readDocLive = async (ref) => {
+        try {
+          return getDocFromServer ? await getDocFromServer(ref) : await getDoc(ref);
+        } catch (_) {
+          return getDoc(ref);
         }
-      } catch (_) {}
+      };
+
+      const [, prefRes, prodRes, setRes, faqsRes] = await Promise.allSettled([
+        fetchOrdersPage(true),
+        getDoc(doc(db, 'admin_settings', 'preferences')),
+        readDocLive(doc(db, 'products', 'main')),
+        readDocLive(doc(db, 'settings', 'site')),
+        getDocs(query(collection(db, 'faqs'), limit(50)))
+      ]);
+
+      if (prefRes.status === 'fulfilled' && prefRes.value?.exists()) {
+        state.adminPrefs = { ...state.adminPrefs, ...prefRes.value.data() };
+      }
+
+      const freshProd = (prodRes.status === 'fulfilled' && prodRes.value?.exists()) ? prodRes.value.data() : null;
+      const freshSet = (setRes.status === 'fulfilled' && setRes.value?.exists()) ? setRes.value.data() : null;
+      let freshFaqs = null;
+      if (faqsRes.status === 'fulfilled') {
+        freshFaqs = faqsRes.value.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+      } else {
+        const faqIds = Array.from({ length: 12 }, (_, idx) => `faq${idx + 1}`);
+        const faqSnaps = await Promise.allSettled(faqIds.map((id) => readDocLive(doc(db, 'faqs', id))));
+        const list = [];
+        faqSnaps.forEach((r, idx) => {
+          if (r.status === 'fulfilled' && r.value?.exists()) {
+            list.push({ id: faqIds[idx], ...r.value.data() });
+          }
+        });
+        if (list.length) {
+          freshFaqs = list.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+        }
+      }
+
+      if (freshProd || freshSet || (freshFaqs && freshFaqs.length)) {
+        applyStorefrontPayload({ product: freshProd, settings: freshSet, faqs: freshFaqs }, true);
+        saveStorefrontCacheLocal();
+      }
     }
 
     async function fetchOrdersPage(reset = false) {
@@ -6905,9 +7022,12 @@
           };
 
           await setDoc(doc(db, 'products', 'main'), updatedProduct);
+          const savedAtIso = new Date().toISOString();
+          lastProductUpdatedMs = Date.parse(savedAtIso);
           state.product = {
             ...structuredClone(DEFAULT_PRODUCT),
             ...updatedProduct,
+            updatedAt: savedAtIso,
             sectionCopy: {
               ...structuredClone(DEFAULT_PRODUCT.sectionCopy),
               ...(updatedProduct.sectionCopy || {}),
@@ -6918,7 +7038,7 @@
             }
           };
           if (state.product.defaultColor) state.pickerColor = state.product.defaultColor;
-          saveStorefrontCacheLocal(state.product, state.settings, state.faqs);
+          saveStorefrontCacheLocal();
           renderHeroAndInfo();
           renderGallery();
           renderReviews();
@@ -7156,7 +7276,9 @@
             updatedAt: serverTimestamp()
           };
           await setDoc(doc(db, 'settings', 'site'), payload);
-          state.settings = { ...structuredClone(DEFAULT_SETTINGS), ...payload };
+          const savedSetIso = new Date().toISOString();
+          lastSettingsUpdatedMs = Date.parse(savedSetIso);
+          state.settings = { ...structuredClone(DEFAULT_SETTINGS), ...payload, updatedAt: savedSetIso };
           renderHeroAndInfo();
           renderOrderSummary();
           initMetaPixel(state.settings.metaPixelId);
@@ -7234,7 +7356,12 @@
         const q = $('new-faq-q').value.trim();
         const a = $('new-faq-a').value.trim();
         if (q.length < 3 || a.length < 3) return showToast('Enter both question and answer.', true);
-        const fid = `faq_${Date.now()}`;
+        const existingIds = new Set((state.faqs || []).map((f) => f.id));
+        let fid = '';
+        for (let i = 1; i <= 12; i++) {
+          if (!existingIds.has(`faq${i}`)) { fid = `faq${i}`; break; }
+        }
+        if (!fid) fid = `faq_${Date.now()}`;
         const orderNum = (state.faqs.length || 0) + 1;
         try {
           await setDoc(doc(db, 'faqs', fid), {
