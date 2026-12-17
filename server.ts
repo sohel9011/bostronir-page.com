@@ -250,6 +250,72 @@ async function verifyFirebaseBearerToken(authHeader: string | undefined): Promis
   }
 }
 
+async function getFastInitialStorefront(maxWaitMs = 450): Promise<StorefrontCache | null> {
+  const now = Date.now();
+  if (ramCache) {
+    if (now - ramCache.cachedAt >= CACHE_TTL_MS && !inflightRefresh) {
+      getCachedStorefront(false).catch(() => {});
+    }
+    return ramCache;
+  }
+  try {
+    return await Promise.race([
+      getCachedStorefront(false),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), maxWaitMs))
+    ]);
+  } catch {
+    return ramCache;
+  }
+}
+
+function normalizeServerImgUrl(raw: unknown): string {
+  const u = typeof raw === 'string' ? raw.trim() : '';
+  if (!u || u.startsWith('data:') || u.length > 450) return '';
+  const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=[^&]*&)?id=)([a-zA-Z0-9_-]+)/i);
+  if (m) return `https://lh3.googleusercontent.com/d/${m[1]}`;
+  return u;
+}
+
+function extractYouTubeVid(raw: unknown): string {
+  const u = typeof raw === 'string' ? raw.trim() : '';
+  if (!u || u.includes('dQw4w9WgXcQ')) return '';
+  const m =
+    u.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/) ||
+    u.match(/[?&]v=([a-zA-Z0-9_-]{11})/) ||
+    u.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/) ||
+    u.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+
+function escapeAttr(val: string): string {
+  return val.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function buildInitialHeadInjection(data: StorefrontCache | null): string {
+  if (!data || (!data.product && !data.settings && !data.faqs)) return '';
+  const tags: string[] = [];
+  const prod = data.product as { images?: Array<{ url?: string }>; youtubeUrl?: string } | null;
+  const heroUrl = normalizeServerImgUrl(prod?.images?.[0]?.url);
+  if (heroUrl) {
+    tags.push(`<link rel="preload" as="image" href="${escapeAttr(heroUrl)}" fetchpriority="high" />`);
+  }
+  const ytId = extractYouTubeVid(prod?.youtubeUrl);
+  if (ytId) {
+    tags.push(`<link rel="preload" as="image" href="https://i.ytimg.com/vi/${escapeAttr(ytId)}/hqdefault.jpg" />`);
+  }
+  const safeJson = JSON.stringify({
+    product: data.product,
+    settings: data.settings,
+    faqs: data.faqs,
+    version: data.version
+  })
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+  tags.push(`<script>window.__INITIAL_STOREFRONT__=${safeJson};</script>`);
+  return tags.join('\n  ');
+}
+
 async function startServer() {
   const app = express();
   app.set('trust proxy', true);
@@ -312,9 +378,26 @@ async function startServer() {
       server: { middlewareMode: true },
       appType: 'spa'
     });
+    app.get(['/', '/index.html'], async (req: Request, res: Response, next) => {
+      try {
+        const rawHtml = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
+        const initial = await getFastInitialStorefront(450);
+        const injection = buildInitialHeadInjection(initial);
+        const injectedHtml = injection ? rawHtml.replace('</head>', `  ${injection}\n</head>`) : rawHtml;
+        const transformed = await vite.transformIndexHtml(req.originalUrl, injectedHtml);
+        res.status(200).set({
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-cache, max-age=0, must-revalidate'
+        }).send(transformed);
+      } catch (err) {
+        next(err);
+      }
+    });
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
+    const distIndexPath = path.join(distDir, 'index.html');
+    const distHtmlTemplate = fs.existsSync(distIndexPath) ? fs.readFileSync(distIndexPath, 'utf-8') : '';
     app.use(
       '/src/assets',
       express.static(path.join(distDir, 'src/assets'), {
@@ -324,6 +407,7 @@ async function startServer() {
     );
     app.use(
       express.static(distDir, {
+        index: false,
         maxAge: '1d',
         setHeaders: (res, filePath) => {
           if (filePath.endsWith('index.html') || filePath.endsWith('firebase-applet-config.json')) {
@@ -332,9 +416,18 @@ async function startServer() {
         }
       })
     );
-    app.get('*', (_req: Request, res: Response) => {
+    app.get('*', async (_req: Request, res: Response) => {
+      const initial = await getFastInitialStorefront(450);
+      const injection = buildInitialHeadInjection(initial);
+      const htmlOut = (injection && distHtmlTemplate)
+        ? distHtmlTemplate.replace('</head>', `  ${injection}\n</head>`)
+        : distHtmlTemplate;
       res.setHeader('Cache-Control', 'no-cache, max-age=0, must-revalidate');
-      res.sendFile(path.join(distDir, 'index.html'));
+      if (htmlOut) {
+        res.status(200).type('html').send(htmlOut);
+      } else {
+        res.sendFile(distIndexPath);
+      }
     });
   }
 

@@ -13,6 +13,10 @@
   <meta name="theme-color" content="#0B5D3B" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://i.imgur.com" crossorigin />
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -672,6 +676,71 @@
       width: 100%;
       height: 100%;
       border: 0;
+    }
+
+    .video-facade {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: block;
+      padding: 0;
+      border: 0;
+      background: #0c1f15;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .video-facade img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.84);
+      transition: transform 0.35s ease, filter 0.25s ease;
+    }
+
+    .video-facade:hover img {
+      transform: scale(1.03);
+      filter: brightness(0.95);
+    }
+
+    .video-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.5) 100%);
+    }
+
+    .video-play-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(234, 88, 12, 0.95);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .video-facade:hover .video-play-circle {
+      transform: scale(1.08);
+      background: #dc2626;
+    }
+
+    .video-play-label {
+      background: rgba(15, 36, 25, 0.85);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
     .video-frame-wrap.is-empty {
@@ -1511,6 +1580,13 @@
       border-radius: var(--radius-md);
       padding: 16px;
       margin-bottom: 18px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .variant-builder-box.picker-needs-choice {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+      background: #fffafa;
     }
 
     .picker-label {
@@ -1993,20 +2069,15 @@
       cursor: default;
     }
 
-    /* Lightweight GPU Scroll Reveal Animations */
+    /* Lightweight Instant Display (never hide below-fold cards on mobile WebViews) */
     .scroll-reveal {
-      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .scroll-reveal.reveal-pending {
-      opacity: 0;
-      transform: translateY(26px) scale(0.97);
-    }
-
+    .scroll-reveal.reveal-pending,
     .scroll-reveal.reveal-visible {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: none;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2680,9 +2751,10 @@
         <span id="brand-logo-text">বস্ত্রনীড়</span>
       </div>
       <nav class="header-nav" aria-label="প্রধান মেনু">
+        <a id="nav-gallery" href="#gallery">ছবি ও কালার</a>
+        <a id="nav-bundles" href="#bundles">কম্বো অফার</a>
+        <a id="nav-video" href="#video">ভিডিও</a>
         <a id="nav-benefits" href="#benefits">বৈশিষ্ট্য</a>
-        <a id="nav-gallery" href="#gallery">গ্যালারি</a>
-        <a id="nav-bundles" href="#bundles">প্যাকেজ</a>
         <a id="nav-order" href="#order-section">অর্ডার করুন</a>
       </nav>
       <button type="button" id="header-order-btn" class="header-cta">অর্ডার করুন</button>
@@ -2690,7 +2762,7 @@
   </header>
 
   <main>
-    <!-- Section 1: Hero / Special Offer -->
+    <!-- Section 1: Hero / Product Banner & Offer -->
     <section id="hero" class="hero-section">
       <div class="container hero-grid">
         <div>
@@ -2729,7 +2801,7 @@
 
         <div class="hero-media-card">
           <div class="hero-media-wrap">
-            <img id="hero-banner-img" src="src/assets/images/hero_trouser_collection_1797437021172.jpg" alt="বস্ত্রনীড় লাক্সারি ট্রাউজার কালেকশন" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" />
+            <img id="hero-banner-img" src="src/assets/images/hero_trouser_collection_1797437021172.jpg" alt="বস্ত্রনীড় লাক্সারি ট্রাউজার কালেকশন" fetchpriority="high" loading="eager" decoding="async" referrerpolicy="no-referrer" />
           </div>
           <div class="hero-media-caption">
             <span id="hero-stock-label">স্টক এভেইলেবল — আজই ডিসপ্যাচ</span>
@@ -2739,45 +2811,19 @@
       </div>
     </section>
 
-    <!-- Section 2: Why Choose This Product? -->
-    <section id="benefits" class="section-block">
-      <div class="container">
-        <div class="section-heading">
-          <span id="benefits-kicker" class="section-kicker">কেন বেছে নেবেন আমাদের লাক্সারি ট্রাউজার?</span>
-          <h2 id="why-choose-title" class="section-title">প্রতিটি সেলাইয়ে ইন্টারন্যাশনাল এক্সপোর্ট টেইলরিংয়ের নিশ্চয়তা</h2>
-          <p id="benefits-sub" class="section-sub">অফিস, বিজনেস মিটিং কিংবা ক্যাজুয়াল আউটিং — সারাদিন স্মার্ট স্লিম-টেপার্ড লুক ও স্ট্রেচ কম্ফোর্টের জন্য সেরা লাক্সারি ট্রাউজার।</p>
-        </div>
-        <div id="benefits-grid" class="benefits-grid"></div>
-      </div>
-    </section>
-
-    <!-- Section 3: Promotional Video -->
-    <section id="video" class="section-block section-soft">
-      <div class="container">
-        <div class="section-heading">
-          <span id="video-kicker" class="section-kicker">প্রোডাক্ট রিভিউ ভিডিও</span>
-          <h2 id="video-title" class="section-title">অর্ডার করার আগে সরাসরি ভিডিওতে দেখে নিন</h2>
-          <p id="video-sub" class="section-sub">ফ্যাব্রিকের মান, কালার ও ফিটিং সম্পর্কে নিশ্চিত হতে ভিডিওটি দেখুন।</p>
-        </div>
-        <div class="video-shell">
-          <div id="video-frame-wrap" class="video-frame-wrap"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Product Gallery -->
+    <!-- Section 2: Product Photos, Colors & Raw Detail Showcase (Right After Hero) -->
     <section id="gallery" class="section-block">
       <div class="container">
         <div class="section-heading">
-          <span id="gallery-kicker" class="section-kicker">৪টি এক্সক্লুসিভ কালার কালেকশন</span>
-          <h2 id="gallery-title" class="section-title">পছন্দের কালারটি দেখে সিলেক্ট করুন</h2>
+          <span id="gallery-kicker" class="section-kicker">এক্সক্লুসিভ কালার কালেকশন</span>
+          <h2 id="gallery-title" class="section-title">পছন্দের কালার ও খুঁটিনাটি ছবি দেখে সিলেক্ট করুন</h2>
           <p id="gallery-sub" class="section-sub">যেকোনো কালারের কার্ডে ক্লিক করে বড় ছবি দেখুন অথবা সরাসরি অর্ডার ফর্মে সিলেক্ট করুন।</p>
         </div>
         <div id="color-showcase-grid" class="color-cards-grid"></div>
         <div id="gallery-filter-bar" class="gallery-filter-bar"></div>
         <div class="gallery-stage">
           <div id="gallery-viewport" class="gallery-viewport" title="বড় করে দেখতে ক্লিক করুন">
-            <img id="gallery-main-img" src="src/assets/images/trouser_navy_blue_1797437022097.jpg" alt="প্রোডাক্ট ভিউ" loading="lazy" referrerpolicy="no-referrer" />
+            <img id="gallery-main-img" src="src/assets/images/trouser_navy_blue_1797437022097.jpg" alt="প্রোডাক্ট ভিউ" fetchpriority="high" loading="eager" decoding="async" referrerpolicy="no-referrer" />
             <button type="button" id="gallery-prev" class="gallery-nav-btn prev" aria-label="আগের ছবি">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
             </button>
@@ -2800,8 +2846,46 @@
       </div>
     </section>
 
-    <!-- Section 5: Product Description -->
-    <section id="description" class="section-block section-soft">
+    <!-- Section 3: Combo & Bundle Offers (Right After Product Photos) -->
+    <section id="bundles" class="section-block section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <span id="bundles-kicker" class="section-kicker">মেগা কম্বো ও বান্ডেল অফার</span>
+          <h2 id="bundles-title" class="section-title">বেশি নিলে বেশি সাশ্রয় — পছন্দের প্যাকেজ বেছে নিন</h2>
+          <p id="bundles-sub" class="section-sub">প্রতিটি প্যাকেজেই আপনি আপনার পছন্দমতো ভিন্ন ভিন্ন কালার এবং সাইজ মিশিয়ে নিতে পারবেন।</p>
+        </div>
+        <div id="bundle-cards-grid" class="bundle-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Promotional Video Showcase -->
+    <section id="video" class="section-block">
+      <div class="container">
+        <div class="section-heading">
+          <span id="video-kicker" class="section-kicker">প্রোডাক্ট রিভিউ ভিডিও</span>
+          <h2 id="video-title" class="section-title">অর্ডার করার আগে সরাসরি ভিডিওতে দেখে নিন</h2>
+          <p id="video-sub" class="section-sub">ফ্যাব্রিকের মান, কালার ও ফিটিং সম্পর্কে নিশ্চিত হতে ভিডিওটি দেখুন।</p>
+        </div>
+        <div class="video-shell">
+          <div id="video-frame-wrap" class="video-frame-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Why Choose This Product? -->
+    <section id="benefits" class="section-block section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <span id="benefits-kicker" class="section-kicker">কেন বেছে নেবেন আমাদের লাক্সারি ট্রাউজার?</span>
+          <h2 id="why-choose-title" class="section-title">প্রতিটি সেলাইয়ে ইন্টারন্যাশনাল এক্সপোর্ট টেইলরিংয়ের নিশ্চয়তা</h2>
+          <p id="benefits-sub" class="section-sub">অফিস, বিজনেস মিটিং কিংবা ক্যাজুয়াল আউটিং — সারাদিন স্মার্ট স্লিম-টেপার্ড লুক ও স্ট্রেচ কম্ফোর্টের জন্য সেরা লাক্সারি ট্রাউজার।</p>
+        </div>
+        <div id="benefits-grid" class="benefits-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 6: Product Description & Specs -->
+    <section id="description" class="section-block">
       <div class="container desc-grid">
         <div class="desc-card">
           <h2 id="desc-product-name" class="desc-title">ইতালিয়ান স্ট্রেচ টুইল লাক্সারি মেন্স ট্রাউজার</h2>
@@ -2839,8 +2923,8 @@
       </div>
     </section>
 
-    <!-- Section 5.5: Verified Customer Testimonials & Photo Reviews -->
-    <section id="reviews" class="section-block">
+    <!-- Section 7: Verified Customer Testimonials & Photo Reviews -->
+    <section id="reviews" class="section-block section-soft">
       <div class="container">
         <div class="section-heading">
           <span id="reviews-kicker" class="section-kicker">ক্রেতাদের প্রকৃত অভিজ্ঞতা ও রিভিউ</span>
@@ -2866,30 +2950,7 @@
       </div>
     </section>
 
-    <!-- Section 6: Frequently Asked Questions -->
-    <section id="faq" class="section-block section-soft">
-      <div class="container">
-        <div class="section-heading">
-          <span id="faq-kicker" class="section-kicker">সচরাচর জিজ্ঞাসিত প্রশ্ন</span>
-          <h2 id="faq-title" class="section-title">আপনার মনে থাকা প্রশ্নগুলোর উত্তর</h2>
-        </div>
-        <div id="faq-list" class="faq-list"></div>
-      </div>
-    </section>
-
-    <!-- Section 7: Special Offer / Bundle Pricing -->
-    <section id="bundles" class="section-block">
-      <div class="container">
-        <div class="section-heading">
-          <span id="bundles-kicker" class="section-kicker">মেগা কম্বো ও বান্ডেল অফার</span>
-          <h2 id="bundles-title" class="section-title">বেশি নিলে বেশি সাশ্রয় — পছন্দের প্যাকেজ বেছে নিন</h2>
-          <p id="bundles-sub" class="section-sub">প্রতিটি প্যাকেজেই আপনি আপনার পছন্দমতো ভিন্ন ভিন্ন কালার এবং সাইজ মিশিয়ে নিতে পারবেন।</p>
-        </div>
-        <div id="bundle-cards-grid" class="bundle-grid"></div>
-      </div>
-    </section>
-
-    <!-- Section 8: Customer Order & Premium Bangladesh Checkout System -->
+    <!-- Section 8: Customer Product Selection & Checkout System -->
     <section id="order-section" class="order-section">
       <div class="container">
         <div class="section-heading">
@@ -3043,6 +3104,17 @@
             </form>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Section 9: Frequently Asked Questions -->
+    <section id="faq" class="section-block section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <span id="faq-kicker" class="section-kicker">সচরাচর জিজ্ঞাসিত প্রশ্ন</span>
+          <h2 id="faq-title" class="section-title">আপনার মনে থাকা প্রশ্নগুলোর উত্তর</h2>
+        </div>
+        <div id="faq-list" class="faq-list"></div>
       </div>
     </section>
   </main>
@@ -3231,7 +3303,7 @@
       GoogleAuthProvider, signOut, sendPasswordResetEmail, sendEmailVerification, updatePassword,
       EmailAuthProvider, reauthenticateWithCredential;
     let getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, updateDoc, deleteDoc,
-      collection, query, orderBy, limit, startAfter, onSnapshot, serverTimestamp;
+      collection, query, orderBy, limit, startAfter, serverTimestamp;
     let getStorage, storageRef, uploadBytes, getDownloadURL;
 
     // =========================================================================
@@ -3460,7 +3532,6 @@
           orderBy = fsMod.orderBy;
           limit = fsMod.limit;
           startAfter = fsMod.startAfter;
-          onSnapshot = fsMod.onSnapshot;
           serverTimestamp = fsMod.serverTimestamp;
 
           if (!firebaseApp) firebaseApp = initializeApp(cfg);
@@ -3587,10 +3658,8 @@
       return fullFirebaseSdkPromise;
     }
 
-    let connectionTested = false;
     async function testConnection() {
-      if (connectionTested || !db || !getDocFromServer) return;
-      connectionTested = true;
+      if (!db || !getDocFromServer) return;
       try {
         await getDocFromServer(doc(db, 'test', 'connection'));
       } catch (error) {
@@ -3887,13 +3956,11 @@
       galleryFilter: 'All',
       galleryIndex: 0,
       lightboxZoomed: false,
-      pickerColor: 'Navy Blue',
-      pickerSize: '32',
+      pickerColor: '',
+      pickerSize: '',
       pickerQty: 1,
-      selectedBundleQty: 1,
-      cartItems: [
-        { color: 'Navy Blue', size: '32', quantity: 1 }
-      ],
+      selectedBundleQty: 0,
+      cartItems: [],
       selectedDistrict: '',
       selectedUpazila: '',
       reviewsFilter: 'all',
@@ -3912,9 +3979,7 @@
       adminOrdersDateTo: '',
       adminPrefs: { soundAlertOnNewOrder: true, dailyTargetOrders: 50, adminNotes: '' },
       adminUsersList: [],
-      allOrdersLoadedForStats: false,
-      adminOrdersError: '',
-      adminOrdersQuotaExceeded: false
+      allOrdersLoadedForStats: false
     };
 
     // =========================================================================
@@ -4057,11 +4122,7 @@
       };
     }
 
-    function clampStr(v, maxLen) {
-      return String(v ?? '').trim().slice(0, maxLen);
-    }
-
-    async function invalidateServerCache(pushPayload = null) {
+    async function invalidateServerCache() {
       saveStorefrontCacheLocal();
       try {
         if ('BroadcastChannel' in window) {
@@ -4071,23 +4132,14 @@
         }
       } catch (_) {}
       try {
-        if (!auth?.currentUser) return false;
+        if (!auth?.currentUser) return;
         const token = await auth.currentUser.getIdToken();
-        const headers = { Authorization: `Bearer ${token}` };
-        const fetchOpts = {
+        await fetch('/api/storefront/invalidate', {
           method: 'POST',
           cache: 'no-store',
-          headers
-        };
-        if (pushPayload && typeof pushPayload === 'object') {
-          headers['Content-Type'] = 'application/json';
-          fetchOpts.body = JSON.stringify(pushPayload);
-        }
-        const res = await fetch('/api/storefront/invalidate', fetchOpts);
-        return res.ok;
-      } catch (_) {
-        return false;
-      }
+          headers: { Authorization: `Bearer ${token}` }
+        });
+      } catch (_) {}
     }
 
     function showToast(msg, isError = false) {
@@ -4161,7 +4213,7 @@
       }
     }
 
-    // Parse standard YouTube, Shorts, Live, youtu.be, embed URLs
+    // Parse standard YouTube, Shorts, youtu.be, embed URLs
     function parseYouTubeUrl(url) {
       if (!url || typeof url !== 'string') return null;
       const trimmed = url.trim();
@@ -4174,10 +4226,6 @@
         isShorts = true;
       }
       if (!videoId) {
-        const liveMatch = trimmed.match(/youtube\.com\/live\/([a-zA-Z0-9_-]{11})/);
-        if (liveMatch) videoId = liveMatch[1];
-      }
-      if (!videoId) {
         const watchMatch = trimmed.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
         if (watchMatch) videoId = watchMatch[1];
       }
@@ -4186,26 +4234,30 @@
         if (shortHost) videoId = shortHost[1];
       }
       if (!videoId) {
-        const embedMatch = trimmed.match(/youtube(?:-nocookie)?\.com\/embed\/([a-zA-Z0-9_-]{11})/);
+        const embedMatch = trimmed.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/);
         if (embedMatch) videoId = embedMatch[1];
-      }
-      if (!videoId) {
-        const vMatch = trimmed.match(/youtube\.com\/v\/([a-zA-Z0-9_-]{11})/);
-        if (vMatch) videoId = vMatch[1];
       }
       if (!videoId) return null;
       return {
         videoId,
         isShorts,
-        embedUrl: `https://www.youtube.com/embed/${videoId}?rel=0&playsinline=1&modestbranding=1`
+        embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`
       };
     }
 
     // =========================================================================
     // 6. PRICING & DELIVERY CALCULATION ENGINE (Matches Firestore Rules 1:1)
     // =========================================================================
+    function getEffectiveCheckoutItems() {
+      if (state.cartItems.length > 0) return state.cartItems;
+      if (state.pickerColor && state.pickerSize) {
+        return [{ color: state.pickerColor, size: state.pickerSize, quantity: Math.max(1, Number(state.pickerQty) || 1), isPendingSelection: true }];
+      }
+      return [];
+    }
+
     function getTotalCartQuantity() {
-      return state.cartItems.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+      return getEffectiveCheckoutItems().reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
     }
 
     function calculatePricingForQuantity(qty) {
@@ -4535,33 +4587,41 @@
 
     function renderVideoSection() {
       const wrap = $('video-frame-wrap');
-      if (!wrap) return;
       const ui = getUiCopy();
       const rawUrl = String(state.product.youtubeUrl || '').trim();
       const cleanUrl = rawUrl.includes('dQw4w9WgXcQ') ? '' : rawUrl;
       const parsed = parseYouTubeUrl(cleanUrl);
       if (!parsed) {
-        if (wrap.dataset.renderedEmbedUrl === 'empty' && wrap.querySelector('.video-empty')) {
-          return;
-        }
-        wrap.dataset.renderedEmbedUrl = 'empty';
         wrap.classList.remove('is-shorts');
         wrap.classList.add('is-empty');
         wrap.innerHTML = `<div class="video-empty"><strong>${escapeHtml(ui.videoEmptyTitle)}</strong><span>${escapeHtml(ui.videoEmptySub)}</span></div>`;
         return;
       }
-      const existingIframe = wrap.querySelector('iframe');
-      if (
-        existingIframe &&
-        wrap.dataset.renderedEmbedUrl === parsed.embedUrl &&
-        wrap.classList.contains('is-shorts') === parsed.isShorts
-      ) {
-        return;
-      }
-      wrap.dataset.renderedEmbedUrl = parsed.embedUrl;
       wrap.classList.remove('is-empty');
       wrap.classList.toggle('is-shorts', parsed.isShorts);
-      wrap.innerHTML = `<iframe src="${escapeHtml(parsed.embedUrl)}" title="প্রোডাক্ট রিভিউ ভিডিও" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      if (wrap.dataset.activeVid === parsed.videoId && wrap.querySelector('iframe')) {
+        return;
+      }
+      wrap.dataset.activeVid = parsed.videoId;
+      const posterUrl = `https://i.ytimg.com/vi/${parsed.videoId}/hqdefault.jpg`;
+      wrap.innerHTML = `
+        <button type="button" class="video-facade" aria-label="প্রোডাক্ট রিভিউ ভিডিও চালান">
+          <img src="${posterUrl}" alt="প্রোডাক্ট ভিডিও প্রিভিউ" fetchpriority="high" loading="eager" decoding="async" />
+          <span class="video-play-overlay">
+            <span class="video-play-circle" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </span>
+            <span class="video-play-label">ভিডিও দেখতে ক্লিক করুন</span>
+          </span>
+        </button>
+      `;
+      const btn = wrap.querySelector('.video-facade');
+      if (btn) {
+        btn.onclick = () => {
+          const autoUrl = parsed.embedUrl + (parsed.embedUrl.includes('?') ? '&' : '?') + 'autoplay=1';
+          wrap.innerHTML = `<iframe src="${escapeHtml(autoUrl)}" title="প্রোডাক্ট রিভিউ ভিডিও" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        };
+      }
     }
 
     function isRawDetailImage(im) {
@@ -4617,7 +4677,7 @@
           return `
             <article class="color-product-card ${isSelected ? 'active' : ''}" data-scolor="${escapeHtml(c.name)}">
               <div class="color-card-img-wrap">
-                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(c.name)} — ${escapeHtml(state.product.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
+                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(c.name)} — ${escapeHtml(state.product.name)}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
               </div>
               <div class="color-card-body">
                 <div class="color-card-title">
@@ -4696,7 +4756,7 @@
       const thumbsEl = $('gallery-thumbs');
       thumbsEl.innerHTML = list.map((im, idx) => `
         <button type="button" class="gallery-thumb ${idx === state.galleryIndex ? 'active' : ''}" data-idx="${idx}" aria-label="ছবি ${idx + 1}">
-          <img src="${escapeHtml(normalizeImageUrl(im.url))}" alt="${escapeHtml(im.caption || '')}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
+          <img src="${escapeHtml(normalizeImageUrl(im.url))}" alt="${escapeHtml(im.caption || '')}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
         </button>
       `).join('');
 
@@ -4721,7 +4781,7 @@
             return `
               <article class="raw-detail-card" data-raw-idx="${idx}" title="বড় করে জুম দেখতে ক্লিক করুন">
                 <div class="raw-detail-img-wrap">
-                  <img src="${escapeHtml(rUrl)}" alt="${escapeHtml(im.caption || state.product.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/trouser_fabric_detail_1797437024402.jpg';}" />
+                  <img src="${escapeHtml(rUrl)}" alt="${escapeHtml(im.caption || state.product.name)}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/trouser_fabric_detail_1797437024402.jpg';}" />
                   <span class="raw-detail-zoom-tag">${escapeHtml(ui.rawZoomHint || 'জুম করে দেখুন')}</span>
                 </div>
                 <div class="raw-detail-caption">${escapeHtml(im.caption || 'ট্রাউজারের খুঁটিনাটি ছবি')}</div>
@@ -4800,7 +4860,7 @@
           <article class="review-card">
             ${cleanPhoto ? `
               <div class="review-photo-wrap" data-rphoto-idx="${idx}" title="বড় করে দেখতে ক্লিক করুন">
-                <img src="${escapeHtml(cleanPhoto)}" alt="${escapeHtml(rev.customerName)} — ক্রেতা রিভিউ" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
+                <img src="${escapeHtml(cleanPhoto)}" alt="${escapeHtml(rev.customerName)} — ক্রেতা রিভিউ" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
                 <span class="review-photo-tag">${escapeHtml(ui.reviewsZoomTag)}</span>
               </div>
             ` : ''}
@@ -4908,33 +4968,37 @@
 
     function applyBundleTargetQuantity(targetQty) {
       state.selectedBundleQty = targetQty;
-      const currentTotal = getTotalCartQuantity();
-      if (state.cartItems.length === 0) {
-        state.cartItems.push({
-          color: state.pickerColor || (state.product.colors[0]?.name || 'Navy Blue'),
-          size: state.pickerSize || (state.product.sizes[0] || '32'),
-          quantity: targetQty
-        });
-      } else if (state.cartItems.length === 1 && currentTotal !== targetQty) {
+      const currentCartTotal = state.cartItems.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
+      if (state.cartItems.length === 1 && currentCartTotal !== targetQty) {
         state.cartItems[0].quantity = targetQty;
-      } else if (currentTotal < targetQty) {
-        // Adjust last item or inform user cleanly
-        const diff = targetQty - currentTotal;
+      } else if (state.cartItems.length > 1 && currentCartTotal < targetQty) {
+        const diff = targetQty - currentCartTotal;
         state.cartItems[state.cartItems.length - 1].quantity += diff;
+      } else if (state.cartItems.length === 0 && state.pickerColor && state.pickerSize) {
+        state.pickerQty = targetQty;
       }
       renderOrderBuilder();
-      showToast(`${targetQty} পিসের বান্ডেল প্যাকেজ সিলেক্ট করা হয়েছে!`);
+      if (state.cartItems.length === 0 && (!state.pickerColor || !state.pickerSize)) {
+        showToast(`${targetQty} পিসের কম্বো সিলেক্ট হয়েছে — এবার নিচ থেকে আপনার পছন্দের কালার ও সাইজ বেছে নিন!`);
+      } else {
+        showToast(`${targetQty} পিসের বান্ডেল প্যাকেজ সিলেক্ট করা হয়েছে!`);
+      }
     }
 
     function renderOrderBuilder() {
       const p = state.product;
       const colors = (p.colors || []).filter((c) => c.inStock !== false);
       const sizes = p.sizes || ['M', 'L', 'XL', 'XXL'];
-      if (!colors.some((c) => c.name === state.pickerColor) && colors.length) {
-        state.pickerColor = colors[0].name;
+      if (state.pickerColor && !colors.some((c) => c.name === state.pickerColor)) {
+        state.pickerColor = '';
       }
-      if (!sizes.includes(state.pickerSize) && sizes.length) {
-        state.pickerSize = sizes[0];
+      if (state.pickerSize && !sizes.includes(state.pickerSize)) {
+        state.pickerSize = '';
+      }
+
+      const builderBox = document.querySelector('.variant-builder-box');
+      if (builderBox && state.pickerColor && state.pickerSize) {
+        builderBox.classList.remove('picker-needs-choice');
       }
 
       const totalQty = getTotalCartQuantity();
@@ -4942,43 +5006,54 @@
       $('total-qty-pill').textContent = `${ui.checkoutTotalPrefix} ${totalQty} ${ui.checkoutPieceUnit}`;
 
       // Bundle strip inside checkout
-      $('order-bundle-strip').innerHTML = (p.bundles || []).map((b) => `
-        <button type="button" class="order-bundle-opt ${totalQty === Number(b.qty) ? 'active' : ''}" data-bqty="${Number(b.qty)}">
-          <strong>${Number(b.qty)} ${escapeHtml(ui.checkoutPieceUnit)}</strong>
-          <span class="tabular-nums">${formatBDT(b.price)}</span>
-        </button>
-      `).join('');
+      $('order-bundle-strip').innerHTML = (p.bundles || []).map((b) => {
+        const isActive = totalQty > 0 ? totalQty === Number(b.qty) : state.selectedBundleQty === Number(b.qty);
+        return `
+          <button type="button" class="order-bundle-opt ${isActive ? 'active' : ''}" data-bqty="${Number(b.qty)}">
+            <strong>${Number(b.qty)} ${escapeHtml(ui.checkoutPieceUnit)}</strong>
+            <span class="tabular-nums">${formatBDT(b.price)}</span>
+          </button>
+        `;
+      }).join('');
 
       $('order-bundle-strip').querySelectorAll('button').forEach((btn) => {
         btn.onclick = () => applyBundleTargetQuantity(Number(btn.dataset.bqty));
       });
 
-      // Color Picker + Live Color Image Preview
-      const activeColorObj = colors.find((c) => c.name === state.pickerColor) || colors[0];
+      // Color Picker + Live Color Image Preview (NEVER pre-selects a color automatically!)
+      const activeColorObj = state.pickerColor ? colors.find((c) => c.name === state.pickerColor) : null;
       const previewEl = $('picker-color-preview');
-      if (previewEl && activeColorObj) {
-        const previewImg = normalizeImageUrl(activeColorObj.imageUrl) || getColorImage(activeColorObj.name);
-        previewEl.innerHTML = `
-          <img id="picker-preview-img" src="${escapeHtml(previewImg)}" alt="${escapeHtml(activeColorObj.name)}" style="cursor:zoom-in;" title="ছবি বড় করে দেখতে ক্লিক করুন" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
-          <div>
-            <div style="font-weight:700;font-size:0.95rem;display:flex;align-items:center;gap:6px;">
-              <span class="color-dot" style="background:${escapeHtml(activeColorObj.hex)}"></span>
-              <span>নির্বাচিত কালার: ${escapeHtml(activeColorObj.name)}</span>
+      if (previewEl) {
+        if (activeColorObj) {
+          const previewImg = normalizeImageUrl(activeColorObj.imageUrl) || getColorImage(activeColorObj.name);
+          previewEl.innerHTML = `
+            <img id="picker-preview-img" src="${escapeHtml(previewImg)}" alt="${escapeHtml(activeColorObj.name)}" style="cursor:zoom-in;" title="ছবি বড় করে দেখতে ক্লিক করুন" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;display:flex;align-items:center;gap:6px;color:var(--brand-green);">
+                <span class="color-dot" style="background:${escapeHtml(activeColorObj.hex)}"></span>
+                <span>নির্বাচিত কালার: ${escapeHtml(activeColorObj.name)}</span>
+              </div>
+              <div style="font-size:0.83rem;color:var(--ink-secondary);">ছবিতে ক্লিক করে বড় করে দেখুন অথবা নিচে সাইজ সিলেক্ট করুন</div>
             </div>
-            <div style="font-size:0.83rem;color:var(--ink-secondary);">ছবিতে ক্লিক করে বড় করে দেখুন অথবা সাইজ বেছে কার্টে যোগ করুন</div>
-          </div>
-        `;
-        const pImgEl = $('picker-preview-img');
-        if (pImgEl) {
-          pImgEl.onclick = () => {
-            if ($('lightbox-img') && $('lightbox-modal')) {
-              $('lightbox-img').src = previewImg;
-              if ($('lightbox-caption')) $('lightbox-caption').textContent = `${activeColorObj.name} — ${state.product.name || ''}`;
-              state.lightboxZoomed = false;
-              $('lightbox-img').style.transform = 'scale(1)';
-              $('lightbox-modal').classList.add('open');
-            }
-          };
+          `;
+          const pImgEl = $('picker-preview-img');
+          if (pImgEl) {
+            pImgEl.onclick = () => {
+              if ($('lightbox-img') && $('lightbox-modal')) {
+                $('lightbox-img').src = previewImg;
+                if ($('lightbox-caption')) $('lightbox-caption').textContent = `${activeColorObj.name} — ${state.product.name || ''}`;
+                state.lightboxZoomed = false;
+                $('lightbox-img').style.transform = 'scale(1)';
+                $('lightbox-modal').classList.add('open');
+              }
+            };
+          }
+        } else {
+          previewEl.innerHTML = `
+            <div style="font-size:0.88rem;color:var(--ink-secondary);font-weight:600;padding:4px 2px;">
+              👆 এখনো কোনো কালার সিলেক্ট করা হয়নি — নিচে পছন্দের কালারটিতে ট্যাপ করুন
+            </div>
+          `;
         }
       }
 
@@ -4986,7 +5061,7 @@
         const cThumb = normalizeImageUrl(c.imageUrl) || getColorImage(c.name);
         return `
           <button type="button" class="choice-btn ${state.pickerColor === c.name ? 'active' : ''}" data-color="${escapeHtml(c.name)}" style="padding:6px 12px 6px 6px;">
-            <img src="${escapeHtml(cThumb)}" alt="${escapeHtml(c.name)}" style="width:32px;height:32px;object-fit:contain;background:#f4f7f5;border-radius:6px;border:1px solid rgba(0,0,0,0.12);background:#fff;flex-shrink:0;" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
+            <img src="${escapeHtml(cThumb)}" alt="${escapeHtml(c.name)}" style="width:32px;height:32px;object-fit:contain;background:#f4f7f5;border-radius:6px;border:1px solid rgba(0,0,0,0.12);flex-shrink:0;" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
             <span class="color-dot" style="background:${escapeHtml(c.hex)}"></span>
             <span>${escapeHtml(c.name)}</span>
           </button>
@@ -4999,7 +5074,7 @@
         };
       });
 
-      // Size Picker
+      // Size Picker (NEVER pre-selects a size automatically!)
       $('picker-sizes').innerHTML = sizes.map((sz) => `
         <button type="button" class="choice-btn ${state.pickerSize === sz ? 'active' : ''}" data-size="${escapeHtml(sz)}">${escapeHtml(sz)}</button>
       `).join('');
@@ -5015,7 +5090,32 @@
       // Selected variants list
       const listEl = $('selected-variants-list');
       if (!state.cartItems.length) {
-        listEl.innerHTML = `<div style="padding:14px;border:1px dashed var(--brand-border-strong);border-radius:8px;text-align:center;color:var(--ink-muted);">এখনো কোনো কালার/সাইজ যোগ করা হয়নি। উপর থেকে যোগ করুন।</div>`;
+        if (state.pickerColor && state.pickerSize) {
+          const colorObj = (p.colors || []).find((c) => c.name === state.pickerColor);
+          const hex = colorObj ? colorObj.hex : '#333';
+          const thumb = (colorObj && normalizeImageUrl(colorObj.imageUrl)) || getColorImage(state.pickerColor);
+          listEl.innerHTML = `
+            <div class="variant-row" style="border-style:dashed;border-color:var(--brand-green);background:var(--bg-tint);">
+              <div class="variant-row-info">
+                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(state.pickerColor)}" style="width:34px;height:34px;object-fit:contain;background:#f4f7f5;border-radius:6px;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" />
+                <span class="color-dot" style="background:${escapeHtml(hex)}"></span>
+                <span><strong>${escapeHtml(state.pickerColor)} – ${escapeHtml(state.pickerSize)} – ${state.pickerQty} ${escapeHtml(ui.checkoutPieceUnit)}</strong> <small style="display:block;color:var(--brand-green);font-weight:600;">সিলেক্ট করা হয়েছে (আরও কালার নিতে '+' চাপুন অথবা নিচে অর্ডার করুন)</small></span>
+              </div>
+              <button type="button" class="btn-remove-var" id="clear-pending-pick">বাদ দিন</button>
+            </div>
+          `;
+          const clearBtn = $('clear-pending-pick');
+          if (clearBtn) {
+            clearBtn.onclick = () => {
+              state.pickerColor = '';
+              state.pickerSize = '';
+              state.pickerQty = 1;
+              renderOrderBuilder();
+            };
+          }
+        } else {
+          listEl.innerHTML = `<div style="padding:14px;border:1px dashed var(--brand-border-strong);border-radius:8px;text-align:center;color:var(--ink-muted);">এখনো কোনো কালার/সাইজ সিলেক্ট করা হয়নি। উপর থেকে পছন্দের কালার ও সাইজ বেছে নিন।</div>`;
+        }
       } else {
         listEl.innerHTML = state.cartItems.map((item, idx) => {
           const colorObj = (p.colors || []).find((c) => c.name === item.color);
@@ -5024,7 +5124,7 @@
           return `
             <div class="variant-row">
               <div class="variant-row-info">
-                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.color)}" style="width:34px;height:34px;object-fit:contain;background:#f4f7f5;border-radius:6px;border:1px solid var(--brand-border);background:#fff;" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
+                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(item.color)}" style="width:34px;height:34px;object-fit:contain;background:#f4f7f5;border-radius:6px;border:1px solid var(--brand-border);" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" />
                 <span class="color-dot" style="background:${escapeHtml(hex)}"></span>
                 <span>${escapeHtml(item.color)} – ${escapeHtml(item.size)} – <strong class="tabular-nums">${item.quantity} ${escapeHtml(ui.checkoutPieceUnit)}</strong></span>
               </div>
@@ -5061,10 +5161,15 @@
         });
       }
 
-      // Guidance message if close to a bundle discount
+      // Guidance message for selected bundle target or next discount tier
       const guideEl = $('bundle-guidance-msg');
       const nextBundle = (p.bundles || []).find((b) => Number(b.qty) > totalQty && Number(b.qty) - totalQty === 1);
-      if (nextBundle && totalQty > 0) {
+      if (state.selectedBundleQty > 1 && totalQty < state.selectedBundleQty) {
+        const needed = state.selectedBundleQty - totalQty;
+        const targetB = (p.bundles || []).find((b) => Number(b.qty) === state.selectedBundleQty);
+        guideEl.style.display = 'block';
+        guideEl.textContent = `"${targetB ? targetB.name : state.selectedBundleQty + ' পিস কম্বো'}" পেতে পছন্দের কালার ও সাইজ বেছে আরও ${needed} পিস যোগ করুন!`;
+      } else if (nextBundle && totalQty > 0) {
         const extraCost = Number(nextBundle.price) - calculatePricingForQuantity(totalQty).subtotal;
         guideEl.style.display = 'block';
         guideEl.textContent = `টিপস: আর মাত্র ১ পিস যোগ করলেই "${nextBundle.name}" (${formatBDT(nextBundle.price)}) পাবেন — বাড়তি খরচ মাত্র ${formatBDT(extraCost)}!`;
@@ -5076,16 +5181,17 @@
     }
 
     function renderOrderSummary() {
+      const effectiveItems = getEffectiveCheckoutItems();
       const totalQty = getTotalCartQuantity();
       const pricing = calculatePricingForQuantity(totalQty);
       const delivery = calculateDeliveryInfo(state.selectedDistrict, state.selectedUpazila);
       const ui = getUiCopy();
 
       const tbody = $('order-summary-tbody');
-      if (!state.cartItems.length) {
-        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--ink-muted);">কোনো ভ্যারিয়েন্ট সিলেক্ট করা হয়নি</td></tr>`;
+      if (!effectiveItems.length) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--ink-muted);">এখনো কোনো কালার/সাইজ সিলেক্ট করা হয়নি</td></tr>`;
       } else {
-        tbody.innerHTML = state.cartItems.map((item, idx) => `
+        tbody.innerHTML = effectiveItems.map((item, idx) => `
           <tr>
             <td>
               <strong>${escapeHtml(state.product.name)}</strong><br/>
@@ -5226,8 +5332,22 @@
         return showToast('দুঃখিত, পণ্যটি বর্তমানে স্টকে নেই।', true);
       }
 
-      if (!state.cartItems.length || getTotalCartQuantity() < 1) {
-        return showToast('অনুগ্রহ করে অন্তত একটি কালার ও সাইজ নির্বাচন করুন।', true);
+      const effectiveItems = getEffectiveCheckoutItems();
+      if (!effectiveItems.length || getTotalCartQuantity() < 1) {
+        const builderBox = document.querySelector('.variant-builder-box');
+        if (builderBox) {
+          builderBox.classList.add('picker-needs-choice');
+          builderBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return showToast('অর্ডার করার আগে অনুগ্রহ করে আপনার পছন্দের কালার ও সাইজ নির্বাচন করুন।', true);
+      }
+
+      if (state.cartItems.length === 0 && effectiveItems.length > 0) {
+        state.cartItems = [{
+          color: effectiveItems[0].color,
+          size: effectiveItems[0].size,
+          quantity: effectiveItems[0].quantity
+        }];
       }
 
       const customerName = $('cust-name').value.trim();
@@ -5289,34 +5409,30 @@
       submitBtn.innerHTML = '<span>অর্ডার সাবমিট হচ্ছে...</span>';
 
       try {
-        if (!storefrontServerSynced) {
-          await loadStorefrontUltraFast(true).catch(() => {});
-        }
-        const totalQuantity = Math.max(1, Math.min(100, Math.floor(getTotalCartQuantity())));
+        const totalQuantity = getTotalCartQuantity();
         const pricing = calculatePricingForQuantity(totalQuantity);
         const orderCode = generateOrderCode();
-        const trimmedItems = (state.cartItems || []).slice(0, 30).map((i) => ({
-          color: clampStr(i.color || 'Default', 60) || 'Default',
-          size: clampStr(i.size || 'Free', 30) || 'Free',
-          quantity: Math.max(1, Math.min(100, Math.floor(Number(i.quantity) || 1)))
-        }));
-        const selectedColors = [...new Set(trimmedItems.map((i) => i.color))].slice(0, 20);
-        const selectedSizes = [...new Set(trimmedItems.map((i) => i.size))].slice(0, 20);
+        const selectedColors = [...new Set(state.cartItems.map((i) => i.color))];
+        const selectedSizes = [...new Set(state.cartItems.map((i) => i.size))];
 
         const orderPayload = {
           orderCode,
           customerName: customerName.slice(0, 120),
           mobile,
-          district: district.slice(0, 80),
-          upazila: upazila.slice(0, 80),
+          district,
+          upazila,
           address: address.slice(0, 400),
           notes: notes.slice(0, 400),
-          productName: clampStr(state.product.name, 200),
-          items: trimmedItems,
+          productName: state.product.name.slice(0, 200),
+          items: state.cartItems.map((i) => ({
+            color: String(i.color),
+            size: String(i.size),
+            quantity: Number(i.quantity)
+          })),
           selectedColors,
           selectedSizes,
           totalQuantity,
-          bundleApplied: clampStr(pricing.bundleLabel, 120),
+          bundleApplied: pricing.bundleLabel.slice(0, 120),
           unitPrice: Number(state.product.currentPrice),
           subtotal: Number(pricing.subtotal),
           deliveryCharge: Number(deliveryInfo.charge),
@@ -5339,22 +5455,7 @@
         showOrderSuccessModal(orderPayload);
       } catch (err) {
         console.error('Order submit error:', err);
-        const errCode = String(err?.code || '');
-        const errMsg = String(err?.message || '');
-        if (errCode === 'resource-exhausted' || /quota/i.test(errMsg)) {
-          showToast('দুঃখিত, এই মুহূর্তে সার্ভারের দৈনিক ডাটাবেস সীমা পূর্ণ হয়ে গেছে। অনুগ্রহ করে পরে চেষ্টা করুন অথবা সরাসরি ফোনে অর্ডার করুন।', true);
-        } else if (errCode === 'permission-denied' || /permission/i.test(errMsg)) {
-          try {
-            const fresh = await fetchExpressStorefrontApi(true);
-            if (fresh?.ok && fresh.data) {
-              const changed = applyStorefrontPayload(fresh.data, true);
-              if (changed) saveStorefrontCacheLocal();
-            }
-          } catch (_) {}
-          showToast('পণ্যের মূল্য বা ডেলিভারি চার্জ আপডেট হয়েছে অথবা অর্ডার অনুমোদিত হয়নি। অনুগ্রহ করে নতুন হিসাব দেখে আবার চেষ্টা করুন।', true);
-        } else {
-          showToast('অর্ডার সেভ করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।', true);
-        }
+        showToast('অর্ডার সেভ করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।', true);
         try {
           handleFirestoreError(err, OperationType.CREATE, 'orders');
         } catch (_) {}
@@ -5498,24 +5599,19 @@
         lastStorefrontFingerprint = nextFp;
 
         const availColors = (state.product.colors || []).map((c) => c.name);
-        if (availColors.length && !availColors.includes(state.pickerColor)) {
-          state.pickerColor = state.product.defaultColor && availColors.includes(state.product.defaultColor)
-            ? state.product.defaultColor
-            : availColors[0];
-        } else if (state.product.defaultColor && (!state.pickerColor || !availColors.length)) {
-          state.pickerColor = state.product.defaultColor;
+        if (state.pickerColor && availColors.length && !availColors.includes(state.pickerColor)) {
+          state.pickerColor = '';
         }
         const availSizes = state.product.sizes || [];
-        if (availSizes.length && !availSizes.includes(state.pickerSize)) {
-          state.pickerSize = availSizes[0];
+        if (state.pickerSize && availSizes.length && !availSizes.includes(state.pickerSize)) {
+          state.pickerSize = '';
         }
 
         if (Array.isArray(state.cartItems) && state.cartItems.length) {
-          state.cartItems = state.cartItems.map((item) => ({
-            ...item,
-            color: (availColors.length && !availColors.includes(item.color)) ? (state.pickerColor || availColors[0]) : item.color,
-            size: (availSizes.length && !availSizes.includes(item.size)) ? (state.pickerSize || availSizes[0]) : item.size
-          }));
+          state.cartItems = state.cartItems.filter((item) =>
+            (!availColors.length || availColors.includes(item.color)) &&
+            (!availSizes.length || availSizes.includes(item.size))
+          );
         }
         changed = true;
       }
@@ -5528,23 +5624,59 @@
         renderBundleCards();
         renderOrderBuilder();
         renderOrderSummary();
+        preloadStorefrontImages();
         initMetaPixel(state.settings.metaPixelId);
         if (typeof observeScrollReveals === 'function') observeScrollReveals();
       }
       return changed;
     }
 
-    function hydrateStorefrontFromLocalCache() {
+    const preloadedImageUrls = new Set();
+    function preloadStorefrontImages() {
       try {
-        const raw = localStorage.getItem(STORE_CACHE_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
-        if (parsed && (parsed.product || parsed.settings)) {
-          applyStorefrontPayload(parsed);
-          return parsed;
+        const urls = [];
+        (state.product.images || []).slice(0, 10).forEach((im) => {
+          const u = normalizeImageUrl(im?.url);
+          if (u && !u.startsWith('data:')) urls.push(u);
+        });
+        (state.product.colors || []).slice(0, 8).forEach((c) => {
+          const u = normalizeImageUrl(c?.imageUrl);
+          if (u && !u.startsWith('data:')) urls.push(u);
+        });
+        const ytParsed = parseYouTubeUrl(String(state.product.youtubeUrl || '').trim());
+        if (ytParsed?.videoId) {
+          urls.push(`https://i.ytimg.com/vi/${ytParsed.videoId}/hqdefault.jpg`);
+        }
+        urls.forEach((u) => {
+          if (preloadedImageUrls.has(u)) return;
+          preloadedImageUrls.add(u);
+          const img = new Image();
+          img.decoding = 'async';
+          img.src = u;
+        });
+      } catch (_) {}
+    }
+
+    function hydrateStorefrontFromLocalCache() {
+      let hydrated = null;
+      try {
+        if (window.__INITIAL_STOREFRONT__ && (window.__INITIAL_STOREFRONT__.product || window.__INITIAL_STOREFRONT__.settings)) {
+          applyStorefrontPayload(window.__INITIAL_STOREFRONT__);
+          saveStorefrontCacheLocal();
+          hydrated = window.__INITIAL_STOREFRONT__;
         }
       } catch (_) {}
-      return null;
+      try {
+        const raw = localStorage.getItem(STORE_CACHE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.product || parsed.settings)) {
+            applyStorefrontPayload(parsed);
+            if (!hydrated) hydrated = parsed;
+          }
+        }
+      } catch (_) {}
+      return hydrated;
     }
 
     async function fetchDirectFirestoreRest() {
@@ -5553,43 +5685,36 @@
       const kp = `key=${encodeURIComponent(cfg.apiKey)}`;
       const fetchOpts = { cache: 'no-store' };
       const [prodRes, setRes, faqRes] = await Promise.allSettled([
-        fetch(`${base}/products/main?${kp}`, fetchOpts),
-        fetch(`${base}/settings/site?${kp}`, fetchOpts),
-        fetch(`${base}/faqs?pageSize=50&${kp}`, fetchOpts)
+        fetch(`${base}/products/main?${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null)),
+        fetch(`${base}/settings/site?${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null)),
+        fetch(`${base}/faqs?pageSize=50&${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null))
       ]);
-      const prodJson = (prodRes.status === 'fulfilled' && prodRes.value.ok) ? await prodRes.value.json() : null;
-      const setJson = (setRes.status === 'fulfilled' && setRes.value.ok) ? await setRes.value.json() : null;
-      const product = prodJson?.fields ? decodeFsRestDoc(prodJson) : null;
-      const settings = setJson?.fields ? decodeFsRestDoc(setJson) : null;
-
-      let faqs = null;
-      if (faqRes.status === 'fulfilled') {
-        if (faqRes.value.ok) {
-          const fqJson = await faqRes.value.json();
-          faqs = Array.isArray(fqJson?.documents)
-            ? fqJson.documents
+      const product = prodRes.status === 'fulfilled' && prodRes.value?.fields ? decodeFsRestDoc(prodRes.value) : null;
+      const settings = setRes.status === 'fulfilled' && setRes.value?.fields ? decodeFsRestDoc(setRes.value) : null;
+      let faqs = faqRes.status === 'fulfilled' && faqRes.value
+        ? (Array.isArray(faqRes.value.documents)
+            ? faqRes.value.documents
                 .map((d) => ({ id: (d.name || '').split('/').pop() || '', ...decodeFsRestDoc(d) }))
                 .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99))
-            : [];
-        } else if (faqRes.value.status === 403) {
-          const fallbackGets = await Promise.allSettled(
-            ['faq1', 'faq2', 'faq3', 'faq4', 'faq5', 'faq6'].map((fid) =>
-              fetch(`${base}/faqs/${fid}?${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null))
-            )
-          );
-          const foundFaqs = [];
-          for (let i = 0; i < fallbackGets.length; i++) {
-            const r = fallbackGets[i];
-            if (r.status === 'fulfilled' && r.value?.fields) {
-              foundFaqs.push({ id: `faq${i + 1}`, ...decodeFsRestDoc(r.value) });
-            }
-          }
-          if (foundFaqs.length > 0) {
-            faqs = foundFaqs.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+            : [])
+        : null;
+
+      if (!faqs) {
+        const faqIds = Array.from({ length: 12 }, (_, idx) => `faq${idx + 1}`);
+        const docResults = await Promise.allSettled(
+          faqIds.map((id) => fetch(`${base}/faqs/${id}?${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null)))
+        );
+        const list = [];
+        for (let i = 0; i < docResults.length; i++) {
+          const d = docResults[i];
+          if (d.status === 'fulfilled' && d.value?.fields) {
+            list.push({ id: faqIds[i], ...decodeFsRestDoc(d.value) });
           }
         }
+        if (list.length > 0) {
+          faqs = list.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+        }
       }
-
       return { product, settings, faqs };
     }
 
@@ -5597,61 +5722,47 @@
       const apiUrl = fresh ? `/api/storefront?fresh=1&_t=${Date.now()}` : `/api/storefront?_t=${Date.now()}`;
       const apiRes = await fetch(apiUrl, { cache: 'no-store' });
       const ct = apiRes.headers.get('content-type') || '';
-      if (!apiRes.ok || !ct.includes('application/json')) {
-        return { ok: false, data: null };
-      }
+      if (!apiRes.ok || !ct.includes('application/json')) return null;
       const json = await apiRes.json();
-      return { ok: true, data: json || {} };
+      if (json && (json.product || json.settings || (Array.isArray(json.faqs) && json.faqs.length > 0))) {
+        return json;
+      }
+      return null;
     }
 
-    const DIRECT_SYNC_TS_KEY = 'bostronir_direct_sync_ts_v1';
-    const DIRECT_SYNC_COOLDOWN_MS = 10 * 60 * 1000;
     let syncInFlight = false;
     let lastSyncRunMs = 0;
-    let storefrontServerSynced = false;
-    let hasExpressStorefrontApi = false;
 
     async function loadStorefrontUltraFast(forceCheck = false) {
       if (syncInFlight) return;
       const now = Date.now();
-      if (!forceCheck && now - lastSyncRunMs < 30000) return;
+      if (!forceCheck && now - lastSyncRunMs < 3000) return;
       syncInFlight = true;
       lastSyncRunMs = now;
       try {
-        // Always read from Express RAM cache first (0 Firestore reads on cache hit)
-        let apiRes = { ok: false, data: null };
-        try {
-          apiRes = await fetchExpressStorefrontApi(false);
-        } catch (_) {}
-
-        if (apiRes.ok) {
-          hasExpressStorefrontApi = true;
-        }
-        let payload = apiRes.ok ? apiRes.data : null;
-
-        // Only fall back to direct Firestore REST if Express API is absent (e.g. static host), throttled per browser to 10m
-        if (!apiRes.ok) {
-          let lastDirectTs = 0;
-          try { lastDirectTs = Number(localStorage.getItem(DIRECT_SYNC_TS_KEY) || 0); } catch (_) {}
-          const hasLocalCache = Boolean(localStorage.getItem(STORE_CACHE_KEY));
-          if (!hasLocalCache || (now - lastDirectTs >= DIRECT_SYNC_COOLDOWN_MS)) {
-            try {
-              const direct = await fetchDirectFirestoreRest();
-              if (direct && (direct.product || direct.settings || (Array.isArray(direct.faqs) && direct.faqs.length > 0))) {
-                payload = direct;
-                try { localStorage.setItem(DIRECT_SYNC_TS_KEY, String(now)); } catch (_) {}
-              }
-            } catch (_) {}
+        let payload = null;
+        if (forceCheck) {
+          // On initial page load, focus, or explicit sync: read directly from Firestore REST first
+          // so every device across all origins sees the exact latest saved data with zero server RAM lag
+          try {
+            const direct = await fetchDirectFirestoreRest();
+            if (direct && (direct.product || direct.settings || (Array.isArray(direct.faqs) && direct.faqs.length > 0))) {
+              payload = direct;
+            }
+          } catch (_) {}
+          if (!payload) {
+            try { payload = await fetchExpressStorefrontApi(true); } catch (_) {}
+          }
+        } else {
+          // Background polling prefers low-cost server cache when available, falling back to Firestore REST
+          try { payload = await fetchExpressStorefrontApi(false); } catch (_) {}
+          if (!payload) {
+            try { payload = await fetchDirectFirestoreRest(); } catch (_) {}
           }
         }
 
-        if (apiRes.ok && !apiRes.data?.quotaExceeded) {
-          storefrontServerSynced = true;
-        }
-
         if (payload && (payload.product || payload.settings || (Array.isArray(payload.faqs) && payload.faqs.length > 0))) {
-          storefrontServerSynced = true;
-          const updated = applyStorefrontPayload(payload, true);
+          const updated = applyStorefrontPayload(payload);
           if (updated) saveStorefrontCacheLocal();
         }
       } catch (err) {
@@ -5662,14 +5773,13 @@
     }
 
     function startLiveStorefrontSync() {
-      // Gentle 5-minute refresh ONLY when backed by Express RAM cache (0 Firestore reads per visitor)
+      // Automatic multi-device background refresh every 8s & instant sync on focus/tab switch
       setInterval(() => {
-        if (!hasExpressStorefrontApi) return;
         if (document.hidden) return;
         if (state.isSubmittingOrder) return;
         if ($('admin-dashboard')?.classList.contains('open')) return;
         loadStorefrontUltraFast(false);
-      }, 5 * 60 * 1000);
+      }, 8 * 1000);
 
       if ('BroadcastChannel' in window) {
         try {
@@ -5684,7 +5794,18 @@
 
       window.addEventListener('storage', (e) => {
         if (e.key === STORE_CACHE_KEY && !$('admin-dashboard')?.classList.contains('open')) {
-          hydrateStorefrontFromLocalCache();
+          loadStorefrontUltraFast(true);
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !$('admin-dashboard')?.classList.contains('open')) {
+          loadStorefrontUltraFast(true);
+        }
+      });
+      window.addEventListener('focus', () => {
+        if (!$('admin-dashboard')?.classList.contains('open')) {
+          loadStorefrontUltraFast(true);
         }
       });
     }
@@ -5990,114 +6111,6 @@
     // 11. HIDDEN ADMIN DASHBOARD
     // =========================================================================
     let isOpeningAdminDash = false;
-    let adminOrdersUnsubscribe = null;
-    let adminOrdersSnapshotInitialized = false;
-
-    function playNewOrderBeep() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.3);
-      } catch (_) {}
-    }
-
-    function stopAdminOrdersListener() {
-      if (typeof adminOrdersUnsubscribe === 'function') {
-        try { adminOrdersUnsubscribe(); } catch (_) {}
-      }
-      adminOrdersUnsubscribe = null;
-      adminOrdersSnapshotInitialized = false;
-    }
-
-    function setAdminOrdersErrorState(err) {
-      const code = String(err?.code || '');
-      const msg = String(err?.message || '');
-      if (code === 'resource-exhausted' || /quota/i.test(msg)) {
-        state.adminOrdersQuotaExceeded = true;
-        state.adminOrdersError = 'Firestore দৈনিক ফ্রি রিড লিমিট (Quota) পূর্ণ হয়েছে। মিডনাইট প্যাসিফিক সময়ে লিমিট রিসেট হবে অথবা নিচের লিংক থেকে আপগ্রেড করতে পারবেন।';
-      } else if (code === 'permission-denied' || /permission|insufficient/i.test(msg)) {
-        state.adminOrdersQuotaExceeded = false;
-        state.adminOrdersError = 'Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। অনুগ্রহ করে অনুমোদিত অ্যাকাউন্ট দিয়ে লগইন করুন।';
-      } else {
-        state.adminOrdersQuotaExceeded = false;
-        state.adminOrdersError = msg || 'অর্ডার লোড করতে সমস্যা হয়েছে।';
-      }
-    }
-
-    function getFirestoreUpgradeBannerHtml() {
-      if (!state.adminOrdersError) return '';
-      const cfg = fbConfigCache || FALLBACK_FB_CONFIG;
-      const upgradeUrl = `https://console.firebase.google.com/project/${encodeURIComponent(cfg.projectId)}/firestore/databases/${encodeURIComponent(cfg.firestoreDatabaseId)}/data?openUpgradeDialog=true`;
-      return `
-        <div style="background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:0.9rem;">
-          <strong>ডাটাবেস সতর্কতা:</strong> ${escapeHtml(state.adminOrdersError)}
-          ${state.adminOrdersQuotaExceeded ? `<div style="margin-top:6px;"><a href="${escapeHtml(upgradeUrl)}" target="_blank" rel="noopener noreferrer" style="color:#b91c1c;text-decoration:underline;font-weight:700;">Firebase Firestore Quota / Upgrade পেজ খুলুন →</a></div>` : ''}
-        </div>
-      `;
-    }
-
-    function startAdminOrdersListener() {
-      if (!db || !state.isAdmin || typeof onSnapshot !== 'function') return;
-      stopAdminOrdersListener();
-      const liveQ = query(collection(db, 'orders'), orderBy('createdAt', 'desc'), limit(25));
-      adminOrdersUnsubscribe = onSnapshot(
-        liveQ,
-        (snap) => {
-          state.adminOrdersError = '';
-          state.adminOrdersQuotaExceeded = false;
-          const liveDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          const prevIds = new Set(state.adminOrders.map((o) => o.id));
-
-          // Preserve any older orders loaded via pagination while keeping top 25 live
-          const liveIdSet = new Set(liveDocs.map((o) => o.id));
-          const olderOrders = state.adminOrders.filter((o) => !liveIdSet.has(o.id));
-          state.adminOrders = [...liveDocs, ...olderOrders];
-          if (!state.adminOrdersLastDoc && snap.docs.length > 0) {
-            state.adminOrdersLastDoc = snap.docs[snap.docs.length - 1];
-            state.adminOrdersHasMore = snap.docs.length === 25;
-          }
-
-          if (adminOrdersSnapshotInitialized) {
-            const newlyAdded = liveDocs.filter((o) => !prevIds.has(o.id));
-            if (newlyAdded.length > 0) {
-              showToast(`নতুন অর্ডার এসেছে: ${newlyAdded[0].orderCode || newlyAdded[0].id}`);
-              if (state.adminPrefs?.soundAlertOnNewOrder) {
-                playNewOrderBeep();
-              }
-            }
-          }
-          adminOrdersSnapshotInitialized = true;
-
-          if ($('admin-dashboard')?.classList.contains('open') && (state.adminTab === 'overview' || state.adminTab === 'orders' || state.adminTab === 'settings')) {
-            const activeSearch = document.activeElement?.id === 'ord-search';
-            const selStart = activeSearch ? document.activeElement.selectionStart : null;
-            renderAdminTab();
-            if (activeSearch && $('ord-search')) {
-              $('ord-search').focus();
-              if (typeof selStart === 'number') $('ord-search').setSelectionRange(selStart, selStart);
-            }
-          }
-        },
-        (err) => {
-          setAdminOrdersErrorState(err);
-          if ($('admin-dashboard')?.classList.contains('open') && (state.adminTab === 'overview' || state.adminTab === 'orders')) {
-            renderAdminTab();
-          }
-          try { handleFirestoreError(err, OperationType.LIST, 'orders'); } catch (_) {}
-        }
-      );
-    }
-
     async function openAdminDashboard() {
       if (!state.isAdmin || isOpeningAdminDash) return;
       isOpeningAdminDash = true;
@@ -6107,7 +6120,6 @@
         const dash = $('admin-dashboard');
         dash.classList.add('open');
         dash.setAttribute('aria-hidden', 'false');
-        startAdminOrdersListener();
         await loadAdminInitialData();
         renderAdminTab();
       } finally {
@@ -6116,7 +6128,6 @@
     }
 
     function closeAdminDashboard() {
-      stopAdminOrdersListener();
       const dash = $('admin-dashboard');
       dash.classList.remove('open');
       dash.setAttribute('aria-hidden', 'true');
@@ -6124,10 +6135,19 @@
 
     async function loadAdminInitialData() {
       if (!db || !state.isAdmin) return;
-      const [prefRes, prodRes, setRes, faqsRes] = await Promise.allSettled([
+      const readDocLive = async (ref) => {
+        try {
+          return getDocFromServer ? await getDocFromServer(ref) : await getDoc(ref);
+        } catch (_) {
+          return getDoc(ref);
+        }
+      };
+
+      const [, prefRes, prodRes, setRes, faqsRes] = await Promise.allSettled([
+        fetchOrdersPage(true),
         getDoc(doc(db, 'admin_settings', 'preferences')),
-        getDoc(doc(db, 'products', 'main')),
-        getDoc(doc(db, 'settings', 'site')),
+        readDocLive(doc(db, 'products', 'main')),
+        readDocLive(doc(db, 'settings', 'site')),
         getDocs(query(collection(db, 'faqs'), limit(50)))
       ]);
 
@@ -6142,25 +6162,18 @@
         freshFaqs = faqsRes.value.docs
           .map((d) => ({ id: d.id, ...d.data() }))
           .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
-      } else if (faqsRes.status === 'rejected') {
-        const fallbackDocs = await Promise.allSettled(
-          ['faq1', 'faq2', 'faq3', 'faq4', 'faq5', 'faq6'].map((fid) => getDoc(doc(db, 'faqs', fid)))
-        );
+      } else {
+        const faqIds = Array.from({ length: 12 }, (_, idx) => `faq${idx + 1}`);
+        const faqSnaps = await Promise.allSettled(faqIds.map((id) => readDocLive(doc(db, 'faqs', id))));
         const list = [];
-        fallbackDocs.forEach((r) => {
+        faqSnaps.forEach((r, idx) => {
           if (r.status === 'fulfilled' && r.value?.exists()) {
-            list.push({ id: r.value.id, ...r.value.data() });
+            list.push({ id: faqIds[idx], ...r.value.data() });
           }
         });
-        if (list.length > 0) {
+        if (list.length) {
           freshFaqs = list.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
         }
-      }
-
-      if (prodRes.status === 'rejected') {
-        setAdminOrdersErrorState(prodRes.reason);
-      } else if (setRes.status === 'rejected') {
-        setAdminOrdersErrorState(setRes.reason);
       }
 
       if (freshProd || freshSet || (freshFaqs && freshFaqs.length)) {
@@ -6172,6 +6185,7 @@
     async function fetchOrdersPage(reset = false) {
       if (!db || !state.isAdmin) return;
       if (reset) {
+        state.adminOrders = [];
         state.adminOrdersLastDoc = null;
         state.adminOrdersHasMore = false;
       }
@@ -6182,23 +6196,14 @@
         }
         const q = query(collection(db, 'orders'), ...constraints);
         const snap = await getDocs(q);
-        state.adminOrdersError = '';
-        state.adminOrdersQuotaExceeded = false;
         const batch = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        if (reset) {
-          state.adminOrders = batch;
-        } else {
-          const existingIds = new Set(state.adminOrders.map((o) => o.id));
-          state.adminOrders = [...state.adminOrders, ...batch.filter((o) => !existingIds.has(o.id))];
-        }
+        state.adminOrders = reset ? batch : [...state.adminOrders, ...batch];
         state.adminOrdersLastDoc = snap.docs[snap.docs.length - 1] || null;
         state.adminOrdersHasMore = snap.docs.length === 25;
       } catch (err) {
-        setAdminOrdersErrorState(err);
-        if (state.adminOrdersQuotaExceeded) {
-          showToast('Firestore দৈনিক রিড লিমিট (Quota) শেষ হয়েছে।', true);
-        } else if (String(err?.message || '').includes('permission') || String(err?.message || '').includes('Missing or insufficient permissions')) {
-          showToast('Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। অনুমোদিত অ্যাকাউন্ট দিয়ে লগইন করুন।', true);
+        const msg = String(err?.message || '');
+        if (msg.includes('permission') || msg.includes('Missing or insufficient permissions')) {
+          showToast('Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। আপনার নিজের Firebase প্রজেক্ট সেটআপ করুন বা অনুমোদিত অ্যাকাউন্ট দিয়ে লগইন করুন।', true);
         } else {
           showToast('Failed to load orders from Firestore.', true);
         }
@@ -6209,69 +6214,29 @@
     async function seedDefaultDatabaseDocs() {
       if (!db || !state.isAdmin) return;
       try {
-        const prodPayload = {
-          ...state.product,
-          name: clampStr(state.product.name, 200) || 'বস্ত্রনীড় লাক্সারি মেন্স ট্রাউজার',
-          subtitle: clampStr(state.product.subtitle, 300),
-          badgeText: clampStr(state.product.badgeText, 60),
-          heroHeadline: clampStr(state.product.heroHeadline, 250),
-          heroSubheadline: clampStr(state.product.heroSubheadline, 500),
-          offerBannerText: clampStr(state.product.offerBannerText, 250),
-          offerExpiryISO: clampStr(state.product.offerExpiryISO || DEFAULT_EXPIRY, 40),
-          description: clampStr(state.product.description, 5000),
-          fabricInfo: clampStr(state.product.fabricInfo, 1000),
-          whyChooseTitle: clampStr(state.product.whyChooseTitle, 200),
-          youtubeUrl: clampStr(state.product.youtubeUrl, 300),
-          defaultColor: clampStr(state.product.defaultColor, 60),
-          features: (state.product.features || []).slice(0, 25),
-          benefits: (state.product.benefits || []).slice(0, 15),
-          images: (state.product.images || []).slice(0, 20),
-          reviews: (state.product.reviews || []).slice(0, 20),
-          colors: (state.product.colors || []).slice(0, 20),
-          sizes: (state.product.sizes || []).slice(0, 15),
-          bundles: (state.product.bundles || []).slice(0, 12),
-          updatedAt: serverTimestamp()
-        };
+        const prodPayload = { ...state.product, updatedAt: serverTimestamp() };
         await setDoc(doc(db, 'products', 'main'), prodPayload);
 
-        const settingsPayload = {
-          ...state.settings,
-          businessName: clampStr(state.settings.businessName, 120) || 'বস্ত্রনীড়',
-          logoUrl: clampStr(state.settings.logoUrl, 400),
-          tagline: clampStr(state.settings.tagline, 200),
-          contactPhone: clampStr(state.settings.contactPhone, 30),
-          whatsappNumber: clampStr(state.settings.whatsappNumber, 30),
-          facebookPageUrl: clampStr(state.settings.facebookPageUrl, 300),
-          privacyPolicy: clampStr(state.settings.privacyPolicy, 5000),
-          termsConditions: clampStr(state.settings.termsConditions, 5000),
-          copyrightText: clampStr(state.settings.copyrightText, 200),
-          metaPixelId: clampStr(state.settings.metaPixelId, 64),
-          disabledDistricts: (state.settings.disabledDistricts || []).slice(0, 64),
-          disabledUpazilas: (state.settings.disabledUpazilas || []).slice(0, 300),
-          updatedAt: serverTimestamp()
-        };
+        const settingsPayload = { ...state.settings, updatedAt: serverTimestamp() };
         await setDoc(doc(db, 'settings', 'site'), settingsPayload);
 
         for (let i = 0; i < state.faqs.length; i++) {
           const f = state.faqs[i];
           const fid = f.id || `faq${i + 1}`;
           await setDoc(doc(db, 'faqs', fid), {
-            question: clampStr(f.question, 300),
-            answer: clampStr(f.answer, 2000),
-            order: Math.min(1000, Math.max(0, Math.floor(Number(f.order ?? i + 1)))),
+            question: f.question,
+            answer: f.answer,
+            order: Number(f.order ?? i + 1),
             active: f.active !== false,
             updatedAt: serverTimestamp()
           });
         }
-        await invalidateServerCache({ product: state.product, settings: state.settings, faqs: state.faqs });
+        await invalidateServerCache();
         showToast('Default product, settings & FAQs synced to Firestore!');
       } catch (err) {
-        setAdminOrdersErrorState(err);
         const msg = String(err?.message || '');
-        if (state.adminOrdersQuotaExceeded) {
-          showToast('Firestore দৈনিক Quota পূর্ণ হয়েছে। অনুগ্রহ করে আপগ্রেড করুন বা Quota রিসেট হলে চেষ্টা করুন।', true);
-        } else if (msg.includes('permission') || msg.includes('Missing or insufficient permissions')) {
-          showToast('Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। অনুমোদিত অ্যাকাউন্ট ব্যবহার করুন।', true);
+        if (msg.includes('permission') || msg.includes('Missing or insufficient permissions')) {
+          showToast('Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। আপনার নিজের Firebase প্রজেক্ট সেটআপ করুন বা অনুমোদিত অ্যাকাউন্ট ব্যবহার করুন।', true);
         } else {
           showToast('Failed to initialize database documents.', true);
         }
@@ -6320,7 +6285,6 @@
         .reduce((s, o) => s + (Number(o.grandTotal) || 0), 0);
 
       root.innerHTML = `
-        ${getFirestoreUpgradeBannerHtml()}
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">Total Orders (Loaded)</div><div class="kpi-value tabular-nums">${counts.total}</div></div>
           <div class="kpi-card"><div class="kpi-label">New / Pending Orders</div><div class="kpi-value tabular-nums" style="color:#b45309;">${counts.pending}</div></div>
@@ -6357,23 +6321,9 @@
                 ${orders.slice(0, 10).map((o) => `
                   <tr>
                     <td class="tabular-nums"><strong>${escapeHtml(o.orderCode)}</strong></td>
-                    <td>
-                      <strong>${escapeHtml(o.customerName)}</strong><br/>
-                      <a href="tel:${escapeHtml(o.mobile)}" class="tabular-nums" style="color:var(--brand-green);font-weight:600;text-decoration:underline;">${escapeHtml(o.mobile)}</a>
-                    </td>
-                    <td>
-                      <div style="font-size:0.8rem;font-weight:700;color:var(--ink-primary);margin-bottom:4px;">${escapeHtml(o.productName || state.product.name)}</div>
-                      <div style="display:flex;flex-direction:column;gap:4px;">
-                        ${(o.items || []).map((i) => {
-                          const thumb = getColorImage(i.color);
-                          return `<div style="display:flex;align-items:center;gap:6px;font-size:0.82rem;">
-                            <img src="${escapeHtml(thumb)}" alt="${escapeHtml(i.color)}" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" style="width:28px;height:28px;object-fit:contain;border-radius:5px;border:1px solid var(--brand-border);background:#fff;flex-shrink:0;" />
-                            <span>${escapeHtml(i.color)} (${escapeHtml(i.size)}) × <strong>${i.quantity}</strong></span>
-                          </div>`;
-                        }).join('')}
-                      </div>
-                    </td>
-                    <td>${escapeHtml(o.upazila)}, ${escapeHtml(o.district)}<br/><span style="font-size:0.78rem;color:var(--ink-muted);">${escapeHtml(o.address || '')}</span></td>
+                    <td>${escapeHtml(o.customerName)}<br/><span class="tabular-nums" style="color:var(--ink-muted);">${escapeHtml(o.mobile)}</span></td>
+                    <td>${(o.items || []).map((i) => `${escapeHtml(i.color)} (${escapeHtml(i.size)}) × ${i.quantity}`).join('<br/>')}</td>
+                    <td>${escapeHtml(o.upazila)}, ${escapeHtml(o.district)}</td>
                     <td class="tabular-nums"><strong>${formatBDT(o.grandTotal)}</strong></td>
                     <td><span class="status-tag status-${escapeHtml(o.status)}">${escapeHtml(o.status.toUpperCase())}</span></td>
                     <td>${escapeHtml(formatOrderDate(o))}</td>
@@ -6419,7 +6369,6 @@
     function renderAdminOrdersTab(root) {
       const filtered = getFilteredOrders();
       root.innerHTML = `
-        ${getFirestoreUpgradeBannerHtml()}
         <div class="admin-card">
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:16px;">
             <div style="flex:1;min-width:200px;">
@@ -6469,24 +6418,19 @@
                     <td class="tabular-nums"><strong>${escapeHtml(o.orderCode)}</strong></td>
                     <td>
                       <strong>${escapeHtml(o.customerName)}</strong><br/>
-                      <a href="tel:${escapeHtml(o.mobile)}" class="tabular-nums" style="color:var(--brand-green);font-weight:600;text-decoration:underline;">${escapeHtml(o.mobile)}</a>
+                      <span class="tabular-nums">${escapeHtml(o.mobile)}</span>
                     </td>
                     <td>
-                      <div style="margin-bottom:4px;"><strong>${escapeHtml(o.productName)}</strong>${o.bundleApplied ? ` <span style="font-size:0.76rem;color:var(--brand-green);">(${escapeHtml(o.bundleApplied)})</span>` : ''}</div>
-                      <div style="display:flex;flex-direction:column;gap:5px;">
-                        ${(o.items || []).map((i) => {
-                          const thumb = getColorImage(i.color);
-                          return `<div style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:var(--ink-secondary);background:#f9fbf9;border:1px solid var(--brand-border);border-radius:6px;padding:3px 6px;">
-                            <img src="${escapeHtml(thumb)}" alt="${escapeHtml(i.color)}" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" style="width:34px;height:34px;object-fit:contain;border-radius:5px;border:1px solid var(--brand-border);background:#fff;flex-shrink:0;" />
-                            <div><strong>${escapeHtml(i.color)}</strong> · সাইজ: ${escapeHtml(i.size)} · <strong>${i.quantity} পিস</strong></div>
-                          </div>`;
-                        }).join('')}
+                      <div><strong>${escapeHtml(o.productName)}</strong></div>
+                      <div style="font-size:0.82rem;color:var(--ink-secondary);">
+                        Colors: ${escapeHtml((o.selectedColors || []).join(', '))}<br/>
+                        Sizes: ${escapeHtml((o.selectedSizes || []).join(', '))}<br/>
+                        Items: ${(o.items || []).map((i) => `${escapeHtml(i.color)}-${escapeHtml(i.size)} (${i.quantity})`).join(', ')}
                       </div>
                     </td>
-                    <td style="max-width:220px;">
+                    <td style="max-width:210px;">
                       <strong>${escapeHtml(o.district)}</strong> · ${escapeHtml(o.upazila)}<br/>
                       <span style="font-size:0.82rem;">${escapeHtml(o.address)}</span>
-                      ${o.notes ? `<div style="font-size:0.78rem;color:#b45309;margin-top:3px;">নোট: ${escapeHtml(o.notes)}</div>` : ''}
                     </td>
                     <td class="tabular-nums">
                       Sub: ${formatBDT(o.subtotal)}<br/>
@@ -6576,31 +6520,15 @@
       const o = state.adminOrders.find((x) => x.id === oid);
       if (!o) return;
       $('admin-order-modal-title').textContent = `Order ${o.orderCode}`;
-      const itemsCards = (o.items || []).map((i) => {
-        const thumb = getColorImage(i.color);
-        return `
-          <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--brand-border);border-radius:8px;background:#f8fbf9;">
-            <img src="${escapeHtml(thumb)}" alt="${escapeHtml(i.color)}" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/hero_trouser_collection_1797437021172.jpg';}" style="width:48px;height:48px;object-fit:contain;border-radius:6px;border:1px solid var(--brand-border);background:#fff;flex-shrink:0;" />
-            <div style="font-size:0.9rem;">
-              <div><strong>${escapeHtml(o.productName)}</strong></div>
-              <div style="color:var(--ink-secondary);">কালার: <strong>${escapeHtml(i.color)}</strong> · সাইজ: <strong>${escapeHtml(i.size)}</strong> · পরিমাণ: <strong>${i.quantity} পিস</strong></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
       $('admin-order-modal-body').innerHTML = `
         <div style="display:grid;gap:10px;font-size:0.94rem;">
-          <div><strong>Customer:</strong> ${escapeHtml(o.customerName)} (<a href="tel:${escapeHtml(o.mobile)}" class="tabular-nums" style="color:var(--brand-green);font-weight:700;text-decoration:underline;">${escapeHtml(o.mobile)}</a>)</div>
+          <div><strong>Customer:</strong> ${escapeHtml(o.customerName)} (${escapeHtml(o.mobile)})</div>
           <div><strong>Location:</strong> ${escapeHtml(o.upazila)}, ${escapeHtml(o.district)}</div>
           <div><strong>Full Address:</strong> ${escapeHtml(o.address)}</div>
           <div><strong>Customer Notes:</strong> ${escapeHtml(o.notes || 'None')}</div>
-          <div><strong>Product &amp; Bundle:</strong> ${escapeHtml(o.productName)} (${escapeHtml(o.bundleApplied)})</div>
-          <div>
-            <strong>Ordered Items (${o.totalQuantity || 1} pcs):</strong>
-            <div style="display:grid;gap:8px;margin-top:6px;">${itemsCards}</div>
-          </div>
-          <div class="tabular-nums" style="border-top:1px solid var(--brand-border);padding-top:8px;"><strong>Subtotal:</strong> ${formatBDT(o.subtotal)} | <strong>Delivery:</strong> ${formatBDT(o.deliveryCharge)} | <strong>Grand Total:</strong> ${formatBDT(o.grandTotal)}</div>
+          <div><strong>Product:</strong> ${escapeHtml(o.productName)} (${escapeHtml(o.bundleApplied)})</div>
+          <div><strong>Items:</strong><ul style="margin-left:18px;">${(o.items || []).map((i) => `<li>${escapeHtml(i.color)} – ${escapeHtml(i.size)} – ${i.quantity} pcs</li>`).join('')}</ul></div>
+          <div class="tabular-nums"><strong>Subtotal:</strong> ${formatBDT(o.subtotal)} | <strong>Delivery:</strong> ${formatBDT(o.deliveryCharge)} | <strong>Grand Total:</strong> ${formatBDT(o.grandTotal)}</div>
           <div><strong>Status:</strong> <span class="status-tag status-${escapeHtml(o.status)}">${escapeHtml(o.status.toUpperCase())}</span></div>
           <div><strong>Date:</strong> ${escapeHtml(formatOrderDate(o))}</div>
         </div>
@@ -6649,11 +6577,10 @@
       const sc = { ...DEFAULT_PRODUCT.sectionCopy, ...(p.sectionCopy || {}) };
       const ui = { ...DEFAULT_PRODUCT.sectionCopy.ui, ...(p.sectionCopy?.ui || {}) };
       root.innerHTML = `
-        ${getFirestoreUpgradeBannerHtml()}
         <form id="admin-product-form">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding:12px 16px;background:var(--bg-tint);border:1px solid var(--brand-border-strong);border-radius:12px;">
             <div style="font-size:0.88rem;font-weight:600;color:var(--brand-green);">যেকোনো কিছু এডিট, যোগ বা ডিলিট করার পর সব ডিভাইসে লাইভ করতে <strong>Save</strong> বাটনে ক্লিক করুন:</div>
-            <button type="submit" id="ap-save-top-btn" class="btn-sm primary" style="min-height:40px;padding:0 18px;font-size:0.9rem;">Save All Product Changes</button>
+            <button type="submit" class="btn-sm primary" style="min-height:40px;padding:0 18px;font-size:0.9rem;">Save All Product Changes</button>
           </div>
           <div class="admin-card">
             <h3>Basic Product &amp; Hero Promotional Copy</h3>
@@ -7585,49 +7512,35 @@
 
       $('admin-product-form').onsubmit = async (e) => {
         e.preventDefault();
-        const saveBtns = $('admin-product-form').querySelectorAll('button[type="submit"]');
-        const prevLabels = Array.from(saveBtns).map((b) => b.textContent);
-        saveBtns.forEach((b) => { b.disabled = true; b.textContent = 'Saving...'; });
         try {
-          const cleanName = clampStr($('ap-name').value, 200);
-          if (cleanName.length < 2) {
-            showToast('প্রোডাক্টের নাম কমপক্ষে ২ অক্ষরের হতে হবে।', true);
-            return;
-          }
-          const currPriceVal = Number($('ap-curr-price').value);
-          if (!Number.isFinite(currPriceVal) || currPriceVal <= 0 || currPriceVal > 1000000) {
-            showToast('সঠিক বিক্রয় মূল্য লিখুন (১ থেকে ১০,০০,০০০ টাকা)।', true);
-            return;
-          }
-
-          const features = $('ap-features').value.split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 25);
+          const features = $('ap-features').value.split('\n').map((s) => s.trim()).filter(Boolean);
           const benefits = $('ap-benefits').value.split('\n').map((line) => {
             const [title, ...rest] = line.split('|');
-            return { title: clampStr(title, 120), description: clampStr(rest.join('|'), 400) };
-          }).filter((b) => b.title).slice(0, 15);
+            return { title: (title || '').trim(), description: rest.join('|').trim() };
+          }).filter((b) => b.title);
 
-          const colors = (state.product.colors || []).filter((c) => c.name && c.name.trim()).slice(0, 20);
-          const sizes = $('ap-sizes').value.split(',').map((s) => clampStr(s, 30)).filter(Boolean).slice(0, 15);
+          const colors = (state.product.colors || []).filter((c) => c.name && c.name.trim());
+          const sizes = $('ap-sizes').value.split(',').map((s) => s.trim()).filter(Boolean);
 
           const bundles = $('ap-bundles').value.split('\n').map((line, i) => {
             const [qty, name, price, badge, savingsText] = line.split('|').map((s) => (s || '').trim());
             return {
               id: `b${i + 1}`,
-              qty: Math.max(1, Math.min(50, Math.floor(Number(qty) || 1))),
-              name: clampStr(name || `${qty} পিস`, 80),
-              price: Math.max(1, Number(price) || currPriceVal),
-              badge: clampStr(badge || '', 60),
-              savingsText: clampStr(savingsText || '', 80)
+              qty: Number(qty) || 1,
+              name: name || `${qty} পিস`,
+              price: Number(price) || 1650,
+              badge: badge || '',
+              savingsText: savingsText || ''
             };
-          }).filter((b) => b.qty > 0 && b.price > 0).slice(0, 12);
+          }).filter((b) => b.qty > 0 && b.price > 0);
 
           const bundlePrices = {};
           let maxBundleQty = 1;
-          let maxBundlePrice = currPriceVal;
+          let maxBundlePrice = Number($('ap-curr-price').value) || 1650;
           bundles.forEach((b) => {
             bundlePrices[String(b.qty)] = b.price;
             if (b.qty >= maxBundleQty) {
-              maxBundleQty = Math.min(50, Math.max(1, Math.floor(b.qty)));
+              maxBundleQty = b.qty;
               maxBundlePrice = b.price;
             }
           });
@@ -7636,19 +7549,19 @@
           Object.keys(DEFAULT_PRODUCT.sectionCopy).forEach((k) => {
             if (k === 'ui') return;
             const el = $(`ap-sc-${k}`);
-            sectionCopy[k] = el ? clampStr(el.value, 500) : DEFAULT_PRODUCT.sectionCopy[k];
+            sectionCopy[k] = el ? el.value.trim() : DEFAULT_PRODUCT.sectionCopy[k];
           });
           const uiCopy = {};
           Object.keys(DEFAULT_PRODUCT.sectionCopy.ui).forEach((k) => {
             const el = $(`ap-ui-${k}`);
-            uiCopy[k] = el ? clampStr(el.value, 250) : DEFAULT_PRODUCT.sectionCopy.ui[k];
+            uiCopy[k] = el ? el.value.trim() : DEFAULT_PRODUCT.sectionCopy.ui[k];
           });
           sectionCopy.ui = uiCopy;
 
           // Sync pending new color variant if typed before Save
-          const pendingColName = clampStr($('ap-new-col-name')?.value, 60);
+          const pendingColName = $('ap-new-col-name')?.value.trim();
           const pendingColUrl = normalizeImageUrl($('ap-new-col-url')?.value);
-          if ((pendingColName || pendingColUrl) && colors.length < 20) {
+          if (pendingColName || pendingColUrl) {
             colors.push({
               name: pendingColName || 'New Color',
               hex: $('ap-new-col-hex')?.value || '#0B5D3B',
@@ -7666,8 +7579,8 @@
             if (!state.product.images) state.product.images = [];
             state.product.images.push({
               url: pendingImgUrl,
-              color: clampStr($('ap-new-img-color')?.value || 'All', 60) || 'All',
-              caption: clampStr($('ap-new-img-cap')?.value, 200)
+              color: $('ap-new-img-color')?.value.trim() || 'All',
+              caption: $('ap-new-img-cap')?.value.trim() || ''
             });
             if ($('ap-new-img-url')) $('ap-new-img-url').value = '';
             if ($('ap-new-img-preview')) $('ap-new-img-preview').style.display = 'none';
@@ -7680,7 +7593,7 @@
             state.product.images.push({
               url: pendingRawUrl,
               color: 'Detail',
-              caption: clampStr($('ap-raw-new-cap')?.value || 'ট্রাউজারের খুঁটিনাটি ডিটেইল', 200)
+              caption: $('ap-raw-new-cap')?.value.trim() || 'ট্রাউজারের খুঁটিনাটি ডিটেইল'
             });
             if ($('ap-raw-new-url')) $('ap-raw-new-url').value = '';
             if ($('ap-raw-new-cap')) $('ap-raw-new-cap').value = '';
@@ -7694,25 +7607,25 @@
             if (rawImagesArr.length > 0) {
               rawImagesArr[0] = { ...rawImagesArr[0], url: heroImgUrl };
             } else {
-              rawImagesArr.unshift({ url: heroImgUrl, color: 'All', caption: cleanName });
+              rawImagesArr.unshift({ url: heroImgUrl, color: 'All', caption: $('ap-name').value.trim() });
             }
           }
           const imagesList = rawImagesArr.slice(0, 20);
 
           // Sync pending new review if typed before Save
-          const pendingRevName = clampStr($('ap-new-rev-name')?.value, 80);
-          const pendingRevText = clampStr($('ap-new-rev-text')?.value, 600);
+          const pendingRevName = $('ap-new-rev-name')?.value.trim();
+          const pendingRevText = $('ap-new-rev-text')?.value.trim();
           if (pendingRevName && pendingRevText) {
             if (!Array.isArray(state.product.reviews)) state.product.reviews = [];
             state.product.reviews.unshift({
               id: `rev_${Date.now()}`,
               customerName: pendingRevName,
-              location: clampStr($('ap-new-rev-loc')?.value || 'বাংলাদেশ', 80) || 'বাংলাদেশ',
+              location: $('ap-new-rev-loc')?.value.trim() || 'বাংলাদেশ',
               rating: Number($('ap-new-rev-rating')?.value) || 5,
-              variant: clampStr($('ap-new-rev-var')?.value, 80),
+              variant: $('ap-new-rev-var')?.value.trim() || '',
               text: pendingRevText,
               photoUrl: normalizeImageUrl($('ap-new-rev-photo')?.value),
-              dateText: clampStr($('ap-new-rev-date')?.value || 'সাম্প্রতিক', 40) || 'সাম্প্রতিক',
+              dateText: $('ap-new-rev-date')?.value.trim() || 'সাম্প্রতিক',
               verified: true
             });
             if ($('ap-new-rev-name')) $('ap-new-rev-name').value = '';
@@ -7727,33 +7640,33 @@
             .map((r) => ({ ...r, photoUrl: normalizeImageUrl(r.photoUrl) }));
 
           const updatedProduct = {
-            name: cleanName,
-            subtitle: clampStr($('ap-subtitle').value, 300),
-            badgeText: clampStr($('ap-badge').value, 60),
-            heroHeadline: clampStr($('ap-hero-head').value, 250),
-            heroSubheadline: clampStr($('ap-hero-sub').value, 500),
-            offerBannerText: clampStr($('ap-offer-banner').value, 250),
-            offerExpiryISO: clampStr($('ap-expiry').value || DEFAULT_EXPIRY, 40),
-            description: clampStr($('ap-desc').value, 5000),
-            fabricInfo: clampStr($('ap-fabric').value, 1000),
-            whyChooseTitle: clampStr($('ap-why-title').value, 200),
+            name: $('ap-name').value.trim(),
+            subtitle: $('ap-subtitle').value.trim(),
+            badgeText: $('ap-badge').value.trim(),
+            heroHeadline: $('ap-hero-head').value.trim(),
+            heroSubheadline: $('ap-hero-sub').value.trim(),
+            offerBannerText: $('ap-offer-banner').value.trim(),
+            offerExpiryISO: $('ap-expiry').value || DEFAULT_EXPIRY,
+            description: $('ap-desc').value.trim(),
+            fabricInfo: $('ap-fabric').value.trim(),
+            whyChooseTitle: $('ap-why-title').value.trim(),
             sectionCopy,
             features,
             benefits,
-            youtubeUrl: clampStr($('ap-youtube').value, 300),
+            youtubeUrl: $('ap-youtube').value.trim(),
             images: imagesList,
             reviews: reviewsList,
-            colors: colors.map((c) => ({ ...c, name: clampStr(c.name, 60), imageUrl: normalizeImageUrl(c.imageUrl) })).slice(0, 20),
-            defaultColor: clampStr(state.product.defaultColor || (colors[0]?.name || 'Navy Blue'), 60),
+            colors: colors.map((c) => ({ ...c, imageUrl: normalizeImageUrl(c.imageUrl) })),
+            defaultColor: state.product.defaultColor || (colors[0]?.name || 'Navy Blue'),
             sizes,
-            originalPrice: Math.max(0, Math.min(1000000, Number($('ap-orig-price').value) || 0)),
-            currentPrice: currPriceVal,
+            originalPrice: Number($('ap-orig-price').value) || 0,
+            currentPrice: Number($('ap-curr-price').value) || 1650,
             inStock: $('ap-instock').value === 'true',
             bundles,
             bundlePrices,
             maxBundleQty,
             maxBundlePrice,
-            extraPiecePrice: Math.max(0, Math.min(1000000, Number($('ap-extra-price').value) || currPriceVal)),
+            extraPiecePrice: Number($('ap-extra-price').value) || Number($('ap-curr-price').value) || 1400,
             updatedAt: serverTimestamp()
           };
 
@@ -7773,7 +7686,6 @@
               }
             }
           };
-          if (state.product.defaultColor) state.pickerColor = state.product.defaultColor;
           saveStorefrontCacheLocal();
           renderHeroAndInfo();
           renderGallery();
@@ -7784,21 +7696,16 @@
           renderRawAdminRows();
           renderGalleryAdminRows();
           renderReviewsAdminRows();
-          await invalidateServerCache({ product: state.product });
+          await invalidateServerCache();
           showToast('Product updated in Firestore and live for all visitors!');
         } catch (err) {
-          setAdminOrdersErrorState(err);
           const msg = String(err?.message || '');
-          if (state.adminOrdersQuotaExceeded) {
-            showToast('Firestore দৈনিক Quota পূর্ণ হয়েছে। অনুগ্রহ করে আপগ্রেড করুন বা Quota রিসেট হলে আবার সেভ করুন।', true);
-          } else if (msg.includes('permission') || msg.includes('Missing or insufficient permissions')) {
-            showToast('Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। অনুমোদিত অ্যাকাউন্ট ব্যবহার করুন।', true);
+          if (msg.includes('permission') || msg.includes('Missing or insufficient permissions')) {
+            showToast('Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। আপনার নিজের Firebase প্রজেক্ট সেটআপ করুন বা অনুমোদিত অ্যাকাউন্ট ব্যবহার করুন।', true);
           } else {
             showToast('Failed to save product: ' + (err?.code || 'unknown error'), true);
           }
           try { handleFirestoreError(err, OperationType.WRITE, 'products/main'); } catch (_) {}
-        } finally {
-          saveBtns.forEach((b, i) => { b.disabled = false; b.textContent = prevLabels[i] || 'Save'; });
         }
       };
     }
@@ -7807,7 +7714,6 @@
     function renderAdminContentTab(root) {
       const s = state.settings;
       root.innerHTML = `
-        ${getFirestoreUpgradeBannerHtml()}
         <form id="admin-site-form">
           <div class="admin-card">
             <h3>Website Identity, Contact, Footer &amp; Meta Pixel</h3>
@@ -7998,32 +7904,24 @@
 
       $('admin-site-form').onsubmit = async (e) => {
         e.preventDefault();
-        const saveBtn = $('admin-site-form').querySelector('button[type="submit"]');
-        const prevBtnText = saveBtn ? saveBtn.textContent : '';
-        if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving...'; }
         try {
-          const cleanBiz = clampStr($('as-biz').value, 120);
-          if (cleanBiz.length < 2) {
-            showToast('Business Name কমপক্ষে ২ অক্ষরের হতে হবে।', true);
-            return;
-          }
           const payload = {
-            businessName: cleanBiz,
-            logoUrl: clampStr($('as-logo').value, 400),
-            tagline: clampStr($('as-tag').value, 200),
-            contactPhone: clampStr($('as-phone').value, 30),
-            whatsappNumber: clampStr($('as-wa').value, 30),
-            facebookPageUrl: clampStr($('as-fb').value, 300),
-            privacyPolicy: clampStr($('as-privacy').value, 5000),
-            termsConditions: clampStr($('as-terms').value, 5000),
-            copyrightText: clampStr($('as-copy').value, 200),
-            insideDhakaCharge: Math.max(0, Math.min(10000, Number($('as-in-dhaka').value) || 0)),
-            outsideDhakaCharge: Math.max(0, Math.min(10000, Number($('as-out-dhaka').value) || 0)),
+            businessName: $('as-biz').value.trim(),
+            logoUrl: $('as-logo').value.trim(),
+            tagline: $('as-tag').value.trim(),
+            contactPhone: $('as-phone').value.trim(),
+            whatsappNumber: $('as-wa').value.trim(),
+            facebookPageUrl: $('as-fb').value.trim(),
+            privacyPolicy: $('as-privacy').value.trim(),
+            termsConditions: $('as-terms').value.trim(),
+            copyrightText: $('as-copy').value.trim(),
+            insideDhakaCharge: Number($('as-in-dhaka').value) || 0,
+            outsideDhakaCharge: Number($('as-out-dhaka').value) || 0,
             districtRates: state.settings.districtRates || {},
             upazilaRates: state.settings.upazilaRates || {},
-            disabledDistricts: (state.settings.disabledDistricts || []).slice(0, 64),
-            disabledUpazilas: (state.settings.disabledUpazilas || []).slice(0, 300),
-            metaPixelId: clampStr($('as-pixel').value, 64),
+            disabledDistricts: state.settings.disabledDistricts || [],
+            disabledUpazilas: state.settings.disabledUpazilas || [],
+            metaPixelId: $('as-pixel').value.trim(),
             updatedAt: serverTimestamp()
           };
           await setDoc(doc(db, 'settings', 'site'), payload);
@@ -8033,21 +7931,16 @@
           renderHeroAndInfo();
           renderOrderSummary();
           initMetaPixel(state.settings.metaPixelId);
-          await invalidateServerCache({ settings: state.settings });
+          await invalidateServerCache();
           showToast('Website settings & delivery charges saved!');
         } catch (err) {
-          setAdminOrdersErrorState(err);
           const msg = String(err?.message || '');
-          if (state.adminOrdersQuotaExceeded) {
-            showToast('Firestore দৈনিক Quota পূর্ণ হয়েছে। অনুগ্রহ করে আপগ্রেড করুন বা Quota রিসেট হলে আবার সেভ করুন।', true);
-          } else if (msg.includes('permission') || msg.includes('Missing or insufficient permissions')) {
-            showToast('Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। অনুমোদিত অ্যাকাউন্ট ব্যবহার করুন।', true);
+          if (msg.includes('permission') || msg.includes('Missing or insufficient permissions')) {
+            showToast('Firestore অনুমতি পাওয়া যায়নি (Permission Denied)। আপনার নিজের Firebase প্রজেক্ট সেটআপ করুন বা অনুমোদিত অ্যাকাউন্ট ব্যবহার করুন।', true);
           } else {
             showToast('Failed to save settings.', true);
           }
           try { handleFirestoreError(err, OperationType.WRITE, 'settings/site'); } catch (_) {}
-        } finally {
-          if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = prevBtnText; }
         }
       };
 
@@ -8068,11 +7961,9 @@
       faqListEl.querySelectorAll('.af-save').forEach((btn) => {
         btn.onclick = async () => {
           const fid = btn.dataset.id;
-          const q = clampStr(faqListEl.querySelector(`.af-q[data-id="${fid}"]`).value, 300);
-          const a = clampStr(faqListEl.querySelector(`.af-a[data-id="${fid}"]`).value, 2000);
-          if (q.length < 3 || a.length < 3) return showToast('প্রশ্ন ও উত্তর কমপক্ষে ৩ অক্ষরের হতে হবে।', true);
-          const orderNum = Math.min(1000, Math.max(0, Math.floor(Number(btn.dataset.order) || 1)));
-          btn.disabled = true;
+          const q = faqListEl.querySelector(`.af-q[data-id="${fid}"]`).value.trim();
+          const a = faqListEl.querySelector(`.af-a[data-id="${fid}"]`).value.trim();
+          const orderNum = Number(btn.dataset.order) || 1;
           try {
             await setDoc(doc(db, 'faqs', fid), {
               question: q,
@@ -8084,13 +7975,10 @@
             const found = state.faqs.find((x) => x.id === fid);
             if (found) { found.question = q; found.answer = a; }
             renderFaqs();
-            await invalidateServerCache({ faqs: state.faqs });
+            await invalidateServerCache();
             showToast('FAQ updated.');
           } catch (err) {
-            setAdminOrdersErrorState(err);
-            showToast(state.adminOrdersQuotaExceeded ? 'Firestore দৈনিক Quota পূর্ণ হয়েছে।' : 'Failed to update FAQ.', true);
-          } finally {
-            btn.disabled = false;
+            showToast('Failed to update FAQ.', true);
           }
         };
       });
@@ -8100,36 +7988,30 @@
           const fid = btn.dataset.id;
           const ok = await showConfirmModal('Delete FAQ', 'Remove this FAQ item?');
           if (!ok) return;
-          btn.disabled = true;
           try {
             await deleteDoc(doc(db, 'faqs', fid));
             state.faqs = state.faqs.filter((x) => x.id !== fid);
             renderFaqs();
             renderAdminContentTab(root);
-            await invalidateServerCache({ faqs: state.faqs });
+            await invalidateServerCache();
             showToast('FAQ deleted.');
           } catch (err) {
-            setAdminOrdersErrorState(err);
-            showToast(state.adminOrdersQuotaExceeded ? 'Firestore দৈনিক Quota পূর্ণ হয়েছে।' : 'Failed to delete FAQ.', true);
-          } finally {
-            btn.disabled = false;
+            showToast('Failed to delete FAQ.', true);
           }
         };
       });
 
       $('btn-add-faq').onclick = async () => {
-        const q = clampStr($('new-faq-q').value, 300);
-        const a = clampStr($('new-faq-a').value, 2000);
-        if (q.length < 3 || a.length < 3) return showToast('Enter both question and answer (min 3 chars).', true);
+        const q = $('new-faq-q').value.trim();
+        const a = $('new-faq-a').value.trim();
+        if (q.length < 3 || a.length < 3) return showToast('Enter both question and answer.', true);
         const existingIds = new Set((state.faqs || []).map((f) => f.id));
         let fid = '';
         for (let i = 1; i <= 12; i++) {
           if (!existingIds.has(`faq${i}`)) { fid = `faq${i}`; break; }
         }
         if (!fid) fid = `faq_${Date.now()}`;
-        const orderNum = Math.min(1000, Math.max(0, Math.floor((state.faqs.length || 0) + 1)));
-        const addBtn = $('btn-add-faq');
-        addBtn.disabled = true;
+        const orderNum = (state.faqs.length || 0) + 1;
         try {
           await setDoc(doc(db, 'faqs', fid), {
             question: q,
@@ -8142,14 +8024,11 @@
           $('new-faq-q').value = '';
           $('new-faq-a').value = '';
           renderFaqs();
-          await invalidateServerCache({ faqs: state.faqs });
+          await invalidateServerCache();
           showToast('FAQ added.');
           renderAdminContentTab(root);
         } catch (err) {
-          setAdminOrdersErrorState(err);
-          showToast(state.adminOrdersQuotaExceeded ? 'Firestore দৈনিক Quota পূর্ণ হয়েছে।' : 'Failed to add FAQ.', true);
-        } finally {
-          addBtn.disabled = false;
+          showToast('Failed to add FAQ.', true);
         }
       };
     }
@@ -8343,21 +8222,36 @@
         }
       };
       $('btn-add-variant').onclick = () => {
+        if (!state.pickerColor) {
+          const builderBox = document.querySelector('.variant-builder-box');
+          if (builderBox) builderBox.classList.add('picker-needs-choice');
+          return showToast('প্রথমে আপনার পছন্দের কালার নির্বাচন করুন!', true);
+        }
+        if (!state.pickerSize) {
+          const builderBox = document.querySelector('.variant-builder-box');
+          if (builderBox) builderBox.classList.add('picker-needs-choice');
+          return showToast('এখন আপনার পছন্দের সাইজ নির্বাচন করুন!', true);
+        }
         if (getTotalCartQuantity() + state.pickerQty > 100) {
           return showToast('এক অর্ডারে সর্বোচ্চ ১০০ পিস নেওয়া যাবে।', true);
         }
-        const existing = state.cartItems.find((i) => i.color === state.pickerColor && i.size === state.pickerSize);
+        const addedColor = state.pickerColor;
+        const addedSize = state.pickerSize;
+        const addedQty = state.pickerQty;
+        const existing = state.cartItems.find((i) => i.color === addedColor && i.size === addedSize);
         if (existing) {
-          existing.quantity += state.pickerQty;
+          existing.quantity += addedQty;
         } else {
-          state.cartItems.push({ color: state.pickerColor, size: state.pickerSize, quantity: state.pickerQty });
+          state.cartItems.push({ color: addedColor, size: addedSize, quantity: addedQty });
         }
         trackPixel('AddToCart', {
-          content_name: `${state.product.name} (${state.pickerColor} - ${state.pickerSize})`,
+          content_name: `${state.product.name} (${addedColor} - ${addedSize})`,
           value: calculatePricingForQuantity(getTotalCartQuantity()).subtotal,
           currency: 'BDT'
         });
-        showToast(`${state.pickerColor} (${state.pickerSize}) – ${state.pickerQty} পিস যোগ করা হয়েছে!`);
+        showToast(`${addedColor} (${addedSize}) – ${addedQty} পিস যোগ করা হয়েছে!`);
+        state.pickerColor = '';
+        state.pickerSize = '';
         state.pickerQty = 1;
         renderOrderBuilder();
       };
@@ -8374,11 +8268,11 @@
         $('cust-upazila').disabled = true;
         state.selectedDistrict = '';
         state.selectedUpazila = '';
-        state.cartItems = [{
-          color: state.product.colors[0]?.name || 'Navy Blue',
-          size: state.product.sizes[0] || '32',
-          quantity: 1
-        }];
+        state.pickerColor = '';
+        state.pickerSize = '';
+        state.pickerQty = 1;
+        state.selectedBundleQty = 0;
+        state.cartItems = [];
         renderOrderBuilder();
       };
 
@@ -8529,7 +8423,7 @@
     }
 
     function bootstrap() {
-      // 1. Instant 0ms synchronous render from cached storefront or inline defaults
+      // 1. Instant 0ms synchronous render from SSR snapshot, local cache, or inline defaults
       hydrateStorefrontFromLocalCache();
       lastStorefrontFingerprint = getStorefrontFingerprint(state.product, state.settings, state.faqs);
       populateBangladeshDropdowns();
@@ -8540,6 +8434,7 @@
       renderBundleCards();
       renderOrderBuilder();
       renderOrderSummary();
+      preloadStorefrontImages();
       startCountdownTimer();
       bindPublicEventListeners();
       setupSecretAdminTriggers();
