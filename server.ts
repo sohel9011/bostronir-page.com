@@ -6,7 +6,7 @@ import type { Request, Response } from 'express';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
-const CACHE_TTL_MS = 2 * 60 * 1000; // 2m RAM cache: handles 100k+ ad visitors while syncing across containers within 2m
+const CACHE_TTL_MS = 10 * 60 * 1000; // 10m RAM cache: ~144 refreshes/day (~0.6% of free quota) while admin saves update cache instantly
 const QUOTA_BACKOFF_MS = 60 * 1000; // 60s cooldown when Firestore returns 429 RESOURCE_EXHAUSTED
 const SNAPSHOT_FILE = '/tmp/bostronir_storefront_snapshot.json';
 
@@ -149,6 +149,33 @@ async function fetchStorefrontFromFirestore(): Promise<StorefrontCache> {
             })
             .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99))
         : [];
+    } else if (faqRes.value.status === 403) {
+      // Fallback when deployed rules allow document get on faq1..faq6 but disallow collection list
+      const fallbackGets = await Promise.allSettled(
+        ['faq1', 'faq2', 'faq3', 'faq4', 'faq5', 'faq6'].map((fid) =>
+          fetch(`${base}/faqs/${fid}?${keyParam}`, { cache: 'no-store' })
+        )
+      );
+      const foundFaqs: Array<Record<string, unknown>> = [];
+      let fallbackQuota = false;
+      for (let i = 0; i < fallbackGets.length; i++) {
+        const resItem = fallbackGets[i];
+        if (resItem.status === 'fulfilled') {
+          if (resItem.value.ok) {
+            const docJson = (await resItem.value.json()) as { name?: string; fields?: Record<string, Record<string, unknown>> };
+            if (docJson.fields) {
+              foundFaqs.push({ id: `faq${i + 1}`, ...decodeFirestoreDoc(docJson) });
+            }
+          } else if (resItem.value.status === 429) {
+            fallbackQuota = true;
+          }
+        }
+      }
+      if (fallbackQuota) {
+        hitQuota = true;
+      } else if (foundFaqs.length > 0) {
+        faqs = foundFaqs.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+      }
     } else if (faqRes.value.status === 429) {
       hitQuota = true;
     }

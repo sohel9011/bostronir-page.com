@@ -5553,19 +5553,42 @@
       const kp = `key=${encodeURIComponent(cfg.apiKey)}`;
       const fetchOpts = { cache: 'no-store' };
       const [prodRes, setRes, faqRes] = await Promise.allSettled([
-        fetch(`${base}/products/main?${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null)),
-        fetch(`${base}/settings/site?${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null)),
-        fetch(`${base}/faqs?pageSize=50&${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null))
+        fetch(`${base}/products/main?${kp}`, fetchOpts),
+        fetch(`${base}/settings/site?${kp}`, fetchOpts),
+        fetch(`${base}/faqs?pageSize=50&${kp}`, fetchOpts)
       ]);
-      const product = prodRes.status === 'fulfilled' && prodRes.value?.fields ? decodeFsRestDoc(prodRes.value) : null;
-      const settings = setRes.status === 'fulfilled' && setRes.value?.fields ? decodeFsRestDoc(setRes.value) : null;
-      const faqs = faqRes.status === 'fulfilled' && faqRes.value
-        ? (Array.isArray(faqRes.value.documents)
-            ? faqRes.value.documents
+      const prodJson = (prodRes.status === 'fulfilled' && prodRes.value.ok) ? await prodRes.value.json() : null;
+      const setJson = (setRes.status === 'fulfilled' && setRes.value.ok) ? await setRes.value.json() : null;
+      const product = prodJson?.fields ? decodeFsRestDoc(prodJson) : null;
+      const settings = setJson?.fields ? decodeFsRestDoc(setJson) : null;
+
+      let faqs = null;
+      if (faqRes.status === 'fulfilled') {
+        if (faqRes.value.ok) {
+          const fqJson = await faqRes.value.json();
+          faqs = Array.isArray(fqJson?.documents)
+            ? fqJson.documents
                 .map((d) => ({ id: (d.name || '').split('/').pop() || '', ...decodeFsRestDoc(d) }))
                 .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99))
-            : [])
-        : null;
+            : [];
+        } else if (faqRes.value.status === 403) {
+          const fallbackGets = await Promise.allSettled(
+            ['faq1', 'faq2', 'faq3', 'faq4', 'faq5', 'faq6'].map((fid) =>
+              fetch(`${base}/faqs/${fid}?${kp}`, fetchOpts).then((r) => (r.ok ? r.json() : null))
+            )
+          );
+          const foundFaqs = [];
+          for (let i = 0; i < fallbackGets.length; i++) {
+            const r = fallbackGets[i];
+            if (r.status === 'fulfilled' && r.value?.fields) {
+              foundFaqs.push({ id: `faq${i + 1}`, ...decodeFsRestDoc(r.value) });
+            }
+          }
+          if (foundFaqs.length > 0) {
+            faqs = foundFaqs.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+          }
+        }
+      }
 
       return { product, settings, faqs };
     }
@@ -5581,9 +5604,12 @@
       return { ok: true, data: json || {} };
     }
 
+    const DIRECT_SYNC_TS_KEY = 'bostronir_direct_sync_ts_v1';
+    const DIRECT_SYNC_COOLDOWN_MS = 10 * 60 * 1000;
     let syncInFlight = false;
     let lastSyncRunMs = 0;
     let storefrontServerSynced = false;
+    let hasExpressStorefrontApi = false;
 
     async function loadStorefrontUltraFast(forceCheck = false) {
       if (syncInFlight) return;
@@ -5598,16 +5624,25 @@
           apiRes = await fetchExpressStorefrontApi(false);
         } catch (_) {}
 
+        if (apiRes.ok) {
+          hasExpressStorefrontApi = true;
+        }
         let payload = apiRes.ok ? apiRes.data : null;
 
-        // Only fall back to direct Firestore REST if Express API itself failed (never when Express answered HTTP 200)
+        // Only fall back to direct Firestore REST if Express API is absent (e.g. static host), throttled per browser to 10m
         if (!apiRes.ok) {
-          try {
-            const direct = await fetchDirectFirestoreRest();
-            if (direct && (direct.product || direct.settings || (Array.isArray(direct.faqs) && direct.faqs.length > 0))) {
-              payload = direct;
-            }
-          } catch (_) {}
+          let lastDirectTs = 0;
+          try { lastDirectTs = Number(localStorage.getItem(DIRECT_SYNC_TS_KEY) || 0); } catch (_) {}
+          const hasLocalCache = Boolean(localStorage.getItem(STORE_CACHE_KEY));
+          if (!hasLocalCache || (now - lastDirectTs >= DIRECT_SYNC_COOLDOWN_MS)) {
+            try {
+              const direct = await fetchDirectFirestoreRest();
+              if (direct && (direct.product || direct.settings || (Array.isArray(direct.faqs) && direct.faqs.length > 0))) {
+                payload = direct;
+                try { localStorage.setItem(DIRECT_SYNC_TS_KEY, String(now)); } catch (_) {}
+              }
+            } catch (_) {}
+          }
         }
 
         if (apiRes.ok && !apiRes.data?.quotaExceeded) {
@@ -5627,8 +5662,9 @@
     }
 
     function startLiveStorefrontSync() {
-      // Gentle 5-minute refresh via server RAM cache (0 Firestore reads per visitor)
+      // Gentle 5-minute refresh ONLY when backed by Express RAM cache (0 Firestore reads per visitor)
       setInterval(() => {
+        if (!hasExpressStorefrontApi) return;
         if (document.hidden) return;
         if (state.isSubmittingOrder) return;
         if ($('admin-dashboard')?.classList.contains('open')) return;
@@ -6106,6 +6142,19 @@
         freshFaqs = faqsRes.value.docs
           .map((d) => ({ id: d.id, ...d.data() }))
           .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+      } else if (faqsRes.status === 'rejected') {
+        const fallbackDocs = await Promise.allSettled(
+          ['faq1', 'faq2', 'faq3', 'faq4', 'faq5', 'faq6'].map((fid) => getDoc(doc(db, 'faqs', fid)))
+        );
+        const list = [];
+        fallbackDocs.forEach((r) => {
+          if (r.status === 'fulfilled' && r.value?.exists()) {
+            list.push({ id: r.value.id, ...r.value.data() });
+          }
+        });
+        if (list.length > 0) {
+          freshFaqs = list.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+        }
       }
 
       if (prodRes.status === 'rejected') {
