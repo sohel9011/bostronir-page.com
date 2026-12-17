@@ -6,7 +6,9 @@ import type { Request, Response } from 'express';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
-const CACHE_TTL_MS = 3 * 1000; // 3s RAM cache: absorbs traffic spikes while propagating Admin edits within 3s across instances
+const CACHE_TTL_MS = 2 * 60 * 1000; // 2m RAM cache: handles 100k+ ad visitors while syncing across containers within 2m
+const QUOTA_BACKOFF_MS = 60 * 1000; // 60s cooldown when Firestore returns 429 RESOURCE_EXHAUSTED
+const SNAPSHOT_FILE = '/tmp/bostronir_storefront_snapshot.json';
 
 interface FirebaseClientConfig {
   projectId: string;
@@ -20,6 +22,7 @@ interface StorefrontCache {
   faqs: Array<Record<string, unknown>> | null;
   cachedAt: number;
   version: number;
+  quotaExceeded?: boolean;
 }
 
 let fbConfig: FirebaseClientConfig | null = null;
@@ -67,6 +70,29 @@ function decodeFirestoreDoc(docJson: { name?: string; fields?: Record<string, Re
 
 let ramCache: StorefrontCache | null = null;
 let inflightRefresh: Promise<StorefrontCache> | null = null;
+let quotaBackoffUntil = 0;
+
+function loadSnapshotFromDisk(): StorefrontCache | null {
+  try {
+    if (fs.existsSync(SNAPSHOT_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(SNAPSHOT_FILE, 'utf-8')) as StorefrontCache;
+      if (parsed && (parsed.product || parsed.settings || (Array.isArray(parsed.faqs) && parsed.faqs.length > 0))) {
+        return parsed;
+      }
+    }
+  } catch {}
+  return null;
+}
+
+function saveSnapshotToDisk(cache: StorefrontCache): void {
+  try {
+    if (cache.product || cache.settings || (Array.isArray(cache.faqs) && cache.faqs.length > 0)) {
+      fs.writeFileSync(SNAPSHOT_FILE, JSON.stringify(cache), 'utf-8');
+    }
+  } catch {}
+}
+
+ramCache = loadSnapshotFromDisk();
 
 async function fetchStorefrontFromFirestore(): Promise<StorefrontCache> {
   const now = Date.now();
@@ -83,6 +109,8 @@ async function fetchStorefrontFromFirestore(): Promise<StorefrontCache> {
     fetch(`${base}/faqs?pageSize=50&${keyParam}`, { cache: 'no-store' })
   ]);
 
+  let hitQuota = false;
+
   let product: Record<string, unknown> | null = ramCache?.product ?? null;
   if (prodRes.status === 'fulfilled') {
     if (prodRes.value.ok) {
@@ -90,6 +118,8 @@ async function fetchStorefrontFromFirestore(): Promise<StorefrontCache> {
       product = json.fields ? decodeFirestoreDoc(json) : null;
     } else if (prodRes.value.status === 404) {
       product = null;
+    } else if (prodRes.value.status === 429) {
+      hitQuota = true;
     }
   }
 
@@ -100,42 +130,32 @@ async function fetchStorefrontFromFirestore(): Promise<StorefrontCache> {
       settings = json.fields ? decodeFirestoreDoc(json) : null;
     } else if (setRes.value.status === 404) {
       settings = null;
+    } else if (setRes.value.status === 429) {
+      hitQuota = true;
     }
   }
 
   let faqs: Array<Record<string, unknown>> | null = ramCache?.faqs ?? null;
-  if (faqRes.status === 'fulfilled' && faqRes.value.ok) {
-    const json = (await faqRes.value.json()) as {
-      documents?: Array<{ name?: string; fields?: Record<string, Record<string, unknown>> }>;
-    };
-    faqs = Array.isArray(json.documents)
-      ? json.documents
-          .map((d): Record<string, unknown> => {
-            const id = (d.name || '').split('/').pop() || '';
-            return { id, ...decodeFirestoreDoc(d) };
-          })
-          .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99))
-      : [];
-  } else {
-    const faqIds = Array.from({ length: 12 }, (_, idx) => `faq${idx + 1}`);
-    const faqDocsRes = await Promise.allSettled(
-      faqIds.map((id) => fetch(`${base}/faqs/${id}?${keyParam}`, { cache: 'no-store' }))
-    );
-    const loadedFaqs: Array<Record<string, unknown>> = [];
-    for (let i = 0; i < faqDocsRes.length; i++) {
-      const r = faqDocsRes[i];
-      if (r.status === 'fulfilled' && r.value.ok) {
-        try {
-          const docJson = (await r.value.json()) as { fields?: Record<string, Record<string, unknown>> };
-          if (docJson.fields) {
-            loadedFaqs.push({ id: faqIds[i], ...decodeFirestoreDoc(docJson) });
-          }
-        } catch {}
-      }
+  if (faqRes.status === 'fulfilled') {
+    if (faqRes.value.ok) {
+      const json = (await faqRes.value.json()) as {
+        documents?: Array<{ name?: string; fields?: Record<string, Record<string, unknown>> }>;
+      };
+      faqs = Array.isArray(json.documents)
+        ? json.documents
+            .map((d): Record<string, unknown> => {
+              const id = (d.name || '').split('/').pop() || '';
+              return { id, ...decodeFirestoreDoc(d) };
+            })
+            .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99))
+        : [];
+    } else if (faqRes.value.status === 429) {
+      hitQuota = true;
     }
-    if (loadedFaqs.length > 0) {
-      faqs = loadedFaqs.sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
-    }
+  }
+
+  if (hitQuota) {
+    quotaBackoffUntil = now + QUOTA_BACKOFF_MS;
   }
 
   const nextCache: StorefrontCache = {
@@ -143,19 +163,25 @@ async function fetchStorefrontFromFirestore(): Promise<StorefrontCache> {
     settings,
     faqs,
     cachedAt: now,
-    version: now
+    version: ramCache?.version ?? now,
+    quotaExceeded: hitQuota
   };
   ramCache = nextCache;
+  if (!hitQuota) {
+    saveSnapshotToDisk(nextCache);
+  }
   return nextCache;
 }
 
 async function getCachedStorefront(force = false): Promise<StorefrontCache> {
   const now = Date.now();
+  if (now < quotaBackoffUntil && ramCache) {
+    return ramCache;
+  }
   if (!force && ramCache && now - ramCache.cachedAt < CACHE_TTL_MS) {
     return ramCache;
   }
   if (force) {
-    // Wait for any stale inflight refresh, then force a brand-new fetch from Firestore
     if (inflightRefresh) {
       try { await inflightRefresh; } catch (_) {}
     }
@@ -200,13 +226,13 @@ async function verifyFirebaseBearerToken(authHeader: string | undefined): Promis
 async function startServer() {
   const app = express();
   app.set('trust proxy', true);
-  app.use(express.json({ limit: '64kb' }));
+  app.use(express.json({ limit: '2mb' }));
 
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true });
   });
 
-  // High-scale public catalog endpoint: served from 3s server RAM cache (or ?fresh=1 bypass) with zero stale CDN/browser caching
+  // High-scale public catalog endpoint: served from server RAM cache with zero stale browser caching
   app.get('/api/storefront', async (req: Request, res: Response) => {
     try {
       const force = req.query.fresh === '1';
@@ -225,6 +251,28 @@ async function startServer() {
     if (!isAuthorized) {
       return res.status(403).json({ error: 'Unauthorized' });
     }
+    const body = (req.body && typeof req.body === 'object') ? req.body as {
+      product?: Record<string, unknown> | null;
+      settings?: Record<string, unknown> | null;
+      faqs?: Array<Record<string, unknown>> | null;
+    } : {};
+
+    const now = Date.now();
+    if (body.product || body.settings || Array.isArray(body.faqs)) {
+      const nextCache: StorefrontCache = {
+        product: body.product !== undefined ? body.product : (ramCache?.product ?? null),
+        settings: body.settings !== undefined ? body.settings : (ramCache?.settings ?? null),
+        faqs: Array.isArray(body.faqs) ? body.faqs : (ramCache?.faqs ?? null),
+        cachedAt: now,
+        version: now,
+        quotaExceeded: false
+      };
+      ramCache = nextCache;
+      saveSnapshotToDisk(nextCache);
+      res.setHeader('Cache-Control', 'no-store');
+      return res.json({ ok: true, cachedAt: nextCache.cachedAt, version: nextCache.version });
+    }
+
     ramCache = null;
     const refreshed = await getCachedStorefront(true);
     res.setHeader('Cache-Control', 'no-store');
